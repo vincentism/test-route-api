@@ -1,0 +1,33 @@
+import { ConfigData, NovelChapterListItem, NovelItem } from '@/types/api';
+import { DeviceType } from '@/types/device';
+import DesktopNovelDetail from './DesktopNovelDetail';
+import MobileNovelDetail from './MobileNovelDetail';
+
+export interface Novel {
+  id: string;
+  title: string;
+  author: string;
+  description: string;
+  cover: string;
+}
+
+export interface NovelDetailPageProps {
+  deviceType: DeviceType;
+  novel: NovelItem;
+  config?: ConfigData | null;
+  chapters: NovelChapterListItem[];
+  locale: string;
+  novelId: string;
+}
+
+/**
+ * 小说详情页组件
+ * 根据设备类型渲染不同的详情页内容
+ */
+export default function NovelDetailPage({ deviceType, novel, chapters, locale, novelId }: NovelDetailPageProps) {
+  if (deviceType === 'mobile') {
+    return <MobileNovelDetail novel={novel} chapters={chapters} locale={locale} novelId={novelId} />;
+  }
+
+  return <DesktopNovelDetail novel={novel} />;
+}

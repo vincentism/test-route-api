@@ -1,0 +1,32 @@
+{
+    "site": {
+        "name": "NovelMax",
+        "tagline": "Pobierz książkę za darmo",
+        "download": "Pobierz"
+    },
+    "navigation": {
+        "home": "Strona główna",
+        "categories": "Kategorie",
+        "trending": "Popularne",
+        "library": "Moja biblioteka"
+    },
+    "novel": {
+        "read": "Czytaj",
+        "download": "Pobierz",
+        "share": "Udostępnij",
+        "bookmark": "Zakładka",
+        "chapters": "Rozdziały",
+        "author": "Autor",
+        "status": "Status",
+        "genre": "Gatunek",
+        "rating": "Ocena"
+    },
+    "common": {
+        "loading": "Ładowanie...",
+        "error": "Coś poszło nie tak",
+        "retry": "Spróbuj ponownie",
+        "search": "Szukaj",
+        "filter": "Filtruj",
+        "sort": "Sortuj"
+    }
+}

@@ -1,0 +1,91 @@
+import ImageWithFallback from '@/components/common/ImageWithFallback';
+import { ColumnItem } from '@/types/api';
+import { DeviceType } from '@/types/device';
+import Link from 'next/link';
+
+interface CategorySectionProps {
+  title: string;
+  deviceType: DeviceType;
+  category: string;
+  columnData?: ColumnItem;
+  locale: string;
+}
+
+/**
+ * 分类区域
+ * 移动端：横向滚动
+ * PC端：网格布局
+ */
+
+
+
+export default function CategorySection({ title, deviceType, category, columnData, locale }: CategorySectionProps) {
+  const isMobile = deviceType === 'mobile';
+  
+  // 获取小说数据
+  const novels = columnData?.novelList || [];
+  
+  return (
+    <div>
+      <div className="flex justify-between items-center mb-4">
+        <h2 className="text-lg font-bold text-gray-900">{title}</h2>
+        <a href="#" className="text-blue-600 text-sm">More</a>
+      </div>
+      
+      {novels.length > 0 ? (
+        isMobile ? (
+          <div className="flex space-x-4 overflow-x-auto pb-2">
+            {novels.map((novel) => (
+              <Link 
+                key={novel.id} 
+                href={`/${locale}/novel/${novel.id}`}
+                className="flex-shrink-0 w-32 block hover:opacity-90 transition-opacity"
+              >
+                <div className="aspect-w-3 aspect-h-4 bg-gray-200 rounded-lg mb-2">
+                  <ImageWithFallback 
+                    src={novel.cover} 
+                    alt={novel.title}
+                    className="w-full h-40 object-cover rounded-lg"
+                    fallbackClassName="w-full h-40 bg-gray-300 rounded-lg"
+                  />
+                </div>
+                <h3 className="text-sm font-medium text-gray-900 line-clamp-2">
+                  {novel.title}
+                </h3>
+              </Link>
+            ))}
+          </div>
+        ) : (
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+            {novels.map((novel) => (
+              <Link 
+                key={novel.id} 
+                href={`/${locale}/novel/${novel.id}`}
+                className="bg-white rounded-lg shadow hover:shadow-lg transition-shadow block"
+              >
+                <div className="aspect-w-3 aspect-h-4 bg-gray-200 rounded-t-lg">
+                  <ImageWithFallback 
+                    src={novel.cover} 
+                    alt={novel.title}
+                    className="w-full h-48 object-cover rounded-t-lg"
+                    fallbackClassName="w-full h-48 bg-gray-300 rounded-t-lg"
+                  />
+                </div>
+                <div className="p-3">
+                  <h3 className="font-medium text-sm mb-2 line-clamp-2">
+                    {novel.title}
+                  </h3>
+                </div>
+              </Link>
+            ))}
+          </div>
+        )
+      ) : (
+        <div className="text-center py-8 text-gray-500">
+          No novels available in this category
+        </div>
+      )}
+    </div>
+  );
+}
+

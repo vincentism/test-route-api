@@ -24,3 +24,67 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* 响应式字体大小 - 基于视口宽度 */
+:root {
+  font-size: calc(100vw / 375 * 10);
+}
+
+/* 确保最小和最大字体大小 */
+@media (max-width: 320px) {
+  :root {
+    font-size: 8px;
+  }
+}
+
+@media (min-width: 768px) {
+  :root {
+    font-size: 16px;
+  }
+}
+
+html[dir="rtl"] body {
+  direction: rtl;
+  text-align: right;
+}
+
+.line-clamp-1 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: normal;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: normal;
+}
+
+/* 图标工具类 - 类似GoodNovel的Base64图标方式 */
+.icon-clock {
+  background-image: url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTQiIGhlaWdodD0iMTQiIHZpZXdCb3g9IjAgMCAxNCAxNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KCTxnIGlkPSJjbG9jayAxIiBjbGlwLXBhdGg9InVybCgjY2xpcDBfMjE3XzE1OTcpIj4KCQk8cGF0aCBpZD0iVmVjdG9yIiBkPSJNNi45OTk4NCAxMi44MzM0QzEwLjIyMTUgMTIuODMzNCAxMi44MzMyIDEwLjIyMTcgMTIuODMzMiA3LjAwMDA4QzEyLjgzMzIgMy43Nzg0MiAxMC4yMjE1IDEuMTY2NzUgNi45OTk4NCAxLjE2Njc1QzMuNzc4MTggMS4xNjY3NSAxLjE2NjUgMy43Nzg0MiAxLjE2NjUgNy4wMDAwOEMxLjE2NjUgMTAuMjIxNyAzLjc3ODE4IDEyLjgzMzQgNi45OTk4NCAxMi44MzM0WiIgc3Ryb2tlPSIjNzc3IiBzdHJva2Utd2lkdGg9IjEuMDUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgLz4KCQk8cGF0aCBpZD0iVmVjdG9yXzIiIGQ9Ik03IDMuNVY3TDkuMzMzMzMgOC4xNjY2NyIgc3Ryb2tlPSIjNzc3IiBzdHJva2Utd2lkdGg9IjEuMDUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgLz4KCTwvZz4KCTxkZWZzPgoJCTxjbGlwUGF0aCBpZD0iY2xpcDBfMjE3XzE1OTciPgoJCQk8cmVjdCB3aWR0aD0iMTQiIGhlaWdodD0iMTQiIGZpbGw9IndoaXRlIiAvPgoJCTwvY2xpcFBhdGg+Cgk8L2RlZnM+Cjwvc3ZnPgo=");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.icon-search {
+  background-image: url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KCTxwYXRoIGQ9Ik0yMSAyMWwtNi02bTItNWE3IDcgMCAxMS0xNCAwIDcgNyAwIDAxMTQgMFoiIHN0cm9rZT0iY3VycmVudENvbG9yIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgLz4KPC9zdmc+Cg==");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}

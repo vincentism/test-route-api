@@ -1,0 +1,32 @@
+{
+    "site": {
+        "name": "NovelMax",
+        "tagline": "Download the book for free",
+        "download": "Download"
+    },
+    "navigation": {
+        "home": "Home",
+        "categories": "Categories",
+        "trending": "Trending",
+        "library": "My Library"
+    },
+    "novel": {
+        "read": "Read",
+        "download": "Download",
+        "share": "Share",
+        "bookmark": "Bookmark",
+        "chapters": "Chapters",
+        "author": "Author",
+        "status": "Status",
+        "genre": "Genre",
+        "rating": "Rating"
+    },
+    "common": {
+        "loading": "Loading...",
+        "error": "Something went wrong",
+        "retry": "Try again",
+        "search": "Search",
+        "filter": "Filter",
+        "sort": "Sort"
+    }
+}
