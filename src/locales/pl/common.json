@@ -28,5 +28,14 @@
         "search": "Szukaj",
         "filter": "Filtruj",
         "sort": "Sortuj"
+    },
+    "language": {
+        "select": "Wybierz język",
+        "current": "Aktualny język"
+    },
+    "header": {
+        "stories": "Historie",
+        "categories": "Kategorie",
+        "language": "Język"
     }
 }

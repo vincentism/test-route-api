@@ -14,10 +14,10 @@ interface TrendingSectionProps {
  */
 export default function TrendingSection({ deviceType, homeData }: TrendingSectionProps) {
   const isMobile = deviceType === 'mobile';
-  
+
   // 获取 banner 数据
   const banners = homeData?.bannerList || [];
-  
+
   return (
     <div>
       <div className="flex justify-between items-center mb-4">
@@ -29,15 +29,17 @@ export default function TrendingSection({ deviceType, homeData }: TrendingSectio
         </div>
         <a href="#" className="text-blue-600 text-sm">More</a>
       </div>
-      
+
       {banners.length > 0 ? (
         isMobile ? (
           <div className="flex space-x-4 overflow-x-auto pb-2">
             {banners.map((banner) => (
               <div key={banner.value} className="flex-shrink-0 w-32">
                 <div className="aspect-w-3 aspect-h-4 bg-gray-200 rounded-lg mb-2">
-                  <ImageWithFallback 
-                    src={banner.cover} 
+                  <ImageWithFallback
+                    width={128}
+                    height={160}
+                    src={banner.cover}
                     alt={banner.name}
                     className="w-full h-40 object-cover rounded-lg"
                     fallbackClassName="w-full h-40 bg-gray-300 rounded-lg"
@@ -57,8 +59,10 @@ export default function TrendingSection({ deviceType, homeData }: TrendingSectio
             {banners.map((banner) => (
               <div key={banner.value} className="bg-white rounded-lg shadow hover:shadow-lg transition-shadow">
                 <div className="aspect-w-3 aspect-h-4 bg-gray-200 rounded-t-lg">
-                  <ImageWithFallback 
-                    src={banner.cover} 
+                  <ImageWithFallback
+                    width={200}
+                    height={192}
+                    src={banner.cover}
                     alt={banner.name}
                     className="w-full h-48 object-cover rounded-t-lg"
                     fallbackClassName="w-full h-48 bg-gray-300 rounded-t-lg"

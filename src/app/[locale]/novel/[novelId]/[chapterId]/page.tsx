@@ -1,4 +1,5 @@
 import ChapterReaderPage from "@/components/chapter/ChapterReaderPage";
+import NavigationBar from "@/components/common/NavigationBar";
 import BaseLayout from "@/components/layout/BaseLayout";
 import Header from "@/components/layout/Header";
 import { apiClient } from "@/lib/api-client";
@@ -8,7 +9,6 @@ import { getRevalidateTime } from "@/lib/isg-config";
 import { headers } from "next/headers";
 
 export const revalidate = getRevalidateTime('novel');
-
 interface NovelChapterPageProps {
     params: {
         locale: Locale;
@@ -23,20 +23,24 @@ export default async function NovelChapter({ params }: NovelChapterPageProps) {
     const cId = chapterId.split('_')[1];
 
     try {
-        const [novelRes, chapterRes] = await Promise.all([
+        const [novelRes, chapterRes, ChapterListRes] = await Promise.all([
             apiClient.getNovelDetail(nId),
-            apiClient.getNovelChapterDetail(nId, cId)
+            apiClient.getNovelChapterDetail(nId, cId),
+            apiClient.getNovelChapterList(nId)
         ]);
 
         const novelData = novelRes.data;
         const chapterData = chapterRes.data;
         const headersList = await headers();
         const deviceInfo = getDeviceFromHeaders(headersList);
+        const chapterList = ChapterListRes.data;
         console.log('chapterData', chapterData)
+
 
         return (
             <BaseLayout deviceType={deviceInfo.type}>
-                <Header deviceType={deviceInfo.type} />
+                <Header deviceType={deviceInfo.type} locale={locale} />
+                <NavigationBar locale={locale} novelId={novelId} novelTitle={novelData.title} title={chapterData.title}></NavigationBar>
                 <ChapterReaderPage
                     novel={novelData}
                     chapter={chapterData}
@@ -44,6 +48,7 @@ export default async function NovelChapter({ params }: NovelChapterPageProps) {
                     novelId={novelId}
                     chapterId={chapterId}
                     deviceType={deviceInfo.type}
+                    chapterList={chapterList}
                 />
             </BaseLayout>
         );

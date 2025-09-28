@@ -14,24 +14,26 @@ interface AllNovelSectionProps {
  */
 export default function AllNovelSection({ deviceType, homeData }: AllNovelSectionProps) {
   const isMobile = deviceType === 'mobile';
-  
+
   // 获取所有小说数据，合并所有 columnList 中的 novelList
   const allNovels = homeData?.columnList.flatMap(column => column.novelList) || [];
-  
+
   return (
     <div>
       <div className="flex justify-between items-center mb-4">
         <h2 className="text-lg font-bold text-gray-900">All Novel</h2>
         <a href="#" className="text-blue-600 text-sm">More</a>
       </div>
-      
+
       {isMobile ? (
         <div className="space-y-4">
           {allNovels.map((novel) => (
             <div key={novel.id} className="flex bg-white rounded-lg shadow p-3">
               <div className="w-16 h-20 bg-gray-200 rounded-lg mr-3 flex-shrink-0">
-                <ImageWithFallback 
-                  src={novel.cover} 
+                <ImageWithFallback
+                  width={64}
+                  height={80}
+                  src={novel.cover}
                   alt={novel.title}
                   className="w-full h-full object-cover rounded-lg"
                   fallbackClassName="w-full h-full bg-gray-300 rounded-lg"
@@ -56,8 +58,10 @@ export default function AllNovelSection({ deviceType, homeData }: AllNovelSectio
           {allNovels.map((novel) => (
             <div key={novel.id} className="bg-white rounded-lg shadow hover:shadow-lg transition-shadow">
               <div className="aspect-w-3 aspect-h-4 bg-gray-200 rounded-t-lg">
-                <ImageWithFallback 
-                  src={novel.cover} 
+                <ImageWithFallback
+                  width={300}
+                  height={192}
+                  src={novel.cover}
                   alt={novel.title}
                   className="w-full h-48 object-cover rounded-t-lg"
                   fallbackClassName="w-full h-48 bg-gray-300 rounded-t-lg"

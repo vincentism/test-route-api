@@ -1,6 +1,6 @@
 'use client';
 
-import { Locale, localeNames, locales } from '@/lib/i18n';
+import { getSupportedLocales, Locale, localeNames } from '@/lib/i18n';
 import { usePathname, useRouter } from 'next/navigation';
 import { useState } from 'react';
 
@@ -41,15 +41,14 @@ export default function LanguageSwitcher({ currentLocale, className = '' }: Lang
       {isOpen && (
         <div className="absolute top-full left-0 mt-1 w-48 bg-white rounded-lg shadow-lg border border-gray-200 z-50">
           <div className="py-1">
-            {locales.map((locale) => (
+            {getSupportedLocales().map((locale) => (
               <button
                 key={locale}
-                onClick={() => handleLanguageChange(locale)}
-                className={`w-full text-left px-4 py-2 text-sm hover:bg-gray-100 transition-colors ${
-                  locale === currentLocale ? 'bg-blue-50 text-blue-600' : 'text-gray-700'
-                }`}
+                onClick={() => handleLanguageChange(locale as Locale)}
+                className={`w-full text-left px-4 py-2 text-sm hover:bg-gray-100 transition-colors ${locale === currentLocale ? 'bg-blue-50 text-blue-600' : 'text-gray-700'
+                  }`}
               >
-                {localeNames[locale]}
+                {localeNames[locale as Locale]}
               </button>
             ))}
           </div>

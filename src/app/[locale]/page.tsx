@@ -65,7 +65,7 @@ export default async function Home({ params }: HomePageProps) {
 
   return (
     <BaseLayout deviceType={deviceInfo.type}>
-      <Header deviceType={deviceInfo.type} />
+      <Header deviceType={deviceInfo.type} locale={locale} config={config} homeList={homeList} />
       <HomePage deviceType={deviceInfo.type} config={config} homeData={homeData} locale={locale} homeList={homeList} />
     </BaseLayout>
   );

@@ -14,7 +14,7 @@ import { headers } from 'next/headers';
 interface StoryPageProps {
     params: {
         locale: Locale;
-        id: string;
+        homeId: string;
     };
 }
 
@@ -46,7 +46,7 @@ export async function generateMetadata({ params }: StoryPageProps): Promise<Meta
 
 
 export default async function Story({ params }: StoryPageProps) {
-    const { locale, id } = await params;
+    const { locale, homeId } = await params;
 
     // 获取设备信息
     const headersList = await headers();
@@ -60,15 +60,15 @@ export default async function Story({ params }: StoryPageProps) {
 
     const homeList = homeListResponse.data;
     console.log(homeList);
-    const firstHomeId = id.split('_')[1];
+    const firstHomeId = homeId.split('_')[1];
     const homeDetailResponse = await apiClient.getHomeDetail(firstHomeId);
     const homeData = homeDetailResponse.data;
     console.log(homeData);
 
     return (
         <BaseLayout deviceType={deviceInfo.type}>
-            <Header deviceType={deviceInfo.type} />
-            <HomePage deviceType={deviceInfo.type} config={config} homeData={homeData} locale={locale} homeList={homeList} />
+            <Header deviceType={deviceInfo.type} locale={locale} />
+            <HomePage deviceType={deviceInfo.type} config={config} homeData={homeData} locale={locale} homeList={homeList} homeId={homeId} />
         </BaseLayout>
     );
 }

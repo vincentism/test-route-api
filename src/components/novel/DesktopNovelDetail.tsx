@@ -1,7 +1,12 @@
-import { NovelItem } from "@/types/api";
+import { ConfigData, NovelChapterListItem, NovelItem } from "@/types/api";
 
 interface DesktopNovelDetailProps {
   novel: NovelItem;
+  config?: ConfigData | null;
+  chapters: NovelChapterListItem[];
+  locale: string;
+  novelId: string;
+  firstChapter: NovelChapterListItem;
 }
 
 /**

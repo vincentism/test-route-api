@@ -1,24 +1,61 @@
+'use client';
+
 import { ConfigData, HomeData, HomeListItem } from '@/types/api';
 import Link from 'next/link';
+import { useEffect } from 'react';
 import { Style1, Style2, Style3 } from './sections/MobileCommon';
 interface MobileHomePageProps {
   config?: ConfigData | null;
   homeData?: HomeData | null;
   homeList?: HomeListItem[];
   locale: string;
+  homeId?: string;
 }
 
 /**
  * 移动端首页
  * 参考图片中的移动端布局
  */
-export default function MobileHomePage({ config, homeData, homeList, locale }: MobileHomePageProps) {
+export default function MobileHomePage({ config, homeData, homeList, locale, homeId }: MobileHomePageProps) {
+  const firstHomeId = homeId?.split('_')[1];
+
+  // 客户端滚动逻辑 - 在同一个组件中使用 React 钩子
+  useEffect(() => {
+    console.log('🔵 客户端 useEffect 执行 - 只在浏览器中执行');
+
+    if (!firstHomeId) return;
+
+    const scrollToActiveCategory = () => {
+      const activeCategory = document.getElementById('active-category');
+      if (activeCategory) {
+        activeCategory.scrollIntoView({
+          behavior: 'smooth',
+          block: 'nearest',
+          inline: 'center'
+        });
+      }
+    };
+
+    // 延迟执行，确保 DOM 完全渲染
+    const timer = setTimeout(scrollToActiveCategory, 100);
+
+    return () => clearTimeout(timer);
+  }, [firstHomeId]);
+
+  // 这个 console.log 会在服务端和客户端都执行
+  console.log('🟢 组件函数执行 - 服务端和客户端都会执行');
+
   return (
     <div className="min-h-screen bg-[#F8F9F9]">
       <section className="px-[1.6rem] py-[1.2rem] whitespace-nowrap overflow-x-auto">
         {homeList?.map((item) => (
-          <Link href={`/${locale}/stories/${item.title.replaceAll(' ', '-')}_${item.id}`} className="bg-[#F4F5F3] rounded-[0.8rem] p-[1.2rem] inline-block mr-[1.2rem]" key={item.id}>
-            <span className='text-[#FF598A] text-[1.2rem] font-bold'> {item.title}</span>
+          <Link
+            id={firstHomeId === item.id ? 'active-category' : undefined}
+            href={`/${locale}/stories/${item.title.replaceAll(' ', '-')}_${item.id}`}
+            className={`rounded-[0.8rem] p-[1.2rem] inline-block mr-[1.2rem] ${firstHomeId === item.id ? 'bg-[#FF598A] text-white' : 'bg-[#F4F5F6]'}`}
+            key={item.id}
+          >
+            <span className={`text-[#FF598A] text-[1.2rem] font-bold ${firstHomeId === item.id ? 'text-white' : ''}`}> {item.title} </span>
           </Link>
         ))}
       </section>
@@ -38,6 +75,9 @@ export default function MobileHomePage({ config, homeData, homeList, locale }: M
             return <Style1 key={column.columnId} title={column.name} category={`column-${column.columnId}`} columnData={column} locale={locale} />
         }
       })}
+
+
+      <span className='hidden bg-[#FF598A] bg-[#F4F5F6]'></span>
     </div>
   );
 }

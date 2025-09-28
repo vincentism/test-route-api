@@ -18,16 +18,17 @@ export interface NovelDetailPageProps {
   chapters: NovelChapterListItem[];
   locale: string;
   novelId: string;
+  firstChapter: NovelChapterListItem;
 }
 
 /**
  * 小说详情页组件
  * 根据设备类型渲染不同的详情页内容
  */
-export default function NovelDetailPage({ deviceType, novel, chapters, locale, novelId }: NovelDetailPageProps) {
+export default function NovelDetailPage({ deviceType, novel, chapters, locale, novelId, firstChapter }: NovelDetailPageProps) {
   if (deviceType === 'mobile') {
-    return <MobileNovelDetail novel={novel} chapters={chapters} locale={locale} novelId={novelId} />;
+    return <MobileNovelDetail novel={novel} chapters={chapters} locale={locale} novelId={novelId} firstChapter={firstChapter} />;
   }
 
-  return <DesktopNovelDetail novel={novel} />;
+  return <DesktopNovelDetail novel={novel} chapters={chapters} locale={locale} novelId={novelId} firstChapter={firstChapter} />;
 }

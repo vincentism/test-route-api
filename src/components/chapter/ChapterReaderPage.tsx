@@ -1,4 +1,4 @@
-import { NovelChapterListItem, NovelItem } from '@/types/api';
+import { NovelChapterListData, NovelChapterListItem, NovelItem } from '@/types/api';
 import DesktopChapterReader from './DesktopChapterReader';
 import MobileChapterReader from './MobileChapterReader';
 
@@ -9,6 +9,7 @@ interface ChapterReaderPageProps {
     novelId: string;
     chapterId: string;
     deviceType: 'mobile' | 'desktop';
+    chapterList: NovelChapterListData
 }
 
 /**
@@ -21,7 +22,8 @@ export default function ChapterReaderPage({
     locale,
     novelId,
     chapterId,
-    deviceType
+    deviceType,
+    chapterList
 }: ChapterReaderPageProps) {
     if (deviceType === 'mobile') {
         return (
@@ -31,6 +33,7 @@ export default function ChapterReaderPage({
                 locale={locale}
                 novelId={novelId}
                 chapterId={chapterId}
+                chapterList={chapterList}
             />
         );
     }

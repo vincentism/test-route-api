@@ -23,9 +23,15 @@ export default async function Novel({ params }: NovelPageProps) {
 
   const id = arrParams[arrParams.length - 1]
   const [novelRes, chapterRes] = await Promise.all([await apiClient.getNovelDetail(id), await apiClient.getNovelChapterList(id)]);
+
   console.log(chapterRes)
   const novelData = novelRes.data;
   const chapterListData = chapterRes.data.list;
+
+  const cId = chapterListData && chapterListData[0]?.id;
+
+  const chapterDetail = await apiClient.getNovelChapterDetail(id, cId)
+
 
   // 获取设备信息
   const headersList = await headers();
@@ -33,8 +39,8 @@ export default async function Novel({ params }: NovelPageProps) {
 
   return (
     <BaseLayout deviceType={deviceInfo.type}>
-      <Header deviceType={deviceInfo.type} />
-      <NovelDetailPage deviceType={deviceInfo.type} novel={novelData} chapters={chapterListData} locale={locale} novelId={novelId} />
+      <Header deviceType={deviceInfo.type} locale={locale} />
+      <NovelDetailPage deviceType={deviceInfo.type} novel={novelData} chapters={chapterListData} locale={locale} novelId={novelId} firstChapter={chapterDetail.data} />
     </BaseLayout>
   );
 }

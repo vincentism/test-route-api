@@ -2,18 +2,22 @@ import { NovelChapterListItem, NovelItem } from '@/types/api';
 import Link from 'next/link';
 import Icon from '../common/Icon';
 import ImageWithFallback from '../common/ImageWithFallback';
+import ShareButtons from '../common/ShareButtons';
+import NovelDetail from './NovelDetail';
+import NovelIntroduction from './NovelIntroduction';
 
 interface MobileNovelDetailProps {
   novel: NovelItem;
   chapters: NovelChapterListItem[];
   locale: string;
   novelId: string;
+  firstChapter: NovelChapterListItem;
 }
 
 /**
  * 移动端小说详情页
  */
-export default function MobileNovelDetail({ novel, chapters, locale, novelId }: MobileNovelDetailProps) {
+export default function MobileNovelDetail({ novel, chapters, locale, novelId, firstChapter }: MobileNovelDetailProps) {
   return (
     <div className="min-h-screen bg-[#F8F8FA]">
       {/* 小说封面和基本信息 */}
@@ -41,23 +45,15 @@ export default function MobileNovelDetail({ novel, chapters, locale, novelId }: 
       </div>
 
       {/* 小说简介 */}
+      <NovelIntroduction novel={novel} />
 
-      <div className="bg-white  p-[1.6rem] mb-[1rem]">
-        <div className="mb-[1rem]">
-          {novel.tagList.map((tag) => (
-            <div key={tag.id} className="text-[1.4rem] text-[#FF598A] inline-block bg-[#FEECF5] mr-[1rem] px-[1rem] rounded-full mb-[0.5rem] h-[3rem] leading-[3rem]">
-              {tag.name}
-            </div>
-          ))}
-        </div>
-        <h2 className="text-black text-[1.6rem] font-bold">Introduction</h2>
-        <p className="text-[1.6rem] leading-[2.1rem] text-gray-600 line-clamp-3">
-          {novel.summary}
-        </p>
-        <div className='h-[2.1rem] leading-[2.1rem text-right'>
-          <Icon name="arrowDown" size={13} color="#999" />
-        </div>
-      </div>
+      {/* 小说详情 */}
+      <NovelDetail nextUrl={`/${locale}/novel/${novelId}/${chapters[1].title.replaceAll(' ', '-')}_${chapters[1].id}`} firstChapter={firstChapter} />
+
+      <ShareButtons
+        shareUrl={`${typeof window !== 'undefined' ? window.location.origin : ''}/${locale}/novel/${novelId}`}
+        shareText={`${novel.title} by ${novel.author}`}
+      />
 
       {/* 章节列表 */}
       <div className="bg-white p-[1.6rem]">
@@ -72,17 +68,17 @@ export default function MobileNovelDetail({ novel, chapters, locale, novelId }: 
         </div>
       </div>
 
-      <div className='fixed bottom-0 left-0 right-0 h-[6rem] bg-white border-t border-[#eee] flex items-center '>
-        <div className='flex-1 flex items-center justify-center text-[#FF598A]'>
+      <div className='fixed bottom-0 left-0 right-0 h-[6rem] bg-white border-t border-[#eee] flex items-center'>
+        <Link href={`/${locale}/novel/${novelId}/${chapters[0].title.replaceAll(' ', '-')}_${chapters[0].id}`} className='flex-1 flex items-center justify-center text-[#FF598A] h-full' >
           <span className='text-[1.5rem] font-bold'>Read Now</span>
-        </div>
+        </Link>
         <div className='h-full w-[1px] bg-[#eee]'>
 
         </div>
-        <div className='flex-1 flex items-center justify-center text-black'>
+        <div className='flex-1 flex items-center justify-center text-black h-full'>
           <span className='text-[1.5rem] font-bold'>Download</span>
         </div>
       </div>
-    </div>
+    </div >
   );
 }
