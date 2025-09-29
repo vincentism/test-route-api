@@ -67,7 +67,7 @@ export default async function Story({ params }: StoryPageProps) {
 
     return (
         <BaseLayout deviceType={deviceInfo.type}>
-            <Header deviceType={deviceInfo.type} locale={locale} />
+            <Header deviceType={deviceInfo.type} locale={locale} homeId={homeId} homeData={homeData} homeList={homeList} config={config} />
             <HomePage deviceType={deviceInfo.type} config={config} homeData={homeData} locale={locale} homeList={homeList} homeId={homeId} />
         </BaseLayout>
     );

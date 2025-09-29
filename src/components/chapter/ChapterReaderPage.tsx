@@ -45,6 +45,7 @@ export default function ChapterReaderPage({
             locale={locale}
             novelId={novelId}
             chapterId={chapterId}
+            chapterList={chapterList}
         />
     );
 }

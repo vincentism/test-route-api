@@ -21,5 +21,5 @@ export default function HomePage({ deviceType, config, homeData, homeList, local
     return <MobileHomePage config={config} homeData={homeData} homeList={homeList} locale={locale} homeId={homeId} />;
   }
 
-  return <DesktopHomePage config={config} homeData={homeData} locale={locale} />;
+  return <DesktopHomePage config={config} homeData={homeData} locale={locale} homeList={homeList} homeId={homeId} />;
 }

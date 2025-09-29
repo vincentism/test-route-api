@@ -53,45 +53,51 @@ export default function ShareButtons({ shareUrl, shareText }: ShareButtonsProps)
     return (
         <>
             {/* 分享按钮区域 */}
-            <div className="bg-white p-[1.6rem] mb-[1rem]">
-                <h2 className="text-black text-[1.6rem] font-bold mb-[1.5rem]">Share the book</h2>
-                <div className="flex justify-between items-center">
+            <div className="space-y-4">
+                <div className="grid grid-cols-2 gap-3">
                     <button
                         onClick={shareToFacebook}
-                        className="flex flex-col items-center justify-center w-[4.8rem] h-[4.8rem] rounded-full bg-[#1877F2] hover:bg-[#166FE5] transition-colors"
+                        className="flex items-center justify-center gap-3 p-4 rounded-xl bg-[#1877F2] hover:bg-[#166FE5] transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl"
                     >
                         <Icon name="facebook" size={20} color="white" />
+                        <span className="text-white font-semibold text-sm">Facebook</span>
                     </button>
                     <button
                         onClick={shareToTwitter}
-                        className="flex flex-col items-center justify-center w-[4.8rem] h-[4.8rem] rounded-full bg-[#1DA1F2] hover:bg-[#1A91DA] transition-colors"
+                        className="flex items-center justify-center gap-3 p-4 rounded-xl bg-[#1DA1F2] hover:bg-[#1A91DA] transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl"
                     >
                         <Icon name="twitter" size={20} color="white" />
+                        <span className="text-white font-semibold text-sm">Twitter</span>
                     </button>
                     <button
                         onClick={shareToWhatsApp}
-                        className="flex flex-col items-center justify-center w-[4.8rem] h-[4.8rem] rounded-full bg-[#25D366] hover:bg-[#22C55E] transition-colors"
+                        className="flex items-center justify-center gap-3 p-4 rounded-xl bg-[#25D366] hover:bg-[#22C55E] transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl"
                     >
                         <Icon name="whatsapp" size={20} color="white" />
+                        <span className="text-white font-semibold text-sm">WhatsApp</span>
                     </button>
                     <button
                         onClick={shareToReddit}
-                        className="flex flex-col items-center justify-center w-[4.8rem] h-[4.8rem] rounded-full bg-[#FF4500] hover:bg-[#E63900] transition-colors"
+                        className="flex items-center justify-center gap-3 p-4 rounded-xl bg-[#FF4500] hover:bg-[#E63900] transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl"
                     >
                         <Icon name="reddit" size={20} color="white" />
-                    </button>
-                    <button
-                        onClick={copyToClipboard}
-                        className="flex flex-col items-center justify-center w-[4.8rem] h-[4.8rem] rounded-full bg-[#6B7280] hover:bg-[#4B5563] transition-colors"
-                    >
-                        <Icon name="copy" size={20} color="white" />
+                        <span className="text-white font-semibold text-sm">Reddit</span>
                     </button>
                 </div>
+
+                {/* 复制链接按钮 */}
+                <button
+                    onClick={copyToClipboard}
+                    className="w-full flex items-center justify-center gap-3 p-4 rounded-xl bg-gray-600 hover:bg-gray-700 transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl"
+                >
+                    <Icon name="copy" size={20} color="white" />
+                    <span className="text-white font-semibold">Copy Link</span>
+                </button>
             </div>
 
             {/* 复制成功提示 */}
             {showCopyNotification && (
-                <div className="fixed top-20 left-1/2 transform -translate-x-1/2 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg z-50">
+                <div className="fixed top-20 left-1/2 transform -translate-x-1/2 bg-green-500 text-white px-6 py-3 rounded-xl shadow-lg z-50 animate-bounce">
                     <div className="flex items-center space-x-2">
                         <Icon name="copy" size={16} color="white" />
                         <span className="text-sm font-medium">Link copied to clipboard!</span>

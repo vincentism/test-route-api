@@ -1,4 +1,14 @@
+'use client';
+
 import { ConfigData, NovelChapterListItem, NovelItem } from "@/types/api";
+import Link from 'next/link';
+import { useState } from 'react';
+import Icon from '../common/Icon';
+import ChapterPreview from './components/ChapterPreview';
+import CompactShareButtons from './components/CompactShareButtons';
+import FixedQRCode from './components/FixedQRCode';
+import NovelHeader from './components/NovelHeader';
+import RelatedNovels from './components/RelatedNovels';
 
 interface DesktopNovelDetailProps {
   novel: NovelItem;
@@ -10,100 +20,164 @@ interface DesktopNovelDetailProps {
 }
 
 /**
- * PC端小说详情页
+ * PC端小说详情页 - 全新设计，参考现代阅读平台UI
  */
-export default function DesktopNovelDetail({ novel }: DesktopNovelDetailProps) {
+export default function DesktopNovelDetail({
+  novel,
+  chapters,
+  locale,
+  novelId,
+  firstChapter
+}: DesktopNovelDetailProps) {
+  const [activeTab, setActiveTab] = useState<'overview' | 'catalog'>('overview');
+  const [isSummaryExpanded, setIsSummaryExpanded] = useState(false);
+  const [isChapterExpanded, setIsChapterExpanded] = useState(false);
+
+  // 格式化更新时间
+  const formatUpdateTime = (timestamp: number) => {
+    const date = new Date(timestamp);
+    return date.toLocaleDateString('en-US', {
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric'
+    });
+  };
+
   return (
-    <div className="min-h-screen bg-white">
-      <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        {/* 小说封面和基本信息 */}
-        <div className="bg-white rounded-lg shadow p-8 mb-8">
-          <div className="flex space-x-8">
-            <div className="w-48 h-64 bg-gray-200 rounded-lg flex-shrink-0">
-              <div className="w-full h-full bg-gray-300 rounded-lg"></div>
-            </div>
-            <div className="flex-1">
-              <h1 className="text-3xl font-bold text-gray-900 mb-4">
-                {novel.title}
-              </h1>
-              <p className="text-lg text-gray-600 mb-4">作者：{novel.author}</p>
-              <div className="flex space-x-4 mb-6">
-                <button className="bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors">
-                  开始阅读
-                </button>
-                <button className="border border-gray-300 text-gray-700 px-6 py-3 rounded-lg font-semibold hover:bg-gray-50 transition-colors">
-                  收藏
-                </button>
-                <button className="border border-gray-300 text-gray-700 px-6 py-3 rounded-lg font-semibold hover:bg-gray-50 transition-colors">
-                  分享
-                </button>
-              </div>
-              <div className="grid grid-cols-3 gap-4 text-sm text-gray-600">
-                <div>
-                  <span className="font-medium">状态：</span>
-                  <span>连载中</span>
-                </div>
-                <div>
-                  <span className="font-medium">字数：</span>
-                  <span>50万字</span>
-                </div>
-                <div>
-                  <span className="font-medium">更新：</span>
-                  <span>2024-01-01</span>
-                </div>
-              </div>
-            </div>
+    <div className="min-h-screen bg-white pt-20">
+      {/* 小说头部信息 */}
+      <NovelHeader novel={novel} chapters={chapters} locale={locale} novelId={novelId} />
+
+      {/* 分享按钮 */}
+      <div className="max-w-7xl mx-auto px-6 mb-8">
+        <CompactShareButtons
+          shareUrl={`${typeof window !== 'undefined' ? window.location.origin : ''}/${locale}/novel/${novelId}`}
+          shareText={`${novel.title} by ${novel.author}`}
+        />
+      </div>
+
+      <main className="max-w-7xl mx-auto px-6 pb-8">
+        {/* 标签页导航 */}
+        <div className="flex items-center justify-between mb-6">
+          <div className="flex border-b border-gray-200">
+            <button
+              onClick={() => setActiveTab('overview')}
+              className={`px-6 py-3 text-sm font-semibold border-b-2 transition-colors ${activeTab === 'overview'
+                ? 'border-pink-600 text-pink-600'
+                : 'border-transparent text-gray-600 hover:text-gray-900'
+                }`}
+            >
+              Overview
+            </button>
+            <button
+              onClick={() => setActiveTab('catalog')}
+              className={`px-6 py-3 text-sm font-semibold border-b-2 transition-colors ${activeTab === 'catalog'
+                ? 'border-pink-600 text-pink-600'
+                : 'border-transparent text-gray-600 hover:text-gray-900'
+                }`}
+            >
+              Catalog
+            </button>
           </div>
+          <button className="bg-pink-600 text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-pink-700 transition-colors">
+            SCAN CODE TO READ ON APP
+          </button>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {/* 小说简介 */}
-          <div className="lg:col-span-2">
-            <div className="bg-white rounded-lg shadow p-6 mb-6">
-              <h2 className="text-xl font-semibold mb-4">简介</h2>
-              <p className="text-gray-600 leading-relaxed">
-                {novel.description}
-              </p>
-            </div>
-
-            {/* 章节列表 */}
-            <div className="bg-white rounded-lg shadow p-6">
-              <h2 className="text-xl font-semibold mb-4">章节列表</h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
-                {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((i) => (
-                  <div key={i} className="flex justify-between items-center py-3 px-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors">
-                    <span className="text-gray-900">第{i}章 章节标题</span>
-                    <span className="text-sm text-gray-500">免费</span>
-                  </div>
-                ))}
+        {/* 内容区域 */}
+        {activeTab === 'overview' ? (
+          <div className="space-y-8">
+            {/* 简介 */}
+            <div className="bg-white rounded-xl border border-gray-200 p-6">
+              <h2 className="text-2xl font-bold mb-4 text-gray-900 flex items-center gap-2">
+                <div className="w-1 h-6 bg-purple-600 rounded-full"></div>
+                Synopsis
+              </h2>
+              <div className="relative">
+                <p className={`text-gray-700 leading-relaxed transition-all duration-300 ${isSummaryExpanded ? '' : 'line-clamp-4'
+                  }`}>
+                  {novel.summary}
+                </p>
+                {novel.summary.length > 200 && (
+                  <button
+                    onClick={() => setIsSummaryExpanded(!isSummaryExpanded)}
+                    className="mt-4 text-pink-600 hover:text-pink-700 font-semibold flex items-center gap-2 transition-colors"
+                  >
+                    <span>{isSummaryExpanded ? 'Show Less' : 'Show More'}</span>
+                    <Icon
+                      name="arrowDown"
+                      size={16}
+                      color="currentColor"
+                      className={`transition-transform duration-300 ${isSummaryExpanded ? 'rotate-180' : ''}`}
+                    />
+                  </button>
+                )}
               </div>
             </div>
-          </div>
 
-          {/* 侧边栏 */}
-          <div className="space-y-6">
-            {/* 推荐小说 */}
-            <div className="bg-white rounded-lg shadow p-6">
-              <h3 className="text-lg font-semibold mb-4">推荐小说</h3>
-              <div className="space-y-3">
-                {[1, 2, 3].map((i) => (
-                  <div key={i} className="flex space-x-3">
-                    <div className="w-12 h-16 bg-gray-200 rounded flex-shrink-0">
-                      <div className="w-full h-full bg-gray-300 rounded"></div>
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <h4 className="text-sm font-medium text-gray-900 line-clamp-2">
-                        推荐小说 {i}
-                      </h4>
-                      <p className="text-xs text-gray-500 mt-1">作者名称</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
+            {/* 第一章预览 */}
+            <ChapterPreview
+              firstChapter={firstChapter}
+              novelId={novelId}
+              locale={locale}
+            />
+
+            {/* 推荐小说 - 移动到第一章下方 */}
+            <RelatedNovels
+              relatedNovels={novel.relatedNovelList}
+              locale={locale}
+            />
           </div>
-        </div>
+        ) : (
+          /* 目录 */
+          <div className="bg-white rounded-xl border border-gray-200 p-6">
+            <h2 className="text-2xl font-bold mb-6 text-gray-900 flex items-center gap-2">
+              <div className="w-1 h-6 bg-purple-600 rounded-full"></div>
+              Latest chapter
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {(isChapterExpanded ? chapters : chapters.slice(0, 6)).map((chapter) => (
+                <Link
+                  key={chapter.id}
+                  href={`/${locale}/novel/${novelId}/${chapter.title.replaceAll(' ', '-')}_${chapter.id}`}
+                  className="group p-4 border border-gray-200 rounded-lg hover:border-pink-300 hover:bg-pink-50 transition-all duration-200"
+                >
+                  <div className="flex justify-between items-start mb-2">
+                    <h3 className="text-pink-600 font-semibold text-sm group-hover:text-pink-700 transition-colors">
+                      {novel.title}
+                    </h3>
+                    <span className="text-xs text-gray-500">
+                      <Icon name="clock" size={12} className="inline mr-1" />
+                      {formatUpdateTime(novel.lastChapterUpdateTime)}
+                    </span>
+                  </div>
+                  <div className="text-gray-900 font-medium mb-2 group-hover:text-pink-600 transition-colors">
+                    Chapter {chapter.chapterNum}
+                  </div>
+                  <p className="text-sm text-gray-600 line-clamp-2">
+                    {chapter.title}
+                  </p>
+                </Link>
+              ))}
+            </div>
+            {chapters.length > 6 && (
+              <div className="text-center mt-6">
+                <button
+                  onClick={() => setIsChapterExpanded(!isChapterExpanded)}
+                  className="bg-pink-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-pink-700 transition-colors"
+                >
+                  {isChapterExpanded ? 'Show Less' : 'More Chapters'}
+                </button>
+              </div>
+            )}
+          </div>
+        )}
       </main>
+
+      {/* 固定在右下角的二维码 */}
+      <FixedQRCode
+        url={`${typeof window !== 'undefined' ? window.location.origin : ''}/${locale}/novel/${novelId}`}
+      />
     </div>
   );
 }

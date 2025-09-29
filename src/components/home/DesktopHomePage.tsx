@@ -1,52 +1,41 @@
-import { ConfigData, HomeData } from '@/types/api';
-import AllNovelSection from './sections/AllNovelSection';
-import CategorySection from './sections/CategorySection';
-import TrendingSection from './sections/TrendingSection';
+import { ConfigData, HomeData, HomeListItem } from '@/types/api';
+import { Style1, Style2, Style3 } from './sections/DesktopCommon';
 
 interface DesktopHomePageProps {
   config?: ConfigData | null;
   homeData?: HomeData | null;
   locale: string;
+  homeList?: HomeListItem[];
+  homeId?: string;
 }
 
 /**
  * PC端首页
  * 使用更宽的布局和不同的组件排列
  */
-export default function DesktopHomePage({ config, homeData, locale }: DesktopHomePageProps) {
+export default function DesktopHomePage({ config, homeData, homeList, locale, homeId }: DesktopHomePageProps) {
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-white pt-16">
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        {/* 配置信息显示 */}
-        {config && (
-          <div className="bg-white rounded-lg shadow p-6 mb-8">
-            <h2 className="text-xl font-semibold mb-4">应用配置</h2>
-            {/* 这里可以添加配置显示逻辑 */}
-          </div>
-        )}
-
-        {/* 热门推荐区域 */}
-        <section className="mb-8">
-          <TrendingSection deviceType="desktop" homeData={homeData} />
-        </section>
-
-        {/* 分类区域 - 网格布局 */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
-          {homeData?.columnList.map((column, index) => (
-            <CategorySection 
-              key={column.columnId}
-              title={column.name} 
-              deviceType="desktop"
-              category={`column-${column.columnId}`}
-              columnData={column}
-              locale={locale}
-            />
-          ))}
-        </div>
 
         {/* 所有小说区域 */}
         <section>
-          <AllNovelSection deviceType="desktop" homeData={homeData} />
+          {/* 分类区域 */}
+          {homeData?.columnList.map((column, index) => {
+            switch (column.style) {
+              case 1:
+                return <Style1 key={column.columnId} title={column.name} category={`column-${column.columnId}`} columnData={column} locale={locale} />
+
+              case 2:
+                return <Style2 key={column.columnId} title={column.name} category={`column-${column.columnId}`} columnData={column} locale={locale} />
+
+              case 3:
+                return <Style3 key={column.columnId} title={column.name} category={`column-${column.columnId}`} columnData={column} locale={locale} />
+
+              default:
+                return <Style1 key={column.columnId} title={column.name} category={`column-${column.columnId}`} columnData={column} locale={locale} />
+            }
+          })}
         </section>
       </main>
     </div>

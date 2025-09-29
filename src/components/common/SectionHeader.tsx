@@ -25,3 +25,22 @@ export function SectionHeader({
         </div>
     );
 }
+
+
+export function DesktopSectionHeader({
+    title,
+    moreHref = "#",
+    className = ""
+}: SectionHeaderProps) {
+    return (
+        <div className={`flex justify-between items-center leading-[1] ${className}`}>
+            <h2 className="text-[22px] font-bold text-black">{title}</h2>
+            <Link
+                href={moreHref}
+                className="text-[#999] text-[16px] hover:text-[#666] transition-colors flex items-center gap-1"
+            >
+                More <Icon name="more" size={10} className="text-[#999]" />
+            </Link>
+        </div>
+    );
+}

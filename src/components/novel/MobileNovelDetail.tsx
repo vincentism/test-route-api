@@ -55,9 +55,41 @@ export default function MobileNovelDetail({ novel, chapters, locale, novelId, fi
         shareText={`${novel.title} by ${novel.author}`}
       />
 
+      {/* 推荐小说 */}
+      {novel.relatedNovelList && novel.relatedNovelList.length > 0 && (
+        <div className="bg-white p-[1.6rem] mb-[1rem]">
+          <h2 className="text-black text-[1.6rem] font-bold mb-[1.2rem]">Related Novels</h2>
+          <div className="space-y-[1.2rem]">
+            {novel.relatedNovelList.slice(0, 3).map((relatedNovel) => (
+              <Link
+                key={relatedNovel.id}
+                href={`/${locale}/novel/${relatedNovel.id}`}
+                className="flex space-x-[1.2rem] group"
+              >
+                <div className="w-[6rem] h-[8rem] bg-gray-200 rounded-lg flex-shrink-0 overflow-hidden">
+                  <ImageWithFallback
+                    width={60}
+                    height={80}
+                    src={relatedNovel.cover}
+                    alt={relatedNovel.title}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                  />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <h3 className="text-[1.4rem] font-medium text-black line-clamp-2 group-hover:text-[#FF598A] transition-colors">
+                    {relatedNovel.title}
+                  </h3>
+                  <p className="text-[1.2rem] text-gray-500 mt-[0.4rem]">Novel</p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      )}
+
       {/* 章节列表 */}
       <div className="bg-white p-[1.6rem]">
-        <h2 className="text-black text-[1.6rem] font-bold">3222 Chapters</h2>
+        <h2 className="text-black text-[1.6rem] font-bold">{chapters.length} Chapters</h2>
         <div>
           {chapters.map((chapter) => (
             <Link href={`/${locale}/novel/${novelId}/${chapter.title.replaceAll(' ', '-')}_${chapter.id}`} key={chapter.id} className="flex justify-between items-center h-[5.5rem] leading-[5.5rem] border-b border-[#eee] last:border-b-0">
