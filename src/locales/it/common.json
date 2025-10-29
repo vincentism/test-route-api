@@ -1,0 +1,110 @@
+{
+    "site": {
+        "name": "NovelMax",
+        "tagline": "Scarica il libro gratuitamente",
+        "download": "Scarica"
+    },
+    "navigation": {
+        "home": "Home",
+        "categories": "Categorie",
+        "trending": "Tendenze",
+        "library": "La Mia Biblioteca"
+    },
+    "novel": {
+        "read": "Leggi",
+        "download": "Scarica",
+        "share": "Condividi",
+        "bookmark": "Segnalibro",
+        "chapters": "Capitoli",
+        "author": "Autore",
+        "status": "Stato",
+        "genre": "Genere",
+        "rating": "Valutazione",
+        "readNow": "Leggi ora",
+        "viewMoreChapters": "Visualizza più capitoli",
+        "viewAllChapters": "Visualizza tutti i capitoli nell'app",
+        "totalChapters": "Totale capitoli",
+        "introduction": "Introduzione",
+        "relatedNovels": "Romanzi correlati"
+    },
+    "common": {
+        "loading": "Caricamento...",
+        "error": "Qualcosa è andato storto",
+        "retry": "Riprova",
+        "search": "Cerca",
+        "filter": "Filtra",
+        "sort": "Ordina"
+    },
+    "language": {
+        "select": "Seleziona lingua",
+        "current": "Lingua attuale"
+    },
+    "header": {
+        "stories": "Storie",
+        "categories": "Categorie",
+        "language": "Lingua"
+    },
+    "reader": {
+        "settings": "Impostazioni di lettura",
+        "fontSize": "Dimensione carattere",
+        "theme": "Tema",
+        "lineHeight": "Altezza riga",
+        "fontWeight": "Spessore carattere",
+        "currentSize": "Dimensione attuale",
+        "themes": {
+            "light": "Predefinito",
+            "green": "Protezione occhi",
+            "brown": "Carta marrone",
+            "dark": "Scuro"
+        },
+        "lineHeights": {
+            "tight": "Stretto",
+            "normal": "Normale",
+            "relaxed": "Rilassato"
+        },
+        "fontWeights": {
+            "normal": "Normale",
+            "medium": "Corsivo",
+            "semibold": "Grassetto"
+        },
+        "reset": "Ripristina predefiniti",
+        "catalog": "Catalogo",
+        "dayMode": "Giorno",
+        "nightMode": "Notte",
+        "viewMoreChapters": "Visualizza più capitoli",
+        "viewAllInApp": "Visualizza tutti i capitoli nell'app",
+        "nextChapter": "Capitolo successivo",
+        "prevChapter": "Capitolo precedente",
+        "download": "Scarica",
+        "next": "Successivo",
+        "prev": "Precedente"
+    },
+    "appDownload": {
+        "tooltip": "Scarica app",
+        "downloadNow": "Scarica ora",
+        "download": "Scarica app",
+        "elegantDownload": "Scarica",
+        "titles": {
+            "modern": "Esperienza di download dell'app",
+            "elegant": "Porta con te una bella lettura",
+            "minimal": "Scopri un'esperienza di lettura migliore"
+        },
+        "descriptions": {
+            "modern": [
+                "🌸 Leggi più scorrevolmente con l'app, segui i tuoi romanzi preferiti in qualsiasi momento, ovunque~",
+                "💕 Nessuna interruzione pubblicitaria, concentrati sul tuo tempo di lettura, scarica ora!",
+                "✨ Segna i tuoi romanzi preferiti, leggi offline, fai della lettura un'abitudine!"
+            ],
+            "elegant": [
+                "📖 Un'esperienza di lettura elegante, lascia che la storia fluisca lentamente nel tuo cuore",
+                "🎀 Un ambiente di lettura puro, senza pop-up, solo grandi libri per te",
+                "🌺 Lista libri personalizzata, conserva la tua lista per sempre"
+            ],
+            "minimal": [
+                "📚 Lettura più scorrevole, aggiornamenti più rapidi, au nell'app per te",
+                "🦋 Interfaccia pulita, lascia che la lettura torni alla purezza",
+                "⭐ Segnalibro con un clic, lettura offline, vivi ogni buon libro"
+            ]
+        }
+    }
+}

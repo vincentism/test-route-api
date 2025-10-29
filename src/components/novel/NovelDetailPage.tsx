@@ -1,15 +1,9 @@
-import { ConfigData, NovelChapterListItem, NovelItem } from '@/types/api';
+import { ConfigData, NovelChapterListItem, NovelItem, AppPlatform } from '@/types/api';
 import { DeviceType } from '@/types/device';
+import { Dictionary } from '@/lib/dictionaries';
 import DesktopNovelDetail from './DesktopNovelDetail';
 import MobileNovelDetail from './MobileNovelDetail';
 
-export interface Novel {
-  id: string;
-  title: string;
-  author: string;
-  description: string;
-  cover: string;
-}
 
 export interface NovelDetailPageProps {
   deviceType: DeviceType;
@@ -19,16 +13,18 @@ export interface NovelDetailPageProps {
   locale: string;
   novelId: string;
   firstChapter: NovelChapterListItem;
+  platformConfig?: AppPlatform;
+  dictionary?: Dictionary;
 }
 
 /**
  * 小说详情页组件
  * 根据设备类型渲染不同的详情页内容
  */
-export default function NovelDetailPage({ deviceType, novel, chapters, locale, novelId, firstChapter }: NovelDetailPageProps) {
+export default function NovelDetailPage({ deviceType, novel, chapters, locale, novelId, firstChapter, platformConfig, dictionary }: NovelDetailPageProps) {
   if (deviceType === 'mobile') {
-    return <MobileNovelDetail novel={novel} chapters={chapters} locale={locale} novelId={novelId} firstChapter={firstChapter} />;
+    return <MobileNovelDetail novel={novel} chapters={chapters} locale={locale} novelId={novelId} firstChapter={firstChapter} dictionary={dictionary} />;
   }
 
-  return <DesktopNovelDetail novel={novel} chapters={chapters} locale={locale} novelId={novelId} firstChapter={firstChapter} />;
+  return <DesktopNovelDetail novel={novel} chapters={chapters} locale={locale} novelId={novelId} firstChapter={firstChapter} platformConfig={platformConfig} dictionary={dictionary} />;
 }

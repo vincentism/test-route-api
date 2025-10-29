@@ -1,5 +1,9 @@
-// 默认语言列表（作为后备）
-const defaultLocales = ['en', 'pl', 'de', 'fr', 'es', 'it', 'pt', 'ru', 'ja', 'ko', 'zh'] as const;
+// 默认语言列表（作为后备）- 包含所有支持的语言
+const defaultLocales = [
+  'en', 'pl', 'de', 'fr', 'es', 'it', 'pt', 'ru',
+  'ar', 'bg', 'cs', 'da', 'el', 'he', 'hr', 'hu',
+  'nl', 'no', 'ro', 'th', 'tr', 'uk', 'vi'
+] as const;
 export type Locale = typeof defaultLocales[number];
 
 // 动态获取支持的语言列表
@@ -7,7 +11,7 @@ let supportedLocales: string[] = [...defaultLocales];
 let defaultLocale: Locale = 'en';
 
 // 从 config-service 更新语言配置
-export function updateLocaleConfig(langList: Array<{lang: string, name: string}>) {
+export function updateLocaleConfig(langList: Array<{ lang: string, name: string }>) {
   if (langList && langList.length > 0) {
     supportedLocales = langList.map(item => item.lang);
     // 确保默认语言在支持的语言列表中
@@ -31,7 +35,15 @@ export function getDefaultLocale(): Locale {
   return defaultLocale;
 }
 
-// 语言显示名称映射
+// 根据语言代码获取对应的国家代码
+export function getCountryByLocale(locale: string): string {
+  if (isValidLocale(locale)) {
+    return localeCountries[locale as Locale];
+  }
+  return localeCountries[defaultLocale];
+}
+
+// 语言显示名称映射（完整版）
 export const localeNames: Record<Locale, string> = {
   en: 'English',
   pl: 'Polski',
@@ -41,12 +53,24 @@ export const localeNames: Record<Locale, string> = {
   it: 'Italiano',
   pt: 'Português',
   ru: 'Русский',
-  ja: '日本語',
-  ko: '한국어',
-  zh: '中文',
+  ar: 'العربية',
+  bg: 'Български',
+  cs: 'Čeština',
+  da: 'Dansk',
+  el: 'Ελληνικά',
+  he: 'עברית',
+  hr: 'Hrvatski',
+  hu: 'Magyar',
+  nl: 'Nederlands',
+  no: 'Norsk',
+  ro: 'Română',
+  th: 'ไทย',
+  tr: 'Türkçe',
+  uk: 'Українська',
+  vi: 'Tiếng Việt',
 };
 
-// 语言对应的国家/地区代码
+// 语言对应的国家/地区代码（完整版）
 export const localeCountries: Record<Locale, string> = {
   en: 'US',
   pl: 'PL',
@@ -56,15 +80,27 @@ export const localeCountries: Record<Locale, string> = {
   it: 'IT',
   pt: 'PT',
   ru: 'RU',
-  ja: 'JP',
-  ko: 'KR',
-  zh: 'CN',
+  ar: 'SA',      // Saudi Arabia
+  bg: 'BG',      // Bulgaria
+  cs: 'CZ',      // Czech Republic
+  da: 'DK',      // Denmark
+  el: 'GR',      // Greece
+  he: 'IL',      // Israel
+  hr: 'HR',      // Croatia
+  hu: 'HU',      // Hungary
+  nl: 'NL',      // Netherlands
+  no: 'NO',      // Norway
+  ro: 'RO',      // Romania
+  th: 'TH',      // Thailand
+  tr: 'TR',      // Turkey
+  uk: 'UA',      // Ukraine
+  vi: 'VN',      // Vietnam
 };
 
 // 检测用户偏好的语言
 export function detectUserLocale(acceptLanguage: string | null): Locale {
   if (!acceptLanguage) return getDefaultLocale();
-  
+
   // 解析 Accept-Language 头
   const languages = acceptLanguage
     .split(',')
@@ -76,14 +112,14 @@ export function detectUserLocale(acceptLanguage: string | null): Locale {
       };
     })
     .sort((a, b) => b.quality - a.quality);
-  
+
   // 查找支持的语言
   for (const { locale } of languages) {
     if (getSupportedLocales().includes(locale)) {
       return locale as Locale;
     }
   }
-  
+
   return getDefaultLocale();
 }
 

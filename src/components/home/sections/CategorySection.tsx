@@ -19,7 +19,7 @@ interface CategorySectionProps {
 
 
 
-export default function CategorySection({ title, deviceType, category, columnData, locale }: CategorySectionProps) {
+export default function CategorySection({ title, deviceType, columnData, locale }: CategorySectionProps) {
   const isMobile = deviceType === 'mobile';
 
   // 获取小说数据

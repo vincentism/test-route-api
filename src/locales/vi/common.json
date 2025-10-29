@@ -1,0 +1,110 @@
+{
+    "site": {
+        "name": "NovelMax",
+        "tagline": "Tải sách miễn phí",
+        "download": "Tải xuống"
+    },
+    "navigation": {
+        "home": "Trang chủ",
+        "categories": "Thể loại",
+        "trending": "Thịnh hành",
+        "library": "Thư viện của tôi"
+    },
+    "novel": {
+        "read": "Đọc",
+        "download": "Tải xuống",
+        "share": "Chia sẻ",
+        "bookmark": "Đánh dấu",
+        "chapters": "Chương",
+        "author": "Tác giả",
+        "status": "Trạng thái",
+        "genre": "Thể loại",
+        "rating": "Đánh giá",
+        "readNow": "Đọc ngay",
+        "viewMoreChapters": "Xem thêm chương",
+        "viewAllChapters": "Xem tất cả chương trong ứng dụng",
+        "totalChapters": "Tổng số chương",
+        "introduction": "Giới thiệu",
+        "relatedNovels": "Tiểu thuyết liên quan"
+    },
+    "common": {
+        "loading": "Đang tải...",
+        "error": "Có lỗi xảy ra",
+        "retry": "Thử lại",
+        "search": "Tìm kiếm",
+        "filter": "Lọc",
+        "sort": "Sắp xếp"
+    },
+    "language": {
+        "select": "Chọn ngôn ngữ",
+        "current": "Ngôn ngữ hiện tại"
+    },
+    "header": {
+        "stories": "Câu chuyện",
+        "categories": "Thể loại",
+        "language": "Ngôn ngữ"
+    },
+    "reader": {
+        "settings": "Cài đặt đọc",
+        "fontSize": "Kích thước phông chữ",
+        "theme": "Chủ đề",
+        "lineHeight": "Chiều cao dòng",
+        "fontWeight": "Độ đậm phông chữ",
+        "currentSize": "Kích thước hiện tại",
+        "themes": {
+            "light": "Mặc định",
+            "green": "Bảo vệ mắt",
+            "brown": "Giấy nâu",
+            "dark": "Tối"
+        },
+        "lineHeights": {
+            "tight": "Chặt",
+            "normal": "Bình thường",
+            "relaxed": "Thoải mái"
+        },
+        "fontWeights": {
+            "normal": "Bình thường",
+            "medium": "Nghiêng",
+            "semibold": "Đậm"
+        },
+        "reset": "Đặt lại mặc định",
+        "catalog": "Danh mục",
+        "dayMode": "Ban ngày",
+        "nightMode": "Ban đêm",
+        "viewMoreChapters": "Xem thêm chương",
+        "viewAllInApp": "Xem tất cả chương trong ứng dụng",
+        "nextChapter": "Chương tiếp theo",
+        "prevChapter": "Chương trước",
+        "download": "Tải xuống",
+        "next": "Tiếp theo",
+        "prev": "Trước"
+    },
+    "appDownload": {
+        "tooltip": "Tải ứng dụng",
+        "downloadNow": "Tải ngay",
+        "download": "Tải ứng dụng",
+        "elegantDownload": "Tải xuống",
+        "titles": {
+            "modern": "Trải nghiệm Tải ứng dụng",
+            "elegant": "Mang trải nghiệm đọc tuyệt đẹp theo bạn",
+            "minimal": "Khám phá trải nghiệm đọc tốt hơn"
+        },
+        "descriptions": {
+            "modern": [
+                "🌸 Đọc mượt mà hơn với ứng dụng, theo dõi tiểu thuyết yêu thích của bạn mọi lúc mọi nơi~",
+                "💕 Không bị quảng cáo làm phiền, tập trung vào thời gian đọc của bạn, tải ngay!",
+                "✨ Đánh dấu tiểu thuyết yêu thích, đọc offline, biến đọc sách thành thói quen!"
+            ],
+            "elegant": [
+                "📖 Trải nghiệm đọc thanh lịch, để câu chuyện dần chảy trong trái tim bạn",
+                "🎀 Môi trường đọc thuần túy, không có pop-up, chỉ có những cuốn sách hay cho bạn",
+                "🌺 Danh sách sách cá nhân hóa, lưu trữ danh sách của bạn mãi mãi"
+            ],
+            "minimal": [
+                "📚 Đọc mượt mà hơn, cập nhật nhanh hơn, tất cả trong ứng dụng cho bạn",
+                "🦋 Giao diện sạch sẽ, để việc đọc trở về thuần túy",
+                "⭐ Đánh dấu một cú nhấp, đọc offline, sống trọn vẹn với mỗi cuốn sách hay"
+            ]
+        }
+    }
+}

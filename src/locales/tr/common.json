@@ -1,0 +1,110 @@
+{
+    "site": {
+        "name": "NovelMax",
+        "tagline": "Kitabı ücretsiz indirin",
+        "download": "İndir"
+    },
+    "navigation": {
+        "home": "Ana Sayfa",
+        "categories": "Kategoriler",
+        "trending": "Popüler",
+        "library": "Kütüphanem"
+    },
+    "novel": {
+        "read": "Oku",
+        "download": "İndir",
+        "share": "Paylaş",
+        "bookmark": "Yer İşareti",
+        "chapters": "Bölümler",
+        "author": "Yazar",
+        "status": "Durum",
+        "genre": "Tür",
+        "rating": "Değerlendirme",
+        "readNow": "Şimdi oku",
+        "viewMoreChapters": "Daha fazla bölüm görüntüle",
+        "viewAllChapters": "Uygulamadaki tüm bölümleri görüntüle",
+        "totalChapters": "Toplam bölüm",
+        "introduction": "Giriş",
+        "relatedNovels": "İlgili romanlar"
+    },
+    "common": {
+        "loading": "Yükleniyor...",
+        "error": "Bir şeyler yanlış gitti",
+        "retry": "Tekrar dene",
+        "search": "Ara",
+        "filter": "Filtrele",
+        "sort": "Sırala"
+    },
+    "language": {
+        "select": "Dil seçin",
+        "current": "Mevcut dil"
+    },
+    "header": {
+        "stories": "Hikayeler",
+        "categories": "Kategoriler",
+        "language": "Dil"
+    },
+    "reader": {
+        "settings": "Okuma ayarları",
+        "fontSize": "Yazı boyutu",
+        "theme": "Tema",
+        "lineHeight": "Satır yüksekliği",
+        "fontWeight": "Yazı kalınlığı",
+        "currentSize": "Mevcut boyut",
+        "themes": {
+            "light": "Varsayılan",
+            "green": "Göz koruma",
+            "brown": "Kahverengi kağıt",
+            "dark": "Karanlık"
+        },
+        "lineHeights": {
+            "tight": "Sıkı",
+            "normal": "Normal",
+            "relaxed": "Rahat"
+        },
+        "fontWeights": {
+            "normal": "Normal",
+            "medium": "İtalik",
+            "semibold": "Kalın"
+        },
+        "reset": "Varsayılana sıfırla",
+        "catalog": "Katalog",
+        "dayMode": "Gündüz",
+        "nightMode": "Gece",
+        "viewMoreChapters": "Daha fazla bölüm görüntüle",
+        "viewAllInApp": "Uygulamadaki tüm bölümleri görüntüle",
+        "nextChapter": "Sonraki bölüm",
+        "prevChapter": "Önceki bölüm",
+        "download": "İndir",
+        "next": "Sonraki",
+        "prev": "Önceki"
+    },
+    "appDownload": {
+        "tooltip": "Uygulamayı İndir",
+        "downloadNow": "Hemen İndir",
+        "download": "Uygulamayı İndir",
+        "elegantDownload": "İndir",
+        "titles": {
+            "modern": "Uygulama İndirme Deneyimi",
+            "elegant": "Güzel Okumayı Yanınıza Alın",
+            "minimal": "Daha İyi Okuma Deneyimi Keşfedin"
+        },
+        "descriptions": {
+            "modern": [
+                "🌸 Uygulamayla daha akıcı okuyun, sevdiğiniz romanları her zaman, her yerde takip edin~",
+                "💕 Reklam kesintisi yok, okuma zamanınıza odaklanın, hemen indirin!",
+                "✨ Sevdiğiniz romanları işaretleyin, çevrimdışı okuyun, okumayı alışkanlık haline getirin!"
+            ],
+            "elegant": [
+                "📖 Zarif bir okuma deneyimi, hikayenin yavaşça kalbinizde akmasına izin verin",
+                "🎀 Saf okuma ortamı, açılır pencere yok, sadece sizin için harika kitaplar",
+                "🌺 Kişiselleştirilmiş kitap listesi, listenizi sonsuza kadar saklayın"
+            ],
+            "minimal": [
+                "📚 Daha akıcı okuma, daha hızlı güncellemeler, hepsi uygulamada sizin için",
+                "🦋 Temiz arayüz, okumanın saflığa dönmesine izin verin",
+                "⭐ Tek tık yer imi, çevrimdışı okuma, her iyi kitabı yaşayın"
+            ]
+        }
+    }
+}

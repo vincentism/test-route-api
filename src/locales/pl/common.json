@@ -19,7 +19,13 @@
         "author": "Autor",
         "status": "Status",
         "genre": "Gatunek",
-        "rating": "Ocena"
+        "rating": "Ocena",
+        "readNow": "Czytaj teraz",
+        "viewMoreChapters": "Zobacz więcej rozdziałów",
+        "viewAllChapters": "Zobacz wszystkie rozdziały w aplikacji",
+        "totalChapters": "Łączne rozdziały",
+        "introduction": "Wprowadzenie",
+        "relatedNovels": "Powiązane powieści"
     },
     "common": {
         "loading": "Ładowanie...",
@@ -37,5 +43,68 @@
         "stories": "Historie",
         "categories": "Kategorie",
         "language": "Język"
+    },
+    "reader": {
+        "settings": "Ustawienia czytania",
+        "fontSize": "Rozmiar czcionki",
+        "theme": "Motyw",
+        "lineHeight": "Wysokość linii",
+        "fontWeight": "Grubość czcionki",
+        "currentSize": "Aktualny rozmiar",
+        "themes": {
+            "light": "Domyślny",
+            "green": "Ochrona oczu",
+            "brown": "Brązowy papier",
+            "dark": "Ciemny"
+        },
+        "lineHeights": {
+            "tight": "Zwięzły",
+            "normal": "Normalny",
+            "relaxed": "Luźny"
+        },
+        "fontWeights": {
+            "normal": "Normalny",
+            "medium": "Kursywa",
+            "semibold": "Pogrubiony"
+        },
+        "reset": "Resetuj do domyślnych",
+        "catalog": "Katalog",
+        "dayMode": "Dzień",
+        "nightMode": "Noc",
+        "viewMoreChapters": "Zobacz więcej rozdziałów",
+        "viewAllInApp": "Zobacz wszystkie rozdziały w aplikacji",
+        "nextChapter": "Następny rozdział",
+        "prevChapter": "Poprzedni rozdział",
+        "download": "Pobierz",
+        "next": "Następny",
+        "prev": "Poprzedni"
+    },
+    "appDownload": {
+        "tooltip": "Pobierz aplikację",
+        "downloadNow": "Pobierz teraz",
+        "download": "Pobierz aplikację",
+        "elegantDownload": "Pobierz",
+        "titles": {
+            "modern": "Doświadczenie pobierania aplikacji",
+            "elegant": "Zabierz piękne czytanie ze sobą",
+            "minimal": "Odkryj lepsze doświadczenie czytania"
+        },
+        "descriptions": {
+            "modern": [
+                "🌸 Czytaj bardziej płynnie z aplikacją, śledź swoje ulubione powieści w każdej chwili, wszędzie~",
+                "💕 Bez przerw na reklamy, skup się na swoim czasie czytania, pobierz teraz!",
+                "✨ Oznacz swoje ulubione powieści, czytaj offline, uczynić czytanie nawykiem!"
+            ],
+            "elegant": [
+                "📖 Eleganckie doświadczenie czytania, pozwól, aby historia płynęła powoli w twoim sercu",
+                "🎀 Czyste środowisko czytania, bez wyskakujących okienek, tylko świetne książki dla ciebie",
+                "🌺 Spersonalizowana lista książek, zachowaj swoją listę na zawsze"
+            ],
+            "minimal": [
+                "📚 Bardziej płynne czytanie, szybsze aktualizacje, wszystko w aplikacji dla ciebie",
+                "🦋 Czysty interfejs, pozwól, aby czytanie powróciło do czystości",
+                "⭐ Zakładka jednym kliknięciem, czytanie offline, przeżyj każdą dobrą książkę"
+            ]
+        }
     }
 }

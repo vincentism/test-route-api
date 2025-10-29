@@ -1,0 +1,110 @@
+{
+    "site": {
+        "name": "NovelMax",
+        "tagline": "Baixe o livro gratuitamente",
+        "download": "Baixar"
+    },
+    "navigation": {
+        "home": "Início",
+        "categories": "Categorias",
+        "trending": "Tendências",
+        "library": "Minha Biblioteca"
+    },
+    "novel": {
+        "read": "Ler",
+        "download": "Baixar",
+        "share": "Compartilhar",
+        "bookmark": "Marcador",
+        "chapters": "Capítulos",
+        "author": "Autor",
+        "status": "Status",
+        "genre": "Gênero",
+        "rating": "Avaliação",
+        "readNow": "Ler agora",
+        "viewMoreChapters": "Ver mais capítulos",
+        "viewAllChapters": "Ver todos os capítulos no app",
+        "totalChapters": "Total de capítulos",
+        "introduction": "Introdução",
+        "relatedNovels": "Romances relacionados"
+    },
+    "common": {
+        "loading": "Carregando...",
+        "error": "Algo deu errado",
+        "retry": "Tentar novamente",
+        "search": "Buscar",
+        "filter": "Filtrar",
+        "sort": "Ordenar"
+    },
+    "language": {
+        "select": "Selecionar idioma",
+        "current": "Idioma atual"
+    },
+    "header": {
+        "stories": "Histórias",
+        "categories": "Categorias",
+        "language": "Idioma"
+    },
+    "reader": {
+        "settings": "Configurações de leitura",
+        "fontSize": "Tamanho da fonte",
+        "theme": "Tema",
+        "lineHeight": "Altura da linha",
+        "fontWeight": "Peso da fonte",
+        "currentSize": "Tamanho atual",
+        "themes": {
+            "light": "Padrão",
+            "green": "Proteção dos olhos",
+            "brown": "Papel marrom",
+            "dark": "Escuro"
+        },
+        "lineHeights": {
+            "tight": "Compacto",
+            "normal": "Normal",
+            "relaxed": "Relaxado"
+        },
+        "fontWeights": {
+            "normal": "Normal",
+            "medium": "Itálico",
+            "semibold": "Negrito"
+        },
+        "reset": "Redefinir para padrão",
+        "catalog": "Catálogo",
+        "dayMode": "Dia",
+        "nightMode": "Noite",
+        "viewMoreChapters": "Ver mais capítulos",
+        "viewAllInApp": "Ver todos os capítulos no app",
+        "nextChapter": "Próximo capítulo",
+        "prevChapter": "Capítulo anterior",
+        "download": "Baixar",
+        "next": "Próximo",
+        "prev": "Anterior"
+    },
+    "appDownload": {
+        "tooltip": "Baixar aplicativo",
+        "downloadNow": "Baixar agora",
+        "download": "Baixar aplicativo",
+        "elegantDownload": "Baixar",
+        "titles": {
+            "modern": "Experiência de download do app",
+            "elegant": "Leve uma leitura bonita com você",
+            "minimal": "Descubra uma melhor experiência de leitura"
+        },
+        "descriptions": {
+            "modern": [
+                "🌸 Leia mais suavemente com o app, acompanhe seus romances favoritos a qualquer hora, em qualquer lugar~",
+                "💕 Sem interrupções de anúncios, foque no seu tempo de leitura, baixe agora!",
+                "✨ Marque seus romances favoritos, leia offline, faça da leitura um hábito!"
+            ],
+            "elegant": [
+                "📖 Uma experiência de leitura elegante, deixe a história fluir lentamente em seu coração",
+                "🎀 Um ambiente de leitura puro, sem pop-ups, apenas ótimos livros para você",
+                "🌺 Lista de livros personalizada, guarde sua lista para sempre"
+            ],
+            "minimal": [
+                "📚 Leitura mais suave, atualizações mais rápidas, tudo no app para você",
+                "🦋 Interface limpa, deixe a leitura retornar ao puro",
+                "⭐ Marcador com um clique, leitura offline, viva cada bom livro"
+            ]
+        }
+    }
+}

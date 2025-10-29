@@ -19,7 +19,13 @@
         "author": "Author",
         "status": "Status",
         "genre": "Genre",
-        "rating": "Rating"
+        "rating": "Rating",
+        "readNow": "Read Now",
+        "viewMoreChapters": "View More Chapters",
+        "viewAllChapters": "View All Chapters in App",
+        "totalChapters": "Total Chapters",
+        "introduction": "Introduction",
+        "relatedNovels": "Related Novels"
     },
     "common": {
         "loading": "Loading...",
@@ -37,5 +43,68 @@
         "stories": "Stories",
         "categories": "Categories",
         "language": "Language"
+    },
+    "reader": {
+        "settings": "Reading Settings",
+        "fontSize": "Font Size",
+        "theme": "Theme",
+        "lineHeight": "Line Height",
+        "fontWeight": "Font Weight",
+        "currentSize": "Current Size",
+        "themes": {
+            "light": "Default",
+            "green": "Eye Care",
+            "brown": "Brown Paper",
+            "dark": "Dark"
+        },
+        "lineHeights": {
+            "tight": "Tight",
+            "normal": "Normal",
+            "relaxed": "Relaxed"
+        },
+        "fontWeights": {
+            "normal": "Normal",
+            "medium": "Italic",
+            "semibold": "Bold"
+        },
+        "reset": "Reset to Default",
+        "catalog": "Catalog",
+        "dayMode": "Day",
+        "nightMode": "Night",
+        "viewMoreChapters": "View More Chapters",
+        "viewAllInApp": "View All Chapters in App",
+        "nextChapter": "Next Chapter",
+        "prevChapter": "Previous Chapter",
+        "download": "Download",
+        "next": "Next",
+        "prev": "Prev"
+    },
+    "appDownload": {
+        "tooltip": "Download App",
+        "downloadNow": "Download Now",
+        "download": "Download App",
+        "elegantDownload": "Download",
+        "titles": {
+            "modern": "Download App Experience",
+            "elegant": "Carry Beautiful Reading With You",
+            "minimal": "Discover a Better Reading Experience"
+        },
+        "descriptions": {
+            "modern": [
+                "🌸 Read more smoothly with the app, catch up on your favorite novels anytime, anywhere~",
+                "💕 No ad interruptions, focus on your reading time, download now!",
+                "✨ Bookmark your favorite novels, read offline, make reading a habit!"
+            ],
+            "elegant": [
+                "📖 An elegant reading experience, let the story flow slowly in your heart",
+                "🎀 A pure reading environment, no pop-ups, just great books for you",
+                "🌺 Personalized book list, treasure your list forever"
+            ],
+            "minimal": [
+                "📚 Smoother reading, faster updates, all in the app for you",
+                "🦋 Clean interface, let reading return to pure",
+                "⭐ One-click bookmark, offline reading, live up to every good book"
+            ]
+        }
     }
 }

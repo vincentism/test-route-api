@@ -1,11 +1,29 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // 启用 standalone 模式以优化 Docker 镜像大小
+  output: 'standalone',
+
   images: {
     domains: ['localhost', '127.0.0.1', 'novel.tentoostorage.com'],
     // 确保本地静态资源可以正常加载
     unoptimized: false,
   },
+
+  // 开启 source maps 用于调试生产构建
+  productionBrowserSourceMaps: true,
+
+  // 开发时禁用代码压缩和混淆，方便调试
+  ...(process.env.NODE_ENV === 'production' && process.env.DEBUG === 'true' ? {
+    webpack: (config, { dev }) => {
+      // 生产环境调试模式
+      if (!dev) {
+        config.optimization.minimize = false;
+      }
+      return config;
+    },
+  } : {}),
+
   /* config options here */
   // 移除内置 i18n 配置，使用自定义中间件处理国际化
 };

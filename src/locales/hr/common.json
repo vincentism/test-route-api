@@ -1,0 +1,110 @@
+{
+    "site": {
+        "name": "NovelMax",
+        "tagline": "Preuzmite knjigu besplatno",
+        "download": "Preuzmi"
+    },
+    "navigation": {
+        "home": "Početna",
+        "categories": "Kategorije",
+        "trending": "Popularno",
+        "library": "Moja biblioteka"
+    },
+    "novel": {
+        "read": "Čitaj",
+        "download": "Preuzmi",
+        "share": "Podijeli",
+        "bookmark": "Oznaka",
+        "chapters": "Poglavlja",
+        "author": "Autor",
+        "status": "Status",
+        "genre": "Žanr",
+        "rating": "Ocjena",
+        "readNow": "Čitaj sada",
+        "viewMoreChapters": "Pogledaj više poglavlja",
+        "viewAllChapters": "Pogledaj sva poglavlja u aplikaciji",
+        "totalChapters": "Ukupno poglavlja",
+        "introduction": "Uvod",
+        "relatedNovels": "Povezani romani"
+    },
+    "common": {
+        "loading": "Učitavanje...",
+        "error": "Nešto je pošlo po zlu",
+        "retry": "Pokušaj ponovno",
+        "search": "Pretraživanje",
+        "filter": "Filter",
+        "sort": "Sortiraj"
+    },
+    "language": {
+        "select": "Odaberi jezik",
+        "current": "Trenutni jezik"
+    },
+    "header": {
+        "stories": "Priče",
+        "categories": "Kategorije",
+        "language": "Jezik"
+    },
+    "reader": {
+        "settings": "Postavke čitanja",
+        "fontSize": "Veličina fonta",
+        "theme": "Tema",
+        "lineHeight": "Visina retka",
+        "fontWeight": "Debljina fonta",
+        "currentSize": "Trenutna veličina",
+        "themes": {
+            "light": "Zadano",
+            "green": "Zaštita očiju",
+            "brown": "Smeđi papir",
+            "dark": "Tamno"
+        },
+        "lineHeights": {
+            "tight": "Gusto",
+            "normal": "Normalno",
+            "relaxed": "Opušteno"
+        },
+        "fontWeights": {
+            "normal": "Normalno",
+            "medium": "Kurziv",
+            "semibold": "Podebljano"
+        },
+        "reset": "Vrati na zadano",
+        "catalog": "Katalog",
+        "dayMode": "Dan",
+        "nightMode": "Noć",
+        "viewMoreChapters": "Pogledaj više poglavlja",
+        "viewAllInApp": "Pogledaj sva poglavlja u aplikaciji",
+        "nextChapter": "Sljedeće poglavlje",
+        "prevChapter": "Prethodno poglavlje",
+        "download": "Preuzmi",
+        "next": "Naprijed",
+        "prev": "Nazad"
+    },
+    "appDownload": {
+        "tooltip": "Preuzmi aplikaciju",
+        "downloadNow": "Preuzmi sada",
+        "download": "Preuzmi aplikaciju",
+        "elegantDownload": "Preuzmi",
+        "titles": {
+            "modern": "Iskustvo preuzimanja aplikacije",
+            "elegant": "Ponesite lijepo čitanje sa sobom",
+            "minimal": "Otkrijte bolje iskustvo čitanja"
+        },
+        "descriptions": {
+            "modern": [
+                "🌸 Čitajte glatkije s aplikacijom, pratite svoje omiljene romane bilo kada, bilo gdje~",
+                "💕 Bez oglasa, usredotočite se na vrijeme čitanja, preuzmite sada!",
+                "✨ Označite omiljene romane, čitajte offline, učinite čitanje navikom!"
+            ],
+            "elegant": [
+                "📖 Elegantno iskustvo čitanja, neka priča polako teče u vašem srcu",
+                "🎀 Čisto okruženje za čitanje, bez pop-upova, samo sjajne knjige za vas",
+                "🌺 Personalizirani popis knjiga, sačuvajte svoj popis zauvijek"
+            ],
+            "minimal": [
+                "📚 Glatkije čitanje, brže ažuriranja, sve u aplikaciji za vas",
+                "🦋 Čisti sučelje, neka se čitanje vrati na čisto",
+                "⭐ Jednoklikni marker, offline čitanje, oživite svaku dobru knjigu"
+            ]
+        }
+    }
+}

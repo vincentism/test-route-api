@@ -293,3 +293,95 @@ export interface NovelChapterDetailResponse {
     msg: string;
     data: NovelChapterListItem;
 }
+
+export interface SEODetailData {
+    "id": number,
+    "clientId": number,
+    "title": string,
+    "lang": string,
+    "type": string,
+    "status": string,
+    "relSourcePath": string,
+    "titleConfig": string,
+    "pageConfig": string,
+    "keywordConfig": string,
+    "shareConfig": string,
+}
+
+export interface SEODetailResponse {
+    code: string;
+    success: boolean;
+    msg: string;
+    data: SEODetailData;
+}
+
+export interface AppPlatform {
+  packageName: string;
+  scheme: string;
+  logo: string;
+  appId: string;
+  openApp?: string;
+  appName: string;
+  storeUrl?: string;
+}
+
+// App Configuration Types
+export interface AppConfig {
+  // 应用基本信息
+  appName: string;
+  appVersion: string;
+  appDescription: string;
+  
+  // 客户端标识信息
+  clientId: string;
+  appId: string;
+  android: AppPlatform;
+  ios: AppPlatform;
+  // 环境配置
+  environment: 'development' | 'staging' | 'production';
+  
+  // API 配置
+  apiBaseUrl: string;
+  apiTimeout: number;
+  
+  // 缓存配置
+  cacheEnabled: boolean;
+  cacheTTL: number;
+  
+  // 主题配置
+  theme: {
+    primaryColor: string;
+    secondaryColor: string;
+    backgroundColor: string;
+    textColor: string;
+  };
+}
+
+// 客户端信息类型
+export interface ClientInfo {
+  clientId: string;
+  appId: string;
+  packageName: string;
+  appName: string;
+  appVersion: string;
+}
+
+// API配置类型
+export interface ApiConfig {
+  baseUrl: string;
+  timeout: number;
+}
+
+// 缓存配置类型
+export interface CacheConfig {
+  enabled: boolean;
+  ttl: number;
+}
+
+// 主题配置类型
+export interface ThemeConfig {
+  primaryColor: string;
+  secondaryColor: string;
+  backgroundColor: string;
+  textColor: string;
+}

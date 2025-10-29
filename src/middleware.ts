@@ -1,15 +1,45 @@
 import { addCacheHeaders } from '@/lib/cdn-cache';
 import { configService } from '@/lib/config-service';
 import { getDeviceFromHeaders } from '@/lib/device-detection';
-import { detectUserLocale, getDefaultLocale, getSupportedLocales, isValidLocale, updateLocaleConfig } from '@/lib/i18n';
+import { detectUserLocale, getCountryByLocale, getDefaultLocale, getSupportedLocales, isValidLocale, updateLocaleConfig } from '@/lib/i18n';
 import { NextRequest, NextResponse } from 'next/server';
 
+/**
+ * 根据国家代码获取时区
+ */
+function getTimezoneByCountry(country: string): string {
+  const timezoneMap: Record<string, string> = {
+    'US': 'America/New_York',
+    'PL': 'Europe/Warsaw',
+    'DE': 'Europe/Berlin',
+    'FR': 'Europe/Paris',
+    'ES': 'Europe/Madrid',
+    'IT': 'Europe/Rome',
+    'PT': 'Europe/Lisbon',
+    'RU': 'Europe/Moscow',
+    'SA': 'Asia/Riyadh',
+    'BG': 'Europe/Sofia',
+    'CZ': 'Europe/Prague',
+    'DK': 'Europe/Copenhagen',
+    'GR': 'Europe/Athens',
+    'IL': 'Asia/Jerusalem',
+    'HR': 'Europe/Zagreb',
+    'HU': 'Europe/Budapest',
+    'NL': 'Europe/Amsterdam',
+    'NO': 'Europe/Oslo',
+    'RO': 'Europe/Bucharest',
+    'TH': 'Asia/Bangkok',
+    'TR': 'Europe/Istanbul',
+    'UA': 'Europe/Kiev',
+    'VN': 'Asia/Ho_Chi_Minh',
+  };
+  return timezoneMap[country] || 'UTC';
+}
+
 export async function middleware(request: NextRequest) {
-  const response = NextResponse.next();
-  
   // 检测设备类型
   const deviceInfo = getDeviceFromHeaders(request.headers);
-  
+
   // 获取内容语言配置
   let config;
   try {
@@ -21,48 +51,77 @@ export async function middleware(request: NextRequest) {
     // 如果配置加载失败，使用默认配置（已经在 i18n.ts 中设置）
     // 这里不需要额外处理，因为 updateLocaleConfig 只在成功时更新
   }
-  
+
   // 检测语言
   const pathname = request.nextUrl.pathname;
   const supportedLocales = getSupportedLocales();
   const pathnameIsMissingLocale = supportedLocales.every(
     (locale) => !pathname.startsWith(`/${locale}/`) && pathname !== `/${locale}`
   );
-  
+
   // 如果路径缺少语言代码，重定向到带语言代码的URL
   if (pathnameIsMissingLocale) {
     const userLocale = detectUserLocale(request.headers.get('accept-language'));
     const redirectUrl = new URL(`/${userLocale}${pathname}`, request.url);
     return NextResponse.redirect(redirectUrl);
   }
-  
+
   // 提取语言代码
   const pathSegments = pathname.split('/');
   const locale = pathSegments[1];
-  
+
   // 验证语言代码
   if (!isValidLocale(locale)) {
     const defaultLocale = getDefaultLocale();
     const redirectUrl = new URL(`/${defaultLocale}${pathname}`, request.url);
     return NextResponse.redirect(redirectUrl);
   }
-  
+
+  // 🎯 Middleware 统一设置所有需要的 headers
+  // 这样 Node.js Runtime 可以直接读取，避免重复计算
+  const requestHeaders = new Headers(request.headers);
+
+  // 1. 设置语言相关 headers
+  requestHeaders.set('x-locale', locale);
+  const country = getCountryByLocale(locale);
+  requestHeaders.set('x-country', country);
+  requestHeaders.set('x-timezone', getTimezoneByCountry(country));
+
+  // 2. 🔑 如果 Edge Runtime 已经获取了 token，通过 header 传递
+  if (config) {
+    try {
+      const tokenData = await configService.getTokenForSharing();
+      if (tokenData) {
+        requestHeaders.set('x-device-token', tokenData.accessToken);
+        requestHeaders.set('x-token-expiry', tokenData.expiresAt.toString());
+      }
+    } catch {
+      // 忽略错误，让 Node.js Runtime 自己登录
+    }
+  }
+
+  const response = NextResponse.next({
+    request: {
+      headers: requestHeaders,
+    },
+  });
+
   // 根据路径确定页面类型
   let pageType: 'home' | 'novel' | 'category' = 'home';
-  
+
   if (pathname.includes('/novel/')) {
     pageType = 'novel';
   } else if (pathname.includes('/category/')) {
     pageType = 'category';
   }
-  
-  // 添加缓存头（包含语言信息）
-  addCacheHeaders(response, pageType, deviceInfo.type, locale);
-  
+
+  // 🎯 智能缓存策略：根据用户类型动态调整缓存头
+  // 传入原始请求头，让缓存系统识别用户类型（爬虫/普通用户/登录用户/预览）
+  addCacheHeaders(response, pageType, deviceInfo.type, locale, request.headers);
+
   // 添加设备类型和语言到响应头，用于调试
-  response.headers.set('X-Device-Type', deviceInfo.type);
   response.headers.set('X-Locale', locale);
-  
+
   return response;
 }
 

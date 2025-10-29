@@ -1,22 +1,26 @@
 'use client';
 
 import { ConfigData, HomeData, HomeListItem } from '@/types/api';
-import Link from 'next/link';
 import { useEffect } from 'react';
+import PromoBanner from './components/PromoBanner';
 import { Style1, Style2, Style3 } from './sections/MobileCommon';
+import Link from 'next/link';
+type Dictionary = Record<string, any>;
+
 interface MobileHomePageProps {
   config?: ConfigData | null;
   homeData?: HomeData | null;
   homeList?: HomeListItem[];
   locale: string;
   homeId?: string;
+  dictionary?: Dictionary;
 }
 
 /**
  * 移动端首页
  * 参考图片中的移动端布局
  */
-export default function MobileHomePage({ config, homeData, homeList, locale, homeId }: MobileHomePageProps) {
+export default function MobileHomePage({ homeData, homeList, locale, homeId }: MobileHomePageProps) {
   const firstHomeId = homeId?.split('_')[1];
 
   // 客户端滚动逻辑 - 在同一个组件中使用 React 钩子
@@ -60,7 +64,7 @@ export default function MobileHomePage({ config, homeData, homeList, locale, hom
         ))}
       </section>
       {/* 分类区域 */}
-      {homeData?.columnList.map((column, index) => {
+      {homeData?.columnList.map((column) => {
         switch (column.style) {
           case 1:
             return <Style1 key={column.columnId} title={column.name} category={`column-${column.columnId}`} columnData={column} locale={locale} />
@@ -76,8 +80,9 @@ export default function MobileHomePage({ config, homeData, homeList, locale, hom
         }
       })}
 
-
       <span className='hidden bg-[#FF598A] bg-[#F4F5F6]'></span>
+
+      <PromoBanner />
     </div>
   );
 }

@@ -1,0 +1,110 @@
+{
+    "site": {
+        "name": "NovelMax",
+        "tagline": "Download het boek gratis",
+        "download": "Downloaden"
+    },
+    "navigation": {
+        "home": "Home",
+        "categories": "Categorieën",
+        "trending": "Trending",
+        "library": "Mijn bibliotheek"
+    },
+    "novel": {
+        "read": "Lezen",
+        "download": "Downloaden",
+        "share": "Delen",
+        "bookmark": "Bladwijzer",
+        "chapters": "Hoofdstukken",
+        "author": "Auteur",
+        "status": "Status",
+        "genre": "Genre",
+        "rating": "Beoordeling",
+        "readNow": "Nu lezen",
+        "viewMoreChapters": "Meer hoofdstukken bekijken",
+        "viewAllChapters": "Bekijk alle hoofdstukken in de app",
+        "totalChapters": "Totaal hoofdstukken",
+        "introduction": "Inleiding",
+        "relatedNovels": "Gerelateerde romans"
+    },
+    "common": {
+        "loading": "Laden...",
+        "error": "Er is iets misgegaan",
+        "retry": "Probeer opnieuw",
+        "search": "Zoeken",
+        "filter": "Filteren",
+        "sort": "Sorteren"
+    },
+    "language": {
+        "select": "Selecteer taal",
+        "current": "Huidige taal"
+    },
+    "header": {
+        "stories": "Verhalen",
+        "categories": "Categorieën",
+        "language": "Taal"
+    },
+    "reader": {
+        "settings": "Leesinstellingen",
+        "fontSize": "Lettergrootte",
+        "theme": "Thema",
+        "lineHeight": "Regelhoogte",
+        "fontWeight": "Letterdikte",
+        "currentSize": "Huidige grootte",
+        "themes": {
+            "light": "Standaard",
+            "green": "Oogbescherming",
+            "brown": "Bruin papier",
+            "dark": "Donker"
+        },
+        "lineHeights": {
+            "tight": "Compact",
+            "normal": "Normaal",
+            "relaxed": "Ontspannen"
+        },
+        "fontWeights": {
+            "normal": "Normaal",
+            "medium": "Cursief",
+            "semibold": "Vet"
+        },
+        "reset": "Herstel standaardinstellingen",
+        "catalog": "Catalogus",
+        "dayMode": "Dag",
+        "nightMode": "Nacht",
+        "viewMoreChapters": "Meer hoofdstukken bekijken",
+        "viewAllInApp": "Bekijk alle hoofdstukken in de app",
+        "nextChapter": "Volgende hoofdstuk",
+        "prevChapter": "Vorige hoofdstuk",
+        "download": "Downloaden",
+        "next": "Volgende",
+        "prev": "Vorige"
+    },
+    "appDownload": {
+        "tooltip": "App downloaden",
+        "downloadNow": "Nu downloaden",
+        "download": "App downloaden",
+        "elegantDownload": "Downloaden",
+        "titles": {
+            "modern": "App-downloadervaring",
+            "elegant": "Neem mooi lezen met je mee",
+            "minimal": "Ontdek een betere leeservaring"
+        },
+        "descriptions": {
+            "modern": [
+                "🌸 Lees vlotter met de app, volg je favoriete romans altijd en overal~",
+                "💕 Geen advertentieonderbrekingen, focus op je leestijd, download nu!",
+                "✨ Markeer je favoriete romans, lees offline, maak lezen een gewoonte!"
+            ],
+            "elegant": [
+                "📖 Een elegante leeservaring, laat het verhaal langzaam in je hart stromen",
+                "🎀 Een pure leesomgeving, geen pop-ups, alleen geweldige boeken voor jou",
+                "🌺 Gepersonaliseerde boekenlijst, bewaar je lijst voor altijd"
+            ],
+            "minimal": [
+                "📚 Vlotter lezen, snellere updates, alles in de app voor jou",
+                "🦋 Schone interface, laat lezen terugkeren naar puur",
+                "⭐ Bladwijzer met één klik, offline lezen, leef elk goed boek"
+            ]
+        }
+    }
+}

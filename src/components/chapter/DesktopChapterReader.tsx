@@ -1,9 +1,14 @@
 "use client";
-import { NovelChapterListData, NovelChapterListItem, NovelItem } from '@/types/api';
+import { NovelChapterListData, NovelChapterListItem, NovelItem, AppPlatform } from '@/types/api';
+import { Dictionary } from '@/lib/dictionaries';
 import Link from 'next/link';
 import { useState } from 'react';
 import Icon from '../common/Icon';
+import ImageWithFallback from '../common/ImageWithFallback';
 import QRCode from '../common/QRCode';
+import ChapterListDrawer from './drawers/ChapterListDrawer';
+import ReadingSettingsDrawer from './drawers/ReadingSettingsDrawer';
+import RelatedNovelsDrawer from './drawers/RelatedNovelsDrawer';
 
 interface DesktopChapterReaderProps {
     novel: NovelItem;
@@ -12,6 +17,8 @@ interface DesktopChapterReaderProps {
     novelId: string;
     chapterId: string;
     chapterList: NovelChapterListData;
+    platformConfig?: AppPlatform;
+    dictionary?: Dictionary;
 }
 
 /**
@@ -22,15 +29,15 @@ export default function DesktopChapterReader({
     chapter,
     locale,
     novelId,
-    chapterId,
-    chapterList
+    chapterList,
+    platformConfig
 }: DesktopChapterReaderProps) {
-    const [showChapterList, setShowChapterList] = useState(false);
+    const [activeDrawer, setActiveDrawer] = useState<'chapterList' | 'settings' | 'related' | 'share' | null>(null);
 
     // 找到当前章节的索引
-    const currentChapterIndex = chapterList.list.findIndex(c => c.id === chapter.id);
-    const prevChapter = currentChapterIndex > 0 ? chapterList.list[currentChapterIndex - 1] : null;
-    const nextChapter = currentChapterIndex < chapterList.list.length - 1 ? chapterList.list[currentChapterIndex + 1] : null;
+    const currentChapterIndex = chapterList?.list?.findIndex(c => c.id === chapter.id);
+    const prevChapter = currentChapterIndex > 0 ? chapterList?.list?.[currentChapterIndex - 1] : null;
+    const nextChapter = currentChapterIndex < (chapterList?.list?.length || 0) - 1 ? chapterList?.list?.[currentChapterIndex + 1] : null;
 
     // 格式化时间
     const formatTime = (timestamp: number) => {
@@ -46,11 +53,11 @@ export default function DesktopChapterReader({
     };
 
     return (
-        <div className="min-h-screen bg-white">
-            <div className="flex">
+        <div className="h-screen  pt-[64px]">
+            <div className="flex reader-surface">
                 {/* 左侧分享区域 */}
-                <div className="w-20 bg-white border-r border-gray-200 flex flex-col items-center py-8">
-                    <div className="space-y-6">
+                <div className="w-20 reader-surface border-r border-gray-200 flex flex-col items-center py-8 relative">
+                    <div className="space-y-6 sticky top-[71px] pt-6">
                         <div className="text-center">
                             <div className="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center mb-2">
                                 <Icon name="facebook" size={20} color="white" />
@@ -91,7 +98,9 @@ export default function DesktopChapterReader({
                     {/* 小说封面和基本信息 */}
                     <div className="flex gap-8 mb-8">
                         <div className="w-48 h-64 bg-gray-200 rounded-lg flex-shrink-0">
-                            <img
+                            <ImageWithFallback
+                                width={192}
+                                height={256}
                                 src={novel.cover}
                                 alt={novel.title}
                                 className="w-full h-full object-cover rounded-lg"
@@ -110,7 +119,7 @@ export default function DesktopChapterReader({
 
                     {/* 章节内容 */}
                     <div className="prose prose-lg max-w-none mb-8">
-                        <div className="text-gray-800 leading-relaxed whitespace-pre-wrap text-base">
+                        <div className="reader-content whitespace-pre-wrap">
                             {chapter.content || '章节内容加载中...'}
                         </div>
                     </div>
@@ -145,7 +154,7 @@ export default function DesktopChapterReader({
                     </div>
 
                     {/* 最新章节预览 */}
-                    <div className="bg-white rounded-xl border border-gray-200 p-6 mb-8">
+                    <div className="reader-surface rounded-xl border border-gray-200 p-6 mb-8">
                         <h2 className="text-2xl font-bold mb-6 text-gray-900 flex items-center gap-2">
                             <div className="w-1 h-6 bg-pink-600 rounded-full"></div>
                             Latest chapter
@@ -183,7 +192,7 @@ export default function DesktopChapterReader({
                     </div>
 
                     {/* 推荐小说 */}
-                    <div className="bg-white rounded-xl border border-gray-200 p-6">
+                    <div className="reader-surface rounded-xl border border-gray-200 p-6">
                         <h2 className="text-2xl font-bold mb-6 text-gray-900 flex items-center gap-2">
                             <div className="w-1 h-6 bg-pink-600 rounded-full"></div>
                             You may also like
@@ -196,7 +205,9 @@ export default function DesktopChapterReader({
                                     className="group"
                                 >
                                     <div className="w-full h-48 bg-gray-200 rounded-lg mb-3 overflow-hidden">
-                                        <img
+                                        <ImageWithFallback
+                                            width={192}
+                                            height={256}
                                             src={relatedNovel.cover}
                                             alt={relatedNovel.title}
                                             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
@@ -214,32 +225,50 @@ export default function DesktopChapterReader({
                 </div>
 
                 {/* 右侧工具栏 */}
-                <div className="w-16 bg-gray-800 flex flex-col items-center py-8">
-                    <div className="space-y-6">
+                <div className="w-16 bg-gray-800 flex flex-col items-center relative">
+                    <div className="space-y-6 sticky top-[71px] pt-6">
+                        {/* 目录列表按钮 */}
                         <button
-                            onClick={() => setShowChapterList(!showChapterList)}
-                            className="w-10 h-10 bg-gray-700 rounded-lg flex items-center justify-center hover:bg-gray-600 transition-colors"
+                            onClick={() => setActiveDrawer(activeDrawer === 'chapterList' ? null : 'chapterList')}
+                            className={`w-10 h-10 rounded-lg flex items-center justify-center transition-all duration-200 ${activeDrawer === 'chapterList'
+                                ? 'bg-pink-600 hover:bg-pink-700'
+                                : 'bg-gray-700 hover:bg-gray-600'
+                                }`}
+                            title="Chapter List"
                         >
                             <Icon name="catalog" size={20} color="white" />
                         </button>
-                        <button className="w-10 h-10 bg-gray-700 rounded-lg flex items-center justify-center hover:bg-gray-600 transition-colors">
-                            <Icon name="menu" size={20} color="white" />
+
+                        {/* 阅读设置按钮 */}
+                        <button
+                            onClick={() => setActiveDrawer(activeDrawer === 'settings' ? null : 'settings')}
+                            className={`w-10 h-10 rounded-lg flex items-center justify-center transition-all duration-200 ${activeDrawer === 'settings'
+                                ? 'bg-pink-600 hover:bg-pink-700'
+                                : 'bg-gray-700 hover:bg-gray-600'
+                                }`}
+                            title="Reading Settings"
+                        >
+                            <Icon name="settings" size={20} color="white" />
                         </button>
-                        <button className="w-10 h-10 bg-gray-700 rounded-lg flex items-center justify-center hover:bg-gray-600 transition-colors">
-                            <Icon name="read" size={20} color="white" />
-                        </button>
-                        <button className="w-10 h-10 bg-gray-700 rounded-lg flex items-center justify-center hover:bg-gray-600 transition-colors">
-                            <Icon name="favorite" size={20} color="white" />
-                        </button>
-                        <button className="w-10 h-10 bg-gray-700 rounded-lg flex items-center justify-center hover:bg-gray-600 transition-colors">
-                            <Icon name="adult" size={20} color="white" />
+
+
+                        {/* 相关推荐按钮 */}
+                        <button
+                            onClick={() => setActiveDrawer(activeDrawer === 'related' ? null : 'related')}
+                            className={`w-10 h-10 rounded-lg flex items-center justify-center transition-all duration-200 ${activeDrawer === 'related'
+                                ? 'bg-pink-600 hover:bg-pink-700'
+                                : 'bg-gray-700 hover:bg-gray-600'
+                                }`}
+                            title="You May Also Like"
+                        >
+                            <Icon name="heart" size={20} color="white" />
                         </button>
                     </div>
                 </div>
             </div>
 
             {/* 固定在右下角的二维码 */}
-            <div className="fixed bottom-8 right-8 bg-white rounded-lg shadow-lg p-4">
+            <div className="fixed bottom-8 right-8 reader-surface rounded-lg shadow-lg p-4 ">
                 <div className="text-center">
                     <div className="w-8 h-8 bg-gray-800 rounded-full flex items-center justify-center mx-auto mb-2">
                         <span className="text-white font-bold text-sm">G</span>
@@ -247,10 +276,37 @@ export default function DesktopChapterReader({
                     <QRCode
                         url={`${typeof window !== 'undefined' ? window.location.origin : ''}/${locale}/novel/${novelId}`}
                         size={120}
+                        platformConfig={platformConfig}
+                        showScanText={false}
                     />
                     <p className="text-xs text-gray-600 mt-2 font-medium">SCAN CODE TO READ ON APP</p>
                 </div>
             </div>
+
+            {/* 抽屉组件 */}
+            <ChapterListDrawer
+                open={activeDrawer === 'chapterList'}
+                onClose={() => setActiveDrawer(null)}
+                chapterList={chapterList}
+                currentChapterId={chapter.id}
+                novelId={novelId}
+                locale={locale}
+            />
+
+            {/* 阅读设置抽屉 */}
+            <ReadingSettingsDrawer
+                open={activeDrawer === 'settings'}
+                onClose={() => setActiveDrawer(null)}
+            />
+
+            {/* 相关推荐抽屉 */}
+            <RelatedNovelsDrawer
+                open={activeDrawer === 'related'}
+                onClose={() => setActiveDrawer(null)}
+                relatedNovels={novel.relatedNovelList || []}
+                locale={locale}
+            />
+
         </div>
     );
 }

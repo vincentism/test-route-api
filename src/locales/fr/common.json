@@ -1,0 +1,110 @@
+{
+    "site": {
+        "name": "NovelMax",
+        "tagline": "Téléchargez le livre gratuitement",
+        "download": "Télécharger"
+    },
+    "navigation": {
+        "home": "Accueil",
+        "categories": "Catégories",
+        "trending": "Tendances",
+        "library": "Ma Bibliothèque"
+    },
+    "novel": {
+        "read": "Lire",
+        "download": "Télécharger",
+        "share": "Partager",
+        "bookmark": "Signet",
+        "chapters": "Chapitres",
+        "author": "Auteur",
+        "status": "Statut",
+        "genre": "Genre",
+        "rating": "Note",
+        "readNow": "Lire maintenant",
+        "viewMoreChapters": "Voir plus de chapitres",
+        "viewAllChapters": "Voir tous les chapitres dans l'application",
+        "totalChapters": "Total des chapitres",
+        "introduction": "Introduction",
+        "relatedNovels": "Romans connexes"
+    },
+    "common": {
+        "loading": "Chargement...",
+        "error": "Quelque chose s'est mal passé",
+        "retry": "Réessayer",
+        "search": "Rechercher",
+        "filter": "Filtrer",
+        "sort": "Trier"
+    },
+    "language": {
+        "select": "Sélectionner la langue",
+        "current": "Langue actuelle"
+    },
+    "header": {
+        "stories": "Histoires",
+        "categories": "Catégories",
+        "language": "Langue"
+    },
+    "reader": {
+        "settings": "Paramètres de lecture",
+        "fontSize": "Taille de police",
+        "theme": "Thème",
+        "lineHeight": "Hauteur de ligne",
+        "fontWeight": "Épaisseur de police",
+        "currentSize": "Taille actuelle",
+        "themes": {
+            "light": "Par défaut",
+            "green": "Protection des yeux",
+            "brown": "Papier brun",
+            "dark": "Sombre"
+        },
+        "lineHeights": {
+            "tight": "Serré",
+            "normal": "Normal",
+            "relaxed": "Détendu"
+        },
+        "fontWeights": {
+            "normal": "Normal",
+            "medium": "Italique",
+            "semibold": "Gras"
+        },
+        "reset": "Réinitialiser par défaut",
+        "catalog": "Catalogue",
+        "dayMode": "Jour",
+        "nightMode": "Nuit",
+        "viewMoreChapters": "Voir plus de chapitres",
+        "viewAllInApp": "Voir tous les chapitres dans l'application",
+        "nextChapter": "Chapitre suivant",
+        "prevChapter": "Chapitre précédent",
+        "download": "Télécharger",
+        "next": "Suivant",
+        "prev": "Précédent"
+    },
+    "appDownload": {
+        "tooltip": "Télécharger l'application",
+        "downloadNow": "Télécharger maintenant",
+        "download": "Télécharger l'application",
+        "elegantDownload": "Télécharger",
+        "titles": {
+            "modern": "Expérience de téléchargement",
+            "elegant": "Emportez une belle lecture avec vous",
+            "minimal": "Découvrez une meilleure expérience de lecture"
+        },
+        "descriptions": {
+            "modern": [
+                "🌸 Lisez plus facilement avec l'application, suivez vos romans favoris à tout moment, n'importe où~",
+                "💕 Pas d'interruptions publicitaires, concentrez-vous sur votre temps de lecture, téléchargez maintenant!",
+                "✨ Marquez vos romans favoris, lisez hors ligne, faites de la lecture une habitude!"
+            ],
+            "elegant": [
+                "📖 Une expérience de lecture élégante, laissez l'histoire couler lentement dans votre cœur",
+                "🎀 Un environnement de lecture pur, pas de pop-ups, juste de grands livres pour vous",
+                "🌺 Liste de livres personnalisée, chérissez votre liste pour toujours"
+            ],
+            "minimal": [
+                "📚 Lecture plus fluide, mises à jour plus rapides, tout dans l'application pour vous",
+                "🦋 Interface propre, laissez la lecture revenir à la pureté",
+                "⭐ Signet en un clic, lecture hors ligne, profitez de chaque bon livre"
+            ]
+        }
+    }
+}

@@ -1,0 +1,110 @@
+{
+    "site": {
+        "name": "NovelMax",
+        "tagline": "Download bogen gratis",
+        "download": "Download"
+    },
+    "navigation": {
+        "home": "Hjem",
+        "categories": "Kategorier",
+        "trending": "Trending",
+        "library": "Mit bibliotek"
+    },
+    "novel": {
+        "read": "Læs",
+        "download": "Download",
+        "share": "Del",
+        "bookmark": "Bogmærke",
+        "chapters": "Kapitler",
+        "author": "Forfatter",
+        "status": "Status",
+        "genre": "Genre",
+        "rating": "Bedømmelse",
+        "readNow": "Læs nu",
+        "viewMoreChapters": "Vis flere kapitler",
+        "viewAllChapters": "Vis alle kapitler i appen",
+        "totalChapters": "Samlede kapitler",
+        "introduction": "Introduktion",
+        "relatedNovels": "Relaterede romaner"
+    },
+    "common": {
+        "loading": "Indlæser...",
+        "error": "Noget gik galt",
+        "retry": "Prøv igen",
+        "search": "Søg",
+        "filter": "Filter",
+        "sort": "Sorter"
+    },
+    "language": {
+        "select": "Vælg sprog",
+        "current": "Nuværende sprog"
+    },
+    "header": {
+        "stories": "Historier",
+        "categories": "Kategorier",
+        "language": "Sprog"
+    },
+    "reader": {
+        "settings": "Læseindstillinger",
+        "fontSize": "Skriftstørrelse",
+        "theme": "Tema",
+        "lineHeight": "Linjehøjde",
+        "fontWeight": "Skrifttykkelse",
+        "currentSize": "Nuværende størrelse",
+        "themes": {
+            "light": "Standard",
+            "green": "Øjenbeskyttelse",
+            "brown": "Brunt papir",
+            "dark": "Mørk"
+        },
+        "lineHeights": {
+            "tight": "Tæt",
+            "normal": "Normal",
+            "relaxed": "Afslappet"
+        },
+        "fontWeights": {
+            "normal": "Normal",
+            "medium": "Kursiv",
+            "semibold": "Fed"
+        },
+        "reset": "Nulstil til standard",
+        "catalog": "Katalog",
+        "dayMode": "Dag",
+        "nightMode": "Nat",
+        "viewMoreChapters": "Vis flere kapitler",
+        "viewAllInApp": "Vis alle kapitler i appen",
+        "nextChapter": "Næste kapitel",
+        "prevChapter": "Forrige kapitel",
+        "download": "Download",
+        "next": "Næste",
+        "prev": "Forrige"
+    },
+    "appDownload": {
+        "tooltip": "Download app",
+        "downloadNow": "Download nu",
+        "download": "Download app",
+        "elegantDownload": "Download",
+        "titles": {
+            "modern": "App download oplevelse",
+            "elegant": "Tag smuk læsning med dig",
+            "minimal": "Oplev en bedre læseoplevelse"
+        },
+        "descriptions": {
+            "modern": [
+                "🌸 Læs mere glat med appen, følg dine yndlingsromaner når som helst, hvor som helst~",
+                "💕 Ingen annonceafbrydelser, fokuser på din læsetid, download nu!",
+                "✨ Marker dine yndlingsromaner, læs offline, gør læsning til en vane!"
+            ],
+            "elegant": [
+                "📖 En elegant læseoplevelse, lad historien flyde langsomt i dit hjerte",
+                "🎀 Et rent læsemiljø, ingen pop-ups, kun fantastiske bøger til dig",
+                "🌺 Personlig bogliste, bevar din liste for evigt"
+            ],
+            "minimal": [
+                "📚 Glattere læsning, hurtigere opdateringer, alt i appen til dig",
+                "🦋 Rent interface, lad læsning vende tilbage til ren",
+                "⭐ Bogmærke med ét klik, offline læsning, levere op til hver god bog"
+            ]
+        }
+    }
+}

@@ -1,5 +1,16 @@
+"use client";
+import { useReadingSettings } from '@/hooks/useReadingSettings';
 import { NovelChapterListData, NovelChapterListItem, NovelItem } from '@/types/api';
+import { Dictionary } from '@/lib/dictionaries';
+import { useState, useEffect, useRef, useCallback } from 'react';
+import MobileBottomBar from './MobileBottomBar';
+import MobileCatalogDrawer from './MobileCatalogDrawer';
+import MobileSettingsDrawer from './MobileSettingsDrawer';
+import MobileTopBar from './MobileTopBar';
 import Link from 'next/link';
+import { useAppDownload } from '@/hooks/useAppDownload';
+import Icon from '@/components/common/Icon';
+import { useTranslation } from '@/hooks/useTranslation';
 
 interface MobileChapterReaderProps {
     novel: NovelItem;
@@ -7,88 +18,243 @@ interface MobileChapterReaderProps {
     locale: string;
     novelId: string;
     chapterId: string;
-    chapterList: NovelChapterListData
+    chapterList: NovelChapterListData;
+    dictionary?: Dictionary;
 }
 
+const AUTO_HIDE_DELAY = 3000; // 3秒后自动隐藏工具栏
+
 /**
- * 移动端章节阅读器
+ * 移动端章节阅读器 - 优化版本
+ * 1. 工具栏自动隐藏（3秒无操作）
+ * 2. 优化视觉层次和交互体验
+ * 3. 沉浸式阅读优先
  */
 export default function MobileChapterReader({
     novel,
     chapter,
     locale,
     novelId,
-    chapterId,
     chapterList
 }: MobileChapterReaderProps) {
-    const curChapterIndex = chapterList.list.findIndex(item => item.id === chapter.id);
-    const prevChapter = curChapterIndex > 0 ? chapterList.list[curChapterIndex - 1] : null;
-    const nextChapter = curChapterIndex !== chapterList.list.length - 1 ? chapterList.list[curChapterIndex + 1] : null;
+    const { update, settings } = useReadingSettings();
+    const { t } = useTranslation();
+    const [openBars, setOpenBars] = useState(false);
+    const [catalogOpen, setCatalogOpen] = useState(false);
+    const [settingsOpen, setSettingsOpen] = useState(false);
+    
+    // App下载处理
+    const { handleDownload } = useAppDownload(novel.code, locale);
+    
+    // 自动隐藏定时器
+    const autoHideTimerRef = useRef<NodeJS.Timeout | null>(null);
+
+    // 找到当前章节的索引，计算上一章和下一章
+    const currentChapterIndex = chapterList.list.findIndex(c => c.id === chapter.id);
+    const prevChapter = currentChapterIndex > 0 ? chapterList.list[currentChapterIndex - 1] : null;
+    const nextChapter = currentChapterIndex < chapterList.list.length - 1 ? chapterList.list[currentChapterIndex + 1] : null;
+
+    // 重置自动隐藏计时器
+    const resetAutoHide = useCallback(() => {
+        if (autoHideTimerRef.current) {
+            clearTimeout(autoHideTimerRef.current);
+        }
+        autoHideTimerRef.current = setTimeout(() => {
+            if (!settingsOpen && !catalogOpen) {
+                setOpenBars(false);
+            }
+        }, AUTO_HIDE_DELAY);
+    }, [settingsOpen, catalogOpen]);
+
+    // 当工具栏显示时，启动自动隐藏
+    useEffect(() => {
+        if (openBars && !settingsOpen && !catalogOpen) {
+            resetAutoHide();
+        }
+        return () => {
+            if (autoHideTimerRef.current) {
+                clearTimeout(autoHideTimerRef.current);
+            }
+        };
+    }, [openBars, settingsOpen, catalogOpen, resetAutoHide]);
+
+    // 点击页面的处理逻辑
+    const handlePageClick = () => {
+        // 如果设置抽屉打开，先关闭设置抽屉
+        if (!openBars) {
+            setOpenBars(true);
+            resetAutoHide();
+            return;
+        }
+
+        if (settingsOpen) {
+            setSettingsOpen(false);
+            resetAutoHide();
+            return;
+        }
+
+        if (openBars) {
+            setOpenBars(false);
+            return;
+        }
+    };
+
+    // 主题切换逻辑 - 在浅色和暗色之间切换
+    const handleToggleTheme = () => {
+        const isDark = settings.theme === 'dark';
+        update({ theme: isDark ? 'light' : 'dark' });
+        resetAutoHide();
+    };
+
+    // 打开设置抽屉
+    const handleOpenSettings = () => {
+        setSettingsOpen(true);
+        if (autoHideTimerRef.current) {
+            clearTimeout(autoHideTimerRef.current);
+        }
+    };
+
+    // 关闭设置抽屉
+    const handleCloseSettings = () => {
+        setSettingsOpen(false);
+        resetAutoHide();
+    };
+
+    // 打开目录抽屉
+    const handleOpenCatalog = () => {
+        setCatalogOpen(true);
+        setSettingsOpen(false);
+        setOpenBars(false);
+        if (autoHideTimerRef.current) {
+            clearTimeout(autoHideTimerRef.current);
+        }
+    };
+
+    // 关闭目录抽屉
+    const handleCloseCatalog = () => {
+        setCatalogOpen(false);
+        resetAutoHide();
+    };
+
     return (
-        <div className="min-h-screen bg-[#F8F8FA] pb-[6rem]">
-            {/* 顶部导航栏 */}
-            {/* <div className="bg-white border-b border-[#eee] px-[1.6rem] py-[1.2rem] flex items-center justify-between">
-                <Link
-                    href={`/${locale}/novel/${novelId}`}
-                    className="flex items-center space-x-[0.8rem]"
-                >
-                    <Icon name="arrowLeft" size={20} color="#333" />
-                    <span className="text-[1.4rem] text-[#333] font-medium">返回</span>
-                </Link>
+        <>
+            {/* 顶部操作栏 */}
+            <MobileTopBar
+                visible={openBars}
+                novelTitle={novel.title}
+                locale={locale}
+                novelId={novelId}
+            />
 
-                <div className="flex items-center space-x-[1.6rem]">
-                    <button className="p-[0.8rem]">
-                        <Icon name="bookmark" size={20} color="#666" />
-                    </button>
-                    <button className="p-[0.8rem]">
-                        <Icon name="share" size={20} color="#666" />
-                    </button>
-                    <button className="p-[0.8rem]">
-                        <Icon name="more" size={20} color="#666" />
-                    </button>
+            {/* 主要阅读区域 */}
+            <div className="min-h-screen reader-surface pb-[6rem] transition-all duration-300" onClick={handlePageClick}>
+                {/* 章节标题区域 */}
+                <div className="px-[1.6rem] py-[2rem] border-b border-[#eee] dark:border-[#333] reader-surface">
+                    <div className="mb-[1.2rem]">
+                        <span className="text-[1.2rem] text-[#999] dark:text-[#666] font-medium">{novel.title}</span>
+                    </div>
+                    <h1 className="text-[2rem] font-bold text-[#1A1A1A] dark:text-white leading-[2.8rem] mb-[1.6rem]">
+                        {chapter?.title}
+                    </h1>
                 </div>
-            </div> */}
 
-            {/* 章节标题 */}
-            <div className="bg-white px-[1.6rem] py-[1.6rem] border-b border-[#eee]">
-                <h1 className="text-[1.8rem] font-bold text-[#333] leading-[2.4rem] mb-[0.8rem]">
-                    {chapter?.title}
-                </h1>
-                <div className="flex items-center justify-between text-[1.2rem] text-[#666]">
-                    <span>{novel.title}</span>
+                {/* 章节内容区域 */}
+                <div className="reader-surface px-[1.6rem] py-[3.2rem]">
+                    <div className="reader-content max-w-none">
+                        {chapter?.content?.split('\n').map((paragraph, index) => (
+                            paragraph.trim() && (
+                                <p key={index} className="mb-[2rem] last:mb-0 leading-relaxed">
+                                    {paragraph.trim()}
+                                </p>
+                            )
+                        )) || <p className="text-[#999]">Loading...</p>}
+                    </div>
+                </div>
+
+                {/* 章节导航按钮区域 */}
+                <div className="reader-surface px-[1.6rem] py-[2.4rem] pb-[8rem] border-t border-[#eee] dark:border-[#333]">
+                    <div className="flex gap-[1.6rem]">
+                        {/* 上一章 */}
+                        {prevChapter ? (
+                            <Link
+                                href={`/${locale}/novel/${novelId}/${prevChapter.title.replaceAll(' ', '-')}_${prevChapter.id}`}
+                                className="flex-1 flex items-center justify-center gap-[0.8rem] px-[1.6rem] py-[1.2rem] bg-[#f8f8f8] dark:bg-[#2A2A2A] text-[#333] dark:text-[#CCC] rounded-[1.2rem] hover:bg-[#f0f0f0] dark:hover:bg-[#333] transition-colors active:scale-95"
+                                onClick={(e) => {
+                                    e.stopPropagation();
+                                    resetAutoHide();
+                                }}
+                            >
+                                <Icon name="arrowRight" size="1.8rem" className="rotate-180" />
+                                <span className="text-[1.5rem] font-medium">{t('reader.prev')}</span>
+                            </Link>
+                        ) : (
+                            <div className="flex-1 flex items-center justify-center gap-[0.8rem] px-[1.6rem] py-[1.2rem] bg-[#f8f8f8] dark:bg-[#2A2A2A] text-[#999] dark:text-[#666] rounded-[1.2rem]">
+                                <Icon name="arrowRight" size="1.8rem" className="rotate-180" />
+                                <span className="text-[1.5rem] font-medium">{t('reader.prev')}</span>
+                            </div>
+                        )}
+
+                        {/* 下载APP */}
+                        <button
+                            onClick={(e) => {
+                                e.stopPropagation();
+                                handleDownload();
+                                resetAutoHide();
+                            }}
+                            className="flex-1 flex items-center justify-center gap-[0.8rem] px-[1.6rem] py-[1.2rem] bg-gradient-to-r from-[#FF598A] to-[#FF8CB7] text-white rounded-[1.2rem] hover:opacity-90 transition-opacity active:scale-95 font-medium"
+                        >
+                            <Icon name="download" size="1.8rem" />
+                            <span className="text-[1.5rem]">{t('reader.download')}</span>
+                        </button>
+
+                        {/* 下一章 */}
+                        {nextChapter ? (
+                            <Link
+                                href={`/${locale}/novel/${novelId}/${nextChapter.title.replaceAll(' ', '-')}_${nextChapter.id}`}
+                                className="flex-1 flex items-center justify-center gap-[0.8rem] px-[1.6rem] py-[1.2rem] bg-gradient-to-r from-[#FF598A] to-[#FF8CB7] text-white rounded-[1.2rem] hover:opacity-90 transition-opacity active:scale-95 font-medium"
+                                onClick={(e) => {
+                                    e.stopPropagation();
+                                    resetAutoHide();
+                                }}
+                            >
+                                <span className="text-[1.5rem]">{t('reader.next')}</span>
+                                <Icon name="arrowRight" size="1.8rem" />
+                            </Link>
+                        ) : (
+                            <div className="flex-1 flex items-center justify-center gap-[0.8rem] px-[1.6rem] py-[1.2rem] bg-[#f8f8f8] dark:bg-[#2A2A2A] text-[#999] dark:text-[#666] rounded-[1.2rem]">
+                                <span className="text-[1.5rem] font-medium">{t('reader.next')}</span>
+                                <Icon name="arrowRight" size="1.8rem" />
+                            </div>
+                        )}
+                    </div>
                 </div>
             </div>
 
-            {/* 章节内容 */}
-            <div className="bg-white px-[1.6rem] py-[2rem] min-h-[60vh]">
-                <div className="text-[1.6rem] leading-[2.4rem] text-[#333] whitespace-pre-wrap">
-                    {chapter?.content || 'loading...'}
-                </div>
-            </div>
+            {/* 设置抽屉 */}
+            <MobileSettingsDrawer
+                open={settingsOpen}
+                onClose={handleCloseSettings}
+                bottomBarHeight={openBars && settingsOpen ? 64 : 0}
+            />
 
             {/* 底部操作栏 */}
-            <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-[#eee]  h-[5rem] flex items-center justify-between">
-                {
-                    prevChapter ? <Link href={`/${locale}/novel/${novelId}/${prevChapter.title.replaceAll(' ', '-')}_${prevChapter.id}`} className="flex-1 flex items-center h-full  border-r border-[#eee] justify-center">
-                        <span className="text-[1.4rem] font-medium">Prev Chapter</span>
-                    </Link> : null
-                }
+            <MobileBottomBar
+                visible={openBars}
+                currentTheme={settings.theme}
+                onOpenCatalog={handleOpenCatalog}
+                onToggleTheme={handleToggleTheme}
+                onOpenSettings={handleOpenSettings}
+            />
 
-                <div className='flex-1 text-center text-[1.4rem]  text-[#FF598A] font-bold'>
-                    <span>Download</span>
-                </div>
-
-                {
-                    nextChapter ? <Link href={`/${locale}/novel/${novelId}/${nextChapter.title.replaceAll(' ', '-')}_${nextChapter.id}`} className="flex-1 flex items-center justify-center  h-full border-l border-[#eee]">
-                        <span className="text-[1.4rem] font-medium">Next Chapter</span>
-                    </Link> : null
-                }
-            </div>
-
-            {/* 阅读设置弹窗 - 这里可以后续添加 */}
-            <div className="hidden">
-                {/* 字体大小、背景色等设置 */}
-            </div>
-        </div>
+            {/* 目录抽屉 */}
+            <MobileCatalogDrawer
+                open={catalogOpen}
+                onClose={handleCloseCatalog}
+                chapterList={chapterList}
+                currentChapterId={chapter.id}
+                locale={locale}
+                novelId={novelId}
+            />
+        </>
     );
 }

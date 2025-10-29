@@ -3,6 +3,8 @@ import { DeviceType } from '@/types/device';
 import DesktopHomePage from './DesktopHomePage';
 import MobileHomePage from './MobileHomePage';
 
+type Dictionary = Record<string, any>;
+
 interface HomePageProps {
   deviceType: DeviceType;
   config?: ConfigData | null;
@@ -10,16 +12,17 @@ interface HomePageProps {
   homeList?: HomeListItem[];
   locale: string;
   homeId?: string;
+  dictionary?: Dictionary;
 }
 
 /**
  * 首页组件
  * 根据设备类型渲染不同的首页内容
  */
-export default function HomePage({ deviceType, config, homeData, homeList, locale, homeId }: HomePageProps) {
+export default function HomePage({ deviceType, config, homeData, homeList, locale, homeId, dictionary }: HomePageProps) {
   if (deviceType === 'mobile') {
-    return <MobileHomePage config={config} homeData={homeData} homeList={homeList} locale={locale} homeId={homeId} />;
+    return <MobileHomePage config={config} homeData={homeData} homeList={homeList} locale={locale} homeId={homeId} dictionary={dictionary} />;
   }
 
-  return <DesktopHomePage config={config} homeData={homeData} locale={locale} homeList={homeList} homeId={homeId} />;
+  return <DesktopHomePage config={config} homeData={homeData} locale={locale} homeList={homeList} homeId={homeId} dictionary={dictionary} />;
 }

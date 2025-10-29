@@ -20,12 +20,12 @@ interface StyleSectionProps {
 
 
 
-export function Style1({ title, category, columnData, locale }: StyleSectionProps) {
+export function Style1({ title, columnData, locale }: StyleSectionProps) {
     // 获取小说数据
     const novels = columnData?.novelList || [];
 
     return (
-        <div className="bg-white pb-[2rem]">
+        <div className="bg-white pb-[2rem] mb-[1rem]">
             <SectionHeader title={title} />
 
             <div className="pl-[1.6rem] pr-[0.3rem] overflow-x-auto whitespace-nowrap leading-1">
@@ -50,12 +50,12 @@ export function Style1({ title, category, columnData, locale }: StyleSectionProp
     );
 }
 
-export function Style2({ title, category, columnData, locale }: StyleSectionProps) {
+export function Style2({ title,  columnData, locale }: StyleSectionProps) {
     // 获取小说数据
     const novels = columnData?.novelList || [];
 
     return (
-        <div className="bg-white pb-[2rem]">
+        <div className="bg-white pb-[2rem] mb-[1rem]">
             <SectionHeader title={title} />
 
             <div className="px-[1.6rem] flex flex-col space-y-[2rem]">
@@ -92,12 +92,12 @@ export function Style2({ title, category, columnData, locale }: StyleSectionProp
     );
 }
 
-export function Style3({ title, category, columnData, locale }: StyleSectionProps) {
+export function Style3({ title, columnData, locale }: StyleSectionProps) {
     // 获取小说数据
     const novels = columnData?.novelList || [];
 
     return (
-        <div className="bg-white pb-[2rem]">
+        <div className="bg-white pb-[2rem] mb-[1rem]">
             <SectionHeader title={title} />
 
             <div className="px-[1.6rem]">

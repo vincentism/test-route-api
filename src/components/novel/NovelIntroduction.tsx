@@ -20,7 +20,7 @@ export default function NovelIntroduction({ novel }: NovelIntroductionProps) {
 
     return (
         <div className="bg-white p-[1.6rem] mb-[1rem]">
-            <div className="mb-[1rem]">
+            <div className="mb-[1rem] whitespace-nowrap overflow-x-auto">
                 {novel.tagList.map((tag) => (
                     <div
                         key={tag.id}

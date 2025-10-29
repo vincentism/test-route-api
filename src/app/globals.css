@@ -25,6 +25,30 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
+/* Reader variables for live settings */
+:root {
+  --reader-bg: #FFFFFF;           /* theme background */
+  --reader-fg: #1a1a1a;          /* theme text color */
+  --reader-card-bg: #f8f8f8;     /* card/drawer background */
+  --reader-border: #e5e5e5;      /* border color */
+  --reader-font-size: 16px;
+  --reader-line-height: 1.7;
+  --reader-font-weight: 400;     /* 400 | 500 | 600 */
+}
+
+.reader-surface {
+  background-color: var(--reader-bg);
+  color: var(--reader-fg);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.reader-content {
+  font-size: var(--reader-font-size);
+  line-height: var(--reader-line-height);
+  font-weight: var(--reader-font-weight);
+  transition: font-size 0.2s ease, line-height 0.2s ease, font-weight 0.2s ease;
+}
+
 /* 响应式字体大小 - 基于视口宽度 */
 :root {
   font-size: calc(100vw / 375 * 10);
@@ -87,4 +111,186 @@ html[dir="rtl"] body {
   background-size: contain;
   background-repeat: no-repeat;
   background-position: center;
+}
+
+/* 抽屉动画优化 */
+.drawer-enter {
+  transform: translateX(100%);
+  opacity: 0;
+}
+
+.drawer-enter-active {
+  transform: translateX(0);
+  opacity: 1;
+  transition: transform 300ms cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 300ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.drawer-exit {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+.drawer-exit-active {
+  transform: translateX(100%);
+  opacity: 0;
+  transition: transform 300ms cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 300ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* 抽屉蒙层动画 */
+.drawer-backdrop {
+  backdrop-filter: blur(2px);
+  transition: all 300ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* 抽屉内容渐入动画 */
+.drawer-content-enter {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.drawer-content-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 300ms cubic-bezier(0.25, 0.46, 0.45, 0.94) 100ms, transform 300ms cubic-bezier(0.25, 0.46, 0.45, 0.94) 100ms;
+}
+
+/* 按钮悬停效果优化 */
+.button-hover-lift {
+  transition: all 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  position: relative;
+  overflow: hidden;
+}
+
+.button-hover-lift::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.button-hover-lift:hover::before {
+  left: 100%;
+}
+
+.button-hover-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* 卡片悬停效果 */
+.card-hover-scale {
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  position: relative;
+}
+
+.card-hover-scale::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  border-radius: inherit;
+}
+
+.card-hover-scale:hover::before {
+  opacity: 1;
+}
+
+.card-hover-scale:hover {
+  transform: scale(1.02) translateY(-2px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* 滚动条样式 */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 8px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #e2e8f0, #cbd5e1);
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.2s ease;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #cbd5e1, #94a3b8);
+  transform: scale(1.1);
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:active {
+  background: linear-gradient(180deg, #94a3b8, #64748b);
+}
+
+/* 滚动条角落 */
+.custom-scrollbar::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* 渐入动画 */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* 微妙的脉冲动画 */
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+/* 按钮点击动画 */
+@keyframes buttonClick {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(0.95);
+  }
+  100% {
+    transform: scale(1);
+  }
 }

@@ -1,0 +1,110 @@
+{
+    "site": {
+        "name": "NovelMax",
+        "tagline": "Töltse le a könyvet ingyen",
+        "download": "Letöltés"
+    },
+    "navigation": {
+        "home": "Kezdőlap",
+        "categories": "Kategóriák",
+        "trending": "Népszerű",
+        "library": "Könyvtáram"
+    },
+    "novel": {
+        "read": "Olvasás",
+        "download": "Letöltés",
+        "share": "Megosztás",
+        "bookmark": "Könyvjelző",
+        "chapters": "Fejezetek",
+        "author": "Szerző",
+        "status": "Állapot",
+        "genre": "Műfaj",
+        "rating": "Értékelés",
+        "readNow": "Olvasás most",
+        "viewMoreChapters": "Több fejezet megtekintése",
+        "viewAllChapters": "Összes fejezet megtekintése az alkalmazásban",
+        "totalChapters": "Összes fejezet",
+        "introduction": "Bevezetés",
+        "relatedNovels": "Kapcsolódó regények"
+    },
+    "common": {
+        "loading": "Betöltés...",
+        "error": "Valami hiba történt",
+        "retry": "Próbáld újra",
+        "search": "Keresés",
+        "filter": "Szűrő",
+        "sort": "Rendezés"
+    },
+    "language": {
+        "select": "Válasszon nyelvet",
+        "current": "Jelenlegi nyelv"
+    },
+    "header": {
+        "stories": "Történetek",
+        "categories": "Kategóriák",
+        "language": "Nyelv"
+    },
+    "reader": {
+        "settings": "Olvasási beállítások",
+        "fontSize": "Betűméret",
+        "theme": "Téma",
+        "lineHeight": "Sormagasság",
+        "fontWeight": "Betűvastagság",
+        "currentSize": "Jelenlegi méret",
+        "themes": {
+            "light": "Alapértelmezett",
+            "green": "Szemvédelem",
+            "brown": "Barna papír",
+            "dark": "Sötét"
+        },
+        "lineHeights": {
+            "tight": "Szoros",
+            "normal": "Normál",
+            "relaxed": "Laza"
+        },
+        "fontWeights": {
+            "normal": "Normál",
+            "medium": "Dőlt",
+            "semibold": "Félkövér"
+        },
+        "reset": "Alapértelmezett visszaállítása",
+        "catalog": "Katalógus",
+        "dayMode": "Nap",
+        "nightMode": "Éjszaka",
+        "viewMoreChapters": "Több fejezet megtekintése",
+        "viewAllInApp": "Összes fejezet megtekintése az alkalmazásban",
+        "nextChapter": "Következő fejezet",
+        "prevChapter": "Előző fejezet",
+        "download": "Letöltés",
+        "next": "Következő",
+        "prev": "Előző"
+    },
+    "appDownload": {
+        "tooltip": "Alkalmazás letöltése",
+        "downloadNow": "Letöltés most",
+        "download": "Alkalmazás letöltése",
+        "elegantDownload": "Letöltés",
+        "titles": {
+            "modern": "Alkalmazás letöltési élmény",
+            "elegant": "Vigyél szép olvasást magaddal",
+            "minimal": "Fedezz fel jobb olvasási élményt"
+        },
+        "descriptions": {
+            "modern": [
+                "🌸 Olvass könnyebben az alkalmazással, kövesd kedvenc regényeidet bármikor, bárhol~",
+                "💕 Nincs reklám megszakítás, összpontosíts az olvasási idődre, töltsd le most!",
+                "✨ Jelöld meg kedvenc regényeidet, olvass offline, tedd az olvasást szokássá!"
+            ],
+            "elegant": [
+                "📖 Elegáns olvasási élmény, hagyd a történetet lassan folyni a szívedben",
+                "🎀 Tiszta olvasási környezet, nincs felugró ablak, csak remek könyvek neked",
+                "🌺 Személyre szabott könyvlista, őrizd meg listádat örökre"
+            ],
+            "minimal": [
+                "📚 Könnyebb olvasás, gyorsabb frissítések, minden az alkalmazásban neked",
+                "🦋 Tiszta felület, hagyd az olvasást visszatérni a tiszta állapothoz",
+                "⭐ Egy kattintásos könyvjelző, offline olvasás, élj meg minden jó könyvet"
+            ]
+        }
+    }
+}

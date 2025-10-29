@@ -1,4 +1,5 @@
-import { NovelChapterListData, NovelChapterListItem, NovelItem } from '@/types/api';
+import { NovelChapterListData, NovelChapterListItem, NovelItem, AppPlatform } from '@/types/api';
+import { Dictionary } from '@/lib/dictionaries';
 import DesktopChapterReader from './DesktopChapterReader';
 import MobileChapterReader from './MobileChapterReader';
 
@@ -9,7 +10,9 @@ interface ChapterReaderPageProps {
     novelId: string;
     chapterId: string;
     deviceType: 'mobile' | 'desktop';
-    chapterList: NovelChapterListData
+    chapterList: NovelChapterListData;
+    platformConfig?: AppPlatform;
+    dictionary?: Dictionary;
 }
 
 /**
@@ -23,7 +26,9 @@ export default function ChapterReaderPage({
     novelId,
     chapterId,
     deviceType,
-    chapterList
+    chapterList,
+    platformConfig,
+    dictionary
 }: ChapterReaderPageProps) {
     if (deviceType === 'mobile') {
         return (
@@ -34,6 +39,7 @@ export default function ChapterReaderPage({
                 novelId={novelId}
                 chapterId={chapterId}
                 chapterList={chapterList}
+                dictionary={dictionary}
             />
         );
     }
@@ -46,6 +52,8 @@ export default function ChapterReaderPage({
             novelId={novelId}
             chapterId={chapterId}
             chapterList={chapterList}
+            platformConfig={platformConfig}
+            dictionary={dictionary}
         />
     );
 }

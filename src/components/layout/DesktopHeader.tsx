@@ -1,26 +1,33 @@
 'use client';
 import DropdownMenu from '@/components/common/DropdownMenu';
 import { useTranslation } from '@/hooks/useTranslation';
-import { ConfigData, HomeData, HomeListItem, LangList } from '@/types/api';
+import { AppPlatform, ConfigData, HomeData, HomeListItem, NovelItem } from '@/types/api';
+import { Dictionary } from '@/lib/dictionaries';
 import Image from 'next/image';
 import Link from 'next/link';
+import { useAppDownload } from '@/hooks/useAppDownload';
 
 interface DesktopHeaderProps {
     config?: ConfigData | null;
     homeData?: HomeData | null;
     locale: string;
     homeList?: HomeListItem[];
+    platformConfig: AppPlatform;
+    novelData?: NovelItem;
+    dictionary?: Dictionary;
 }
 
-export default function DesktopHeader({ config, homeData, locale, homeList }: DesktopHeaderProps) {
-    const { t, isLoading } = useTranslation();
-    // 准备语言下拉菜单数据
-    const languageItems = config?.langList?.map((lang: LangList) => ({
-        id: lang.lang,
-        label: lang.name,
-        value: lang.lang,
-        url: `/${lang.lang}`
-    })) || [];
+export default function DesktopHeader({ locale, homeList, platformConfig, novelData, dictionary }: DesktopHeaderProps) {
+    const { t } = useTranslation({ dictionary });
+    // 使用小说的 code 作为 sourceCode，当前的 locale 作为 lang
+    const { handleDownload } = useAppDownload(novelData?.code, locale);
+    // 准备语言下拉菜单数据 (注释掉以备将来使用)
+    // const languageItems = config?.langList?.map((lang: LangList) => ({
+    //     id: lang.lang,
+    //     label: lang.name,
+    //     value: lang.lang,
+    //     url: `/${lang.lang}`
+    // })) || [];
 
     // 准备分类下拉菜单数据
     const categoryItems = homeList?.map((item: HomeListItem) => ({
@@ -37,31 +44,31 @@ export default function DesktopHeader({ config, homeData, locale, homeList }: De
                     {/* Logo */}
                     <Link href="/" className="flex items-center space-x-3 hover:opacity-80 transition-opacity">
                         <Image
-                            src="/icons/dl_logo.webp"
+                            src={`/${platformConfig.logo}`}
                             alt="logo"
                             width={32}
                             height={32}
                             className="w-8 h-8"
                         />
-                        <h1 className="text-2xl font-bold text-gray-900">Novel Max</h1>
+                        <h1 className="text-2xl font-bold text-gray-900">{platformConfig.appName}</h1>
                     </Link>
 
                     {/* Navigation */}
                     <nav className="flex items-center space-x-8">
                         {/* Stories Link */}
-                        <Link
+                        {/* <Link
                             href="/stories"
                             className="text-gray-700 hover:text-gray-900 font-medium transition-colors duration-200"
                         >
                             {isLoading ? 'Stories' : t('header.stories')}
-                        </Link>
+                        </Link> */}
 
                         {/* Categories Dropdown */}
                         {categoryItems.length > 0 && (
                             <DropdownMenu
                                 trigger={
                                     <div className="flex items-center space-x-1 text-gray-700 hover:text-gray-900 font-medium transition-colors duration-200 cursor-pointer">
-                                        <span>{isLoading ? 'Categories' : t('header.categories')}</span>
+                                        <span>{t('header.categories')}</span>
                                         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                                         </svg>
@@ -73,7 +80,7 @@ export default function DesktopHeader({ config, homeData, locale, homeList }: De
                         )}
 
                         {/* Language Dropdown */}
-                        {languageItems.length > 0 && (
+                        {/* {languageItems.length > 0 && (
                             <DropdownMenu
                                 trigger={
                                     <div className="flex items-center space-x-2 text-gray-700 hover:text-gray-900 transition-colors duration-200 cursor-pointer">
@@ -93,7 +100,15 @@ export default function DesktopHeader({ config, homeData, locale, homeList }: De
                                 items={languageItems}
                                 position="right"
                             />
-                        )}
+                        )} */}
+
+                        {/* Download Button */}
+                        <button
+                            onClick={handleDownload}
+                            className="px-4 py-2 bg-[#FB2D57] text-white rounded-lg hover:bg-[#E01F48] transition-colors duration-200 font-medium"
+                        >
+                            {t('site.download')}
+                        </button>
                     </nav>
                 </div>
             </div>

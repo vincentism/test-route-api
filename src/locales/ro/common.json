@@ -1,0 +1,110 @@
+{
+    "site": {
+        "name": "NovelMax",
+        "tagline": "Descărcați cartea gratuit",
+        "download": "Descărcare"
+    },
+    "navigation": {
+        "home": "Acasă",
+        "categories": "Categorii",
+        "trending": "În tendințe",
+        "library": "Biblioteca mea"
+    },
+    "novel": {
+        "read": "Citește",
+        "download": "Descărcare",
+        "share": "Distribuie",
+        "bookmark": "Semn de carte",
+        "chapters": "Capitole",
+        "author": "Autor",
+        "status": "Stare",
+        "genre": "Gen",
+        "rating": "Evaluare",
+        "readNow": "Citește acum",
+        "viewMoreChapters": "Vezi mai multe capitole",
+        "viewAllChapters": "Vezi toate capitulele în aplicație",
+        "totalChapters": "Total capitole",
+        "introduction": "Introducere",
+        "relatedNovels": "Romane conexe"
+    },
+    "common": {
+        "loading": "Se încarcă...",
+        "error": "Ceva nu a funcționat",
+        "retry": "Încearcă din nou",
+        "search": "Căutare",
+        "filter": "Filtru",
+        "sort": "Sortare"
+    },
+    "language": {
+        "select": "Selectați limba",
+        "current": "Limba curentă"
+    },
+    "header": {
+        "stories": "Povești",
+        "categories": "Categorii",
+        "language": "Limba"
+    },
+    "reader": {
+        "settings": "Setări de lectură",
+        "fontSize": "Dimensiune font",
+        "theme": "Temă",
+        "lineHeight": "Înălțime linie",
+        "fontWeight": "Grosime font",
+        "currentSize": "Dimensiune curentă",
+        "themes": {
+            "light": "Implicit",
+            "green": "Protecție ochi",
+            "brown": "Hârtie maro",
+            "dark": "Întunecat"
+        },
+        "lineHeights": {
+            "tight": "Strâns",
+            "normal": "Normal",
+            "relaxed": "Relaxat"
+        },
+        "fontWeights": {
+            "normal": "Normal",
+            "medium": "Cursiv",
+            "semibold": "Îngroșat"
+        },
+        "reset": "Resetare la implicit",
+        "catalog": "Catalog",
+        "dayMode": "Zi",
+        "nightMode": "Noapte",
+        "viewMoreChapters": "Vezi mai multe capitole",
+        "viewAllInApp": "Vezi toate capitulele în aplicație",
+        "nextChapter": "Capitolul următor",
+        "prevChapter": "Capitolul anterior",
+        "download": "Descărcare",
+        "next": "Următor",
+        "prev": "Anterior"
+    },
+    "appDownload": {
+        "tooltip": "Descarcă aplicația",
+        "downloadNow": "Descarcă acum",
+        "download": "Descarcă aplicația",
+        "elegantDownload": "Descarcă",
+        "titles": {
+            "modern": "Experiența descărcării aplicației",
+            "elegant": "Poartă lectură frumoasă cu tine",
+            "minimal": "Descoperă o experiență de lectură mai bună"
+        },
+        "descriptions": {
+            "modern": [
+                "🌸 Citește mai lin cu aplicația, urmează-ti romanele favorite oricând, oriunde~",
+                "💕 Fără întreruperi de reclamă, concentrează-te pe timpul tău de lectură, descarcă acum!",
+                "✨ Marchează romanele tale favorite, citește offline, fă din citit un obicei!"
+            ],
+            "elegant": [
+                "📖 O experiență de lectură elegantă, lasă povestea să curgă lent în inima ta",
+                "🎀 Un mediu de lectură pur, fără ferestre pop-up, doar cărți grozave pentru tine",
+                "🌺 Lista de cărți personalizată, păstrează-ți lista pentru totdeauna"
+            ],
+            "minimal": [
+                "📚 Lectură mai lină, actualizări mai rapide, toate în aplicație pentru tine",
+                "🦋 Interfață curată, lasă cititul să revină la pur",
+                "⭐ Marcat una cu un clic, citire offline, trăiește fiecare carte bună"
+            ]
+        }
+    }
+}

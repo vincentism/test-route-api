@@ -1,0 +1,110 @@
+{
+    "site": {
+        "name": "NovelMax",
+        "tagline": "Laden Sie das Buch kostenlos herunter",
+        "download": "Herunterladen"
+    },
+    "navigation": {
+        "home": "Startseite",
+        "categories": "Kategorien",
+        "trending": "Beliebt",
+        "library": "Meine Bibliothek"
+    },
+    "novel": {
+        "read": "Lesen",
+        "download": "Herunterladen",
+        "share": "Teilen",
+        "bookmark": "Lesezeichen",
+        "chapters": "Kapitel",
+        "author": "Autor",
+        "status": "Status",
+        "genre": "Genre",
+        "rating": "Bewertung",
+        "readNow": "Jetzt lesen",
+        "viewMoreChapters": "Mehr Kapitel anzeigen",
+        "viewAllChapters": "Alle Kapitel in der App anzeigen",
+        "totalChapters": "Gesamtkapitel",
+        "introduction": "Einführung",
+        "relatedNovels": "Verwandte Romane"
+    },
+    "common": {
+        "loading": "Laden...",
+        "error": "Etwas ist schief gelaufen",
+        "retry": "Erneut versuchen",
+        "search": "Suchen",
+        "filter": "Filtern",
+        "sort": "Sortieren"
+    },
+    "language": {
+        "select": "Sprache wählen",
+        "current": "Aktuelle Sprache"
+    },
+    "header": {
+        "stories": "Geschichten",
+        "categories": "Kategorien",
+        "language": "Sprache"
+    },
+    "reader": {
+        "settings": "Leseeinstellungen",
+        "fontSize": "Schriftgröße",
+        "theme": "Design",
+        "lineHeight": "Zeilenhöhe",
+        "fontWeight": "Schriftstärke",
+        "currentSize": "Aktuelle Größe",
+        "themes": {
+            "light": "Standard",
+            "green": "Augenschutz",
+            "brown": "Braunes Papier",
+            "dark": "Dunkel"
+        },
+        "lineHeights": {
+            "tight": "Eng",
+            "normal": "Normal",
+            "relaxed": "Entspannt"
+        },
+        "fontWeights": {
+            "normal": "Normal",
+            "medium": "Kursiv",
+            "semibold": "Fett"
+        },
+        "reset": "Auf Standard zurücksetzen",
+        "catalog": "Katalog",
+        "dayMode": "Tag",
+        "nightMode": "Nacht",
+        "viewMoreChapters": "Mehr Kapitel anzeigen",
+        "viewAllInApp": "Alle Kapitel in der App anzeigen",
+        "nextChapter": "Nächstes Kapitel",
+        "prevChapter": "Vorheriges Kapitel",
+        "download": "Herunterladen",
+        "next": "Weiter",
+        "prev": "Zurück"
+    },
+    "appDownload": {
+        "tooltip": "App herunterladen",
+        "downloadNow": "Jetzt herunterladen",
+        "download": "App herunterladen",
+        "elegantDownload": "Herunterladen",
+        "titles": {
+            "modern": "App-Download-Erlebnis",
+            "elegant": "Schönes Lesen mitnehmen",
+            "minimal": "Entdecken Sie ein besseres Leseerlebnis"
+        },
+        "descriptions": {
+            "modern": [
+                "🌸 Lesen Sie flüssiger mit der App, holen Sie Ihre Lieblingsromane jederzeit und überall nach~",
+                "💕 Keine Werbeunterbrechungen, konzentrieren Sie sich auf Ihre Lesezeit, laden Sie jetzt herunter!",
+                "✨ Markieren Sie Ihre Lieblingsromane, lesen Sie offline, machen Sie Lesen zu einer Gewohnheit!"
+            ],
+            "elegant": [
+                "📖 Ein elegantes Leseerlebnis, lassen Sie die Geschichte langsam in Ihrem Herzen fließen",
+                "🎀 Eine reine Leseumgebung, keine Pop-ups, nur großartige Bücher für Sie",
+                "🌺 Personalisierte Bücherliste, bewahren Sie Ihre Liste für immer"
+            ],
+            "minimal": [
+                "📚 Flüssigeres Lesen, schnellere Updates, alles in der App für Sie",
+                "🦋 Saubere Oberfläche, lassen Sie Lesen zu reinem zurückkehren",
+                "⭐ Ein-Klick-Lesezeichen, Offline-Lesen, erfüllen Sie jedes gute Buch"
+            ]
+        }
+    }
+}

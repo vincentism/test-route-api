@@ -51,7 +51,7 @@ export default function NovelDetail({ firstChapter, nextUrl }: NovelDetailProps)
             <div className="relative mt-[1rem]">
                 <div
                     ref={contentRef}
-                    className={`whitespace-pre-line w-full text-[1.4rem] text-[#666] transition-all duration-300 ${isExpanded ? '' : 'max-h-[80vh] overflow-hidden'
+                    className={`whitespace-pre-line w-full text-[1.6rem] text-[#666] transition-all duration-300 ${isExpanded ? '' : 'max-h-[80vh] overflow-hidden'
                         }`}
                 >
                     <span>{firstChapter.content}</span>

@@ -1,6 +1,6 @@
 'use client';
 
-import { ConfigData, NovelChapterListItem, NovelItem } from "@/types/api";
+import { ConfigData, NovelChapterListItem, NovelItem, AppPlatform } from "@/types/api";
 import Link from 'next/link';
 import { useState } from 'react';
 import Icon from '../common/Icon';
@@ -17,6 +17,8 @@ interface DesktopNovelDetailProps {
   locale: string;
   novelId: string;
   firstChapter: NovelChapterListItem;
+  platformConfig?: AppPlatform;
+  dictionary?: any;
 }
 
 /**
@@ -27,7 +29,8 @@ export default function DesktopNovelDetail({
   chapters,
   locale,
   novelId,
-  firstChapter
+  firstChapter,
+  platformConfig,
 }: DesktopNovelDetailProps) {
   const [activeTab, setActiveTab] = useState<'overview' | 'catalog'>('overview');
   const [isSummaryExpanded, setIsSummaryExpanded] = useState(false);
@@ -177,6 +180,7 @@ export default function DesktopNovelDetail({
       {/* 固定在右下角的二维码 */}
       <FixedQRCode
         url={`${typeof window !== 'undefined' ? window.location.origin : ''}/${locale}/novel/${novelId}`}
+        platformConfig={platformConfig}
       />
     </div>
   );

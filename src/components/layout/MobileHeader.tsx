@@ -1,6 +1,12 @@
-import { ConfigData, HomeData, HomeListItem } from '@/types/api';
+'use client';
+
+import { AppPlatform, ConfigData, HomeData, HomeListItem, NovelItem } from '@/types/api';
+import { Dictionary } from '@/lib/dictionaries';
 import Image from 'next/image';
 import Link from 'next/link';
+import { useState } from 'react';
+import MobileLanguageDrawer from './MobileLanguageModal';
+import { useAppDownload } from '@/hooks/useAppDownload';
 
 interface MobileHeaderProps {
     config?: ConfigData | null;
@@ -8,51 +14,63 @@ interface MobileHeaderProps {
     homeList?: HomeListItem[];
     locale: string;
     homeId?: string;
+    platformConfig: AppPlatform;
+    novelData?: NovelItem;
+    dictionary?: Dictionary;
 }
 
 /**
  * 移动端头部组件
  */
-export default function MobileHeader({ config, homeData, homeList, locale, homeId }: MobileHeaderProps) {
+export default function MobileHeader({ config, locale, platformConfig, novelData }: MobileHeaderProps) {
+    // 使用小说的 code 作为 sourceCode，当前的 locale 作为 lang
+    const { handleDownload } = useAppDownload(novelData?.code, locale);
+    const [isLanguageDrawerOpen, setIsLanguageDrawerOpen] = useState(false);
+
     return (
-        <header className="bg-white shadow-sm sticky top-0 z-50">
-            <div className='h-[5.6rem] bg-gradient-to-b from-[#3B1F1E] to-[#371F1F] px-[1.36rem] flex items-center justify-between'>
-                <div className='flex flex-1 h-full items-center'>
-                    <Link href="/">
-                        <Image src="/icons/dl_logo.webp" alt="logo" width={192} height={192} className='w-[3.4rem] h-[3.4rem]' />
-                    </Link>
+        <>
+            <header className="shadow-sm sticky top-0 z-50">
+                <div className='h-[5.6rem] bg-gradient-to-b from-[#3B1F1E] to-[#371F1F] px-[1.6rem] flex items-center justify-between'>
+                    <div className='flex flex-1 h-full items-center'>
+                        <Link href="/">
+                            <Image src={`/${platformConfig.logo}`} alt="logo" width={192} height={192} className='w-[3.4rem] h-[3.4rem]' />
+                        </Link>
 
-                    <div className='flex flex-col leading-[1] ml-[1.2rem] '>
-                        <h1 className='text-[1.5rem] font-bold text-white'>NovelMax</h1>
-                        <span className='text-[1.3rem] text-white mt-[0.5rem] inline-block'>Download the book for free</span>
+                        <div className='flex flex-col leading-[1] ml-[1.2rem] '>
+                            <h1 className='text-[1.5rem] font-bold text-white'>{platformConfig.appName}</h1>
+                            <span className='text-[1.3rem] text-white mt-[0.5rem] inline-block'>Download the book for free</span>
+                        </div>
                     </div>
+                    <button onClick={handleDownload} className='h-[3.2rem] leading-[3.2rem] px-[1.4rem] bg-[#FB2D57] rounded-[1.6rem]'>
+                        <span className='text-[1.4rem] font-bold text-white'>Download</span>
+                    </button>
                 </div>
-                <div className='h-[3.2rem] leading-[3.2rem] px-[1.4rem] bg-[#FB2D57] rounded-[1.6rem]'>
-                    <span className='text-[1.4rem] font-bold text-white'>Download</span>
-                </div>
-            </div>
+{/* 
+                <div className="px-[1.6rem] py-[0.3rem] bg-white">
+                    <div className="flex justify-between items-center">
+                        <div className='flex items-center'>
+                            <Image src={`/${platformConfig.logo}`} alt="logo" width={192} height={192} className='w-[2.8rem] h-[2.8rem]' />
+                            <span className='text-[1.8rem] font-bold text-black ml-[0.8rem]'>{platformConfig.appName}</span>
+                        </div>
+                        <div className="flex items-center space-x-[0.6rem]">
+                            <button
+                                onClick={() => setIsLanguageDrawerOpen(true)}
+                                className="py-[0.4rem] hover:opacity-80 active:scale-95 transition-all duration-200"
+                            >
+                                <Image src="/icons/lang.webp" alt="lang" width={192} height={192} className='w-[3.6rem] h-[3.6rem]' />
+                            </button>
+                        </div>
+                    </div>
+                </div> */}
+            </header>
 
-            <div className="px-[1.6rem] py-[0.3rem]">
-                <div className="flex justify-between items-center">
-                    <div className='flex items-center'>
-                        <Image src="/icons/dl_logo.webp" alt="logo" width={192} height={192} className='w-[2.8rem] h-[2.8rem]' />
-                        <span className='text-[1.8rem] font-bold text-black ml-[0.8rem]'>NovelMax</span>
-                    </div>
-                    <div className="flex items-center space-x-[0.6rem]">
-                        {/* <button className="p-[1rem]">
-              <svg className="w-[1.8rem] h-[1.8rem]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-              </svg>
-            </button>
-            <button className="p-[1rem]">
-              <svg className="w-[1.8rem] h-[1.8rem]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M4 6h16M4 12h16M4 18h16" />
-              </svg>
-            </button> */}
-                        <Image src="/icons/lang.webp" alt="lang" width={192} height={192} className='w-[3.6rem] h-[3.6rem]' />
-                    </div>
-                </div>
-            </div>
-        </header>
+            {/* 语言选择抽屉 */}
+            <MobileLanguageDrawer
+                open={isLanguageDrawerOpen}
+                onClose={() => setIsLanguageDrawerOpen(false)}
+                currentLocale={locale}
+                languageList={config?.langList || []}
+            />
+        </>
     );
 }

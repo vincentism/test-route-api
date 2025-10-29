@@ -1,23 +1,121 @@
-import { ConfigResponse, HomeDetailResponse, HomeListResponse, LoginResponse, NovelChapterDetailResponse, NovelChapterListResponse, NovelDetailResponse } from '@/types/api';
+import { ConfigResponse, HomeDetailResponse, HomeListResponse, LoginResponse, NovelChapterDetailResponse, NovelChapterListResponse, NovelDetailResponse, SEODetailResponse } from '@/types/api';
+import { headers } from 'next/headers';
+import { getCountryByLocale } from './i18n';
+import { serverCache } from './server-cache';
 import { tokenManager } from './token-manager';
+import md5 from "md5";
 
-const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || 'https://api.example.com';
 
-// Static headers configuration
-const DEFAULT_HEADERS = {
-  'content-language': 'pl',
-  'country': 'PL',
+// 扩展RequestInit类型以支持params和locale
+interface ExtendedRequestInit extends RequestInit {
+  params?: Record<string, any>;
+  locale?: string;
+}
+
+const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
+
+// Static headers configuration (without locale-specific values)
+const BASE_HEADERS = {
   'device-id': '932ca4e9e2ab48f69a4d5ee1ec1d6b6307459a5f821748dd926772dd06b8e12e',
   'device-language': 'en',
   'madId': 'd09ae31c-a41c-422c-9772-fd52c95b3029',
-  'region': 'PL',
-  'timeZone': 'Europe/Warsaw',
   'appId': '1100001',
   'appVersion': '1.4.2',
   'version-build': '25040314',
   'os-type': 'ios',
   'client-id': '1887485487821746178',
 };
+
+/**
+ * 从Next.js headers中获取当前请求的locale
+ * middleware会将locale添加到x-locale header中
+ */
+async function getCurrentLocaleFromHeaders(): Promise<string> {
+  try {
+    const headersList = await headers();
+    const locale = headersList.get('x-locale');
+    return locale || 'en';
+  } catch (error: any) {
+    // 如果无法获取headers（比如在某些边缘情况下），返回默认值
+    console.warn('Unable to get locale from headers, using default:', error);
+    return 'en';
+  }
+}
+
+/**
+ * 获取动态的headers，优先从 middleware 设置的 headers 中读取
+ * 如果没有，则根据 locale 计算（兜底逻辑）
+ */
+async function getDynamicHeaders(explicitLocale?: string): Promise<Record<string, string>> {
+  try {
+    // 🎯 优先从 middleware 设置的 headers 中读取（已经计算好了）
+    const headersList = await headers();
+    const localeFromHeader = headersList.get('x-locale');
+    const countryFromHeader = headersList.get('x-country');
+    const timezoneFromHeader = headersList.get('x-timezone');
+
+    if (localeFromHeader && countryFromHeader && timezoneFromHeader) {
+      console.log('getDynamicHeaders from middleware', localeFromHeader, countryFromHeader);
+      return {
+        ...BASE_HEADERS,
+        'content-language': localeFromHeader,
+        'country': countryFromHeader,
+        'region': countryFromHeader,
+        'timeZone': timezoneFromHeader,
+      };
+    }
+  } catch {
+    // 无法获取 headers，使用兜底逻辑
+  }
+
+  // 🔄 兜底逻辑：自己计算（用于没有经过 middleware 的场景，如构建时）
+  const locale = explicitLocale || await getCurrentLocaleFromHeaders();
+  const country = getCountryByLocale(locale);
+  console.log('getDynamicHeaders fallback', locale, country);
+
+  return {
+    ...BASE_HEADERS,
+    'content-language': locale,
+    'country': country,
+    'region': country,
+    'timeZone': getTimezoneByCountry(country),
+  };
+}
+
+/**
+ * 根据国家代码获取时区
+ */
+function getTimezoneByCountry(country: string): string {
+  const timezoneMap: Record<string, string> = {
+    'US': 'America/New_York',
+    'PL': 'Europe/Warsaw',
+    'DE': 'Europe/Berlin',
+    'FR': 'Europe/Paris',
+    'ES': 'Europe/Madrid',
+    'IT': 'Europe/Rome',
+    'PT': 'Europe/Lisbon',
+    'RU': 'Europe/Moscow',
+    'SA': 'Asia/Riyadh',
+    'BG': 'Europe/Sofia',
+    'CZ': 'Europe/Prague',
+    'DK': 'Europe/Copenhagen',
+    'GR': 'Europe/Athens',
+    'IL': 'Asia/Jerusalem',
+    'HR': 'Europe/Zagreb',
+    'HU': 'Europe/Budapest',
+    'NL': 'Europe/Amsterdam',
+    'NO': 'Europe/Oslo',
+    'RO': 'Europe/Bucharest',
+    'TH': 'Asia/Bangkok',
+    'TR': 'Europe/Istanbul',
+    'UA': 'Europe/Kiev',
+    'VN': 'Asia/Ho_Chi_Minh',
+  };
+
+  return timezoneMap[country] || 'UTC';
+}
+
+
 
 class APIClient {
   private static instance: APIClient;
@@ -50,60 +148,67 @@ class APIClient {
     return APIClient.instance;
   }
 
-  private async getHeaders(): Promise<HeadersInit> {
+  private async getHeaders(locale?: string): Promise<HeadersInit> {
     const token = await this.getValidToken();
+    const dynamicHeaders = await getDynamicHeaders(locale);
     return {
-      ...DEFAULT_HEADERS,
+      ...dynamicHeaders,
       'Authorization': token ? `Bearer ${token}` : '',
       'Content-Type': 'application/json',
     };
   }
 
   private async getValidToken(): Promise<string | null> {
-    // 使用 token manager 获取服务端存储的 token
-    if (this.accessToken) {
+    // 🔑 优先从 Request Headers 读取 token（Edge Runtime 传递过来的）
+    try {
+      const headersList = await headers();
+      const tokenFromHeader = headersList.get('x-device-token');
+      const expiryFromHeader = headersList.get('x-token-expiry');
+
+      if (tokenFromHeader && expiryFromHeader) {
+        const expiry = parseInt(expiryFromHeader);
+        if (expiry > Date.now()) {
+          console.log('🔑 Using token from Edge Runtime via header');
+          this.accessToken = tokenFromHeader;
+          this.tokenExpiry = expiry;
+          return tokenFromHeader;
+        }
+      }
+    } catch {
+      // 在某些环境下可能无法获取 headers，忽略错误
+    }
+
+    // 如果已有有效 token，直接返回
+    if (this.accessToken && this.tokenExpiry && this.tokenExpiry > Date.now()) {
       return this.accessToken;
     }
 
-    // 如果已经在登录中，等待当前登录完成
+    // 如果已经在登录中，等待当前登录完成（重要：避免重复登录）
     if (this.isLoggingIn && this.loginPromise) {
       try {
         return await this.loginPromise;
-      } catch (error) {
+      } catch (error: any) {
         // 如果登录失败，返回 null，让调用方决定如何处理
+        console.error('Login failed:', error);
         return null;
       }
     }
-
+    this.isLoggingIn = true;
     // 开始新的登录流程
     return this.performDeviceLogin();
   }
 
   private async performDeviceLogin(): Promise<string> {
-    // 如果已经在登录中，等待当前登录完成
+    // 双重检查锁（DCL）：再次检查是否已经在登录中
     if (this.isLoggingIn && this.loginPromise) {
+      console.log('Device login already in progress, waiting...');
       return this.loginPromise;
     }
 
-    // 如果已经在登录中，将请求加入队列等待
-    if (this.isLoggingIn) {
-      return new Promise<string>((resolve, reject) => {
-        this.loginQueue.push({ resolve, reject });
-
-        // 设置超时，避免无限等待
-        setTimeout(() => {
-          const index = this.loginQueue.findIndex(item => item.resolve === resolve);
-          if (index !== -1) {
-            this.loginQueue.splice(index, 1);
-            reject(new Error('Login timeout: Request timed out waiting for device login'));
-          }
-        }, this.loginTimeout);
-      });
+    // 立即创建登录 Promise
+    if (!this.loginPromise) {
+      this.loginPromise = this.deviceLogin();
     }
-
-    // 开始登录
-    this.isLoggingIn = true;
-    this.loginPromise = this.deviceLogin();
 
     try {
       const token = await this.loginPromise;
@@ -114,9 +219,14 @@ class APIClient {
 
       return token;
     } catch (error) {
+      // 清除失败的 token 信息
+      this.accessToken = null;
+      this.tokenExpiry = null;
+
       // 通知队列中等待的请求登录失败
       this.loginQueue.forEach(({ reject }) => reject(error as Error));
       this.loginQueue = [];
+
       throw error;
     } finally {
       this.isLoggingIn = false;
@@ -127,17 +237,20 @@ class APIClient {
   private async deviceLogin(): Promise<string> {
     try {
       console.log('Starting device login...');
+      // 登录时使用默认语言
+      const dynamicHeaders = await getDynamicHeaders('en');
+      console.log(`${BASE_URL}/api/v1/auth/deviceLogin`)
 
       const response = await fetch(`${BASE_URL}/api/v1/auth/deviceLogin`, {
         method: 'POST',
         headers: {
-          ...DEFAULT_HEADERS,
+          ...dynamicHeaders,
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
           // Add any required device login parameters here
-          deviceId: DEFAULT_HEADERS['device-id'],
-          osType: DEFAULT_HEADERS['os-type'],
+          deviceId: dynamicHeaders['device-id'],
+          osType: dynamicHeaders['os-type'],
         }),
       });
 
@@ -166,23 +279,41 @@ class APIClient {
     }
   }
 
-  async request<T>(endpoint: string, options: RequestInit = {}): Promise<T> {
-    const headers = await this.getHeaders();
+  async request<T>(endpoint: string, options: ExtendedRequestInit = {}): Promise<T> {
+    const method = options.method || 'GET';
+    const fullUrl = `${BASE_URL}${endpoint}`;
+    const { locale, ...fetchOptions } = options;
 
-    const response = await fetch(`${BASE_URL}${endpoint}`, {
-      ...options,
+
+    // 检查是否应该使用缓存
+    if (serverCache.shouldCache(method, fullUrl)) {
+      // 尝试从缓存获取
+      const cachedData = serverCache.get<T>(method, fullUrl, options.params);
+      if (cachedData) {
+        console.log(`Cache hit for ${method} ${endpoint}`);
+        return cachedData;
+      }
+    }
+
+
+    const headers = await this.getHeaders(locale);
+    const response = await fetch(fullUrl, {
+      ...fetchOptions,
       headers: {
         ...headers,
-        ...options.headers,
+        ...fetchOptions.headers,
+        ...(fetchOptions.headers as any)?.['Content-Type'] ? { 'Content-Type': (fetchOptions.headers as any)?.['Content-Type'] } : {
+          'Content-Type': 'application/json',
+        },
       },
     });
-
 
     if (!response.ok) {
       throw new Error(`API request failed: ${response.statusText}`);
     }
 
     const jsonBody = await response.json();
+    console.log(fullUrl,jsonBody);
 
     switch (jsonBody.code) {
       case 'INVALID_TOKEN':
@@ -191,12 +322,12 @@ class APIClient {
         this.accessToken = null;
         this.tokenExpiry = null;
 
-        const newHeaders = await this.getHeaders();
-        const retryResponse = await fetch(`${BASE_URL}${endpoint}`, {
-          ...options,
+        const newHeaders = await this.getHeaders(locale);
+        const retryResponse = await fetch(fullUrl, {
+          ...fetchOptions,
           headers: {
             ...newHeaders,
-            ...options.headers,
+            ...fetchOptions.headers,
           },
         });
 
@@ -204,59 +335,142 @@ class APIClient {
           throw new Error(`API request failed: ${retryResponse.statusText}`);
         }
 
-        return retryResponse.json();
+        const retryJsonBody = await retryResponse.json();
+
+        // 缓存重试后的结果
+        if (serverCache.shouldCache(method, fullUrl)) {
+          serverCache.set(method, fullUrl, retryJsonBody, undefined, options.params);
+        }
+
+        return retryJsonBody;
         break;
 
       default:
         break;
     }
 
-
+    // 缓存成功的响应
+    if (serverCache.shouldCache(method, fullUrl)) {
+      serverCache.set(method, fullUrl, jsonBody, undefined, options.params);
+    }
 
     return jsonBody;
   }
 
-  async getConfig(): Promise<ConfigResponse> {
-    return this.request<ConfigResponse>('/api/config');
+  async getConfig(locale?: string): Promise<ConfigResponse> {
+    return this.request<ConfigResponse>('/api/config', { locale });
   }
 
   // Add more API methods as needed
-  async getNovelList(params?: any) {
+  async getNovelList(locale?: string) {
     return this.request('/api/v1/novels', {
       method: 'GET',
+      locale,
       // Add query parameters if needed
     });
   }
 
-  async getNovelDetail(novelId: string): Promise<NovelDetailResponse> {
+  async getNovelDetail(novelId: string, locale?: string): Promise<NovelDetailResponse> {
     return this.request<NovelDetailResponse>(`/api/novel/getDetail?id=${novelId}`, {
       method: 'GET',
+      params: { id: novelId },
+      locale,
     });
   }
 
-  async getHomeDetail(id: string): Promise<HomeDetailResponse> {
+  async getHomeDetail(id: string, locale?: string): Promise<HomeDetailResponse> {
     return this.request<HomeDetailResponse>(`/api/home/detail?id=${id}`, {
       method: 'GET',
+      params: { id },
+      locale,
     });
   }
 
-  async getHomeList(): Promise<HomeListResponse> {
-    return this.request<HomeListResponse>('/api/home/list', {
+  async getHomeList(locale?: string): Promise<HomeListResponse> {
+    // 如果没有传入locale，从headers自动获取
+    const lang = locale || await getCurrentLocaleFromHeaders();
+    console.log(`/api/home/list?lang=${lang}`)
+    return this.request<HomeListResponse>(`/api/home/list?lang=${lang}`, {
       method: 'GET',
+      locale,
     });
   }
 
 
-  async getNovelChapterList(id: string): Promise<NovelChapterListResponse> {
+  async getNovelChapterList(id: string, locale?: string): Promise<NovelChapterListResponse> {
     return this.request<NovelChapterListResponse>(`/api/novel/getChapterList?id=${id}&pageNum=1&pageSize=5000`, {
       method: 'GET',
+      params: { id, pageNum: 1, pageSize: 5000 },
+      locale,
     });
   }
 
-  async getNovelChapterDetail(novelId: string, chapterId: string): Promise<NovelChapterDetailResponse> {
+  async getNovelChapterDetail(novelId: string, chapterId: string, locale?: string): Promise<NovelChapterDetailResponse> {
     console.log(`/api/novel/getChapterDetail?id=${novelId}&chapterId=${chapterId}`)
     return this.request<NovelChapterDetailResponse>(`/api/novel/getChapterDetail?id=${novelId}&chapterId=${chapterId}`, {
       method: 'GET',
+      params: { id: novelId, chapterId },
+      locale,
+    });
+  }
+
+  /**
+   * 缓存管理方法
+   */
+
+  /**
+   * 更新缓存配置
+   */
+  updateCacheConfig(config: { enabled?: boolean; defaultTTL?: number; maxSize?: number }): void {
+    serverCache.updateConfig(config);
+  }
+
+  /**
+   * 清除特定API的缓存
+   */
+  clearCache(method: string, endpoint: string, params?: Record<string, any>): boolean {
+    const fullUrl = `${BASE_URL}${endpoint}`;
+    return serverCache.delete(method, fullUrl, params);
+  }
+
+  /**
+   * 清除所有缓存
+   */
+  clearAllCache(): void {
+    serverCache.clear();
+  }
+
+  /**
+   * 获取缓存统计信息
+   */
+  getCacheStats() {
+    return serverCache.getStats();
+  }
+
+  /**
+   * 获取当前 token（用于跨 Runtime 共享）
+   */
+  getCurrentToken(): { accessToken: string; expiresAt: number } | null {
+    if (this.accessToken && this.tokenExpiry && this.tokenExpiry > Date.now()) {
+      return {
+        accessToken: this.accessToken,
+        expiresAt: this.tokenExpiry,
+      };
+    }
+    return null;
+  }
+
+  async getSEODetail({clientId, lang, sourcePath, type}: {clientId: string, lang: string, sourcePath: string, type: number}): Promise<SEODetailResponse> {
+    const time = Date.now().toString();
+    const key = 'd4e903c93cd8412a80b5fd88eee0e045';
+    const sign = md5(`clientId=${clientId}&lang=${lang}&sourcePath=${decodeURIComponent(sourcePath)}&type=${type}&key=${key}&timestamp=${time}`);
+    return this.request<SEODetailResponse>(`/api/seo/detail?clientId=${clientId}&lang=${lang}&sourcePath=${decodeURIComponent(sourcePath)}&type=${type}&key=${key}&timestamp=${time}`, {
+      method: 'GET',
+      headers: {
+        sign,
+        timestamp: time,
+         'Content-Type': 'application/json'
+      },
     });
   }
 }

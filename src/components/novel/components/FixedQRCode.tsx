@@ -3,12 +3,14 @@
 import { useState } from 'react';
 import Icon from '../../common/Icon';
 import QRCode from '../../common/QRCode';
+import { AppPlatform } from '@/types/api';
 
 interface FixedQRCodeProps {
     url: string;
+    platformConfig?: AppPlatform;
 }
 
-export default function FixedQRCode({ url }: FixedQRCodeProps) {
+export default function FixedQRCode({ url, platformConfig }: FixedQRCodeProps) {
     const [isExpanded, setIsExpanded] = useState(false);
 
     return (
@@ -21,6 +23,7 @@ export default function FixedQRCode({ url }: FixedQRCodeProps) {
                             url={url}
                             size={160}
                             className="mx-auto mb-4"
+                            platformConfig={platformConfig}
                         />
                         <p className="text-sm text-gray-600 mb-4">
                             Scan this QR code with your mobile device

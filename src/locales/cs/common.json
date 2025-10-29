@@ -1,0 +1,110 @@
+{
+    "site": {
+        "name": "NovelMax",
+        "tagline": "Stáhněte si knihu zdarma",
+        "download": "Stáhnout"
+    },
+    "navigation": {
+        "home": "Domů",
+        "categories": "Kategorie",
+        "trending": "Populární",
+        "library": "Moje knihovna"
+    },
+    "novel": {
+        "read": "Číst",
+        "download": "Stáhnout",
+        "share": "Sdílet",
+        "bookmark": "Záložka",
+        "chapters": "Kapitoly",
+        "author": "Autor",
+        "status": "Stav",
+        "genre": "Žánr",
+        "rating": "Hodnocení",
+        "readNow": "Číst nyní",
+        "viewMoreChapters": "Zobrazit více kapitol",
+        "viewAllChapters": "Zobrazit všechny kapitoly v aplikaci",
+        "totalChapters": "Celkem kapitol",
+        "introduction": "Úvod",
+        "relatedNovels": "Související romány"
+    },
+    "common": {
+        "loading": "Načítání...",
+        "error": "Něco se pokazilo",
+        "retry": "Zkusit znovu",
+        "search": "Hledat",
+        "filter": "Filtr",
+        "sort": "Seřadit"
+    },
+    "language": {
+        "select": "Vyberte jazyk",
+        "current": "Aktuální jazyk"
+    },
+    "header": {
+        "stories": "Příběhy",
+        "categories": "Kategorie",
+        "language": "Jazyk"
+    },
+    "reader": {
+        "settings": "Nastavení čtení",
+        "fontSize": "Velikost písma",
+        "theme": "Motiv",
+        "lineHeight": "Výška řádku",
+        "fontWeight": "Tloušťka písma",
+        "currentSize": "Aktuální velikost",
+        "themes": {
+            "light": "Výchozí",
+            "green": "Ochrana očí",
+            "brown": "Hnědý papír",
+            "dark": "Tmavý"
+        },
+        "lineHeights": {
+            "tight": "Těsné",
+            "normal": "Normální",
+            "relaxed": "Volné"
+        },
+        "fontWeights": {
+            "normal": "Normální",
+            "medium": "Kurzíva",
+            "semibold": "Tučné"
+        },
+        "reset": "Obnovit výchozí",
+        "catalog": "Katalog",
+        "dayMode": "Den",
+        "nightMode": "Noc",
+        "viewMoreChapters": "Zobrazit více kapitol",
+        "viewAllInApp": "Zobrazit všechny kapitoly v aplikaci",
+        "nextChapter": "Další kapitola",
+        "prevChapter": "Předchozí kapitola",
+        "download": "Stáhnout",
+        "next": "Další",
+        "prev": "Předchozí"
+    },
+    "appDownload": {
+        "tooltip": "Stáhnout aplikaci",
+        "downloadNow": "Stáhnout nyní",
+        "download": "Stáhnout aplikaci",
+        "elegantDownload": "Stáhnout",
+        "titles": {
+            "modern": "Zkušenost se stažením aplikace",
+            "elegant": "Vezměte si krásné čtení s sebou",
+            "minimal": "Objevte lepší zážitek ze čtení"
+        },
+        "descriptions": {
+            "modern": [
+                "🌸 Čtěte plynuleji s aplikací, sledujte své oblíbené romány kdykoli, kdekoli~",
+                "💕 Žádné přerušení reklamami, zaměřte se na svůj čas čtení, stáhněte nyní!",
+                "✨ Označte své oblíbené romány, čtěte offline, udělejte z čtení zvyk!"
+            ],
+            "elegant": [
+                "📖 Elegantní zážitek z čtení, nechte příběh plynout pomalu ve vašem srdci",
+                "🎀 Čisté prostředí pro čtení, žádné pop-upy, pouze skvělé knihy pro vás",
+                "🌺 Personalizovaný seznam knih, uchovejte svůj seznam navždy"
+            ],
+            "minimal": [
+                "📚 Plynulejší čtení, rychlejší aktualizace, vše v aplikaci pro vás",
+                "🦋 Čisté rozhraní, nechte čtení vrátit se k čistému",
+                "⭐ Záložka jedním kliknutím, offline čtení, žijte každou dobrou knihu"
+            ]
+        }
+    }
+}

@@ -4,9 +4,11 @@
  */
 
 export type DeviceType = 'mobile' | 'desktop';
+export type PlatformType = 'ios' | 'android';
 
 export interface DeviceInfo {
   type: DeviceType;
+  platform?: PlatformType; // mobile 设备的具体平台：ios 或 android
   userAgent: string;
   isMobile: boolean;
   isTablet: boolean;
