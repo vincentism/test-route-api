@@ -77,7 +77,17 @@
         "prevChapter": "Előző fejezet",
         "download": "Letöltés",
         "next": "Következő",
-        "prev": "Előző"
+        "prev": "Előző",
+        "chapterList": "Fejezet lista",
+        "totalChaptersTitle": "Összes fejezet",
+        "chaptersAvailable": "fejezet elérhető",
+        "currentChapter": "Jelenlegi",
+        "downloadApp": "Alkalmazás letöltése",
+        "relatedNovels": "Kapcsolódó regények",
+        "youMayAlsoLike": "Ez is tetszhet",
+        "discoverMore": "Fedezz fel még több csodálatos történetet",
+        "views": "nézettség",
+        "readingProgress": "Olvasási előrehaladás"
     },
     "appDownload": {
         "tooltip": "Alkalmazás letöltése",
@@ -106,5 +116,17 @@
                 "⭐ Egy kattintásos könyvjelző, offline olvasás, élj meg minden jó könyvet"
             ]
         }
+    },
+    "footer": {
+        "siteName": "NovelMax",
+        "appDescription": "Olvasson több ezer regényt bármikor, bárhol. Fedezze fel a következő kedvenc történetét ma.",
+        "downloadApp": "Alkalmazás letöltése",
+        "downloadIOS": "Letöltés iOS-re",
+        "downloadAndroid": "Letöltés Androidra",
+        "aboutUs": "Rólunk",
+        "contactUs": "Lépjen kapcsolatba velünk",
+        "privacyPolicy": "Adatvédelmi irányelvek",
+        "termsOfService": "Szolgáltatási feltételek",
+        "copyright": "© {{year}} NovelMax. Minden jog fenntartva."
     }
 }

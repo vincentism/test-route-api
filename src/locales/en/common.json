@@ -77,7 +77,17 @@
         "prevChapter": "Previous Chapter",
         "download": "Download",
         "next": "Next",
-        "prev": "Prev"
+        "prev": "Prev",
+        "chapterList": "Chapter List",
+        "totalChaptersTitle": "Total Chapters",
+        "chaptersAvailable": "chapters available",
+        "currentChapter": "Current",
+        "downloadApp": "Download APP",
+        "relatedNovels": "Related Novels",
+        "youMayAlsoLike": "You May Also Like",
+        "discoverMore": "Discover more amazing stories",
+        "views": "views",
+        "readingProgress": "Reading Progress"
     },
     "appDownload": {
         "tooltip": "Download App",
@@ -106,5 +116,17 @@
                 "⭐ One-click bookmark, offline reading, live up to every good book"
             ]
         }
+    },
+    "footer": {
+        "siteName": "NovelMax",
+        "appDescription": "Read thousands of novels anytime, anywhere. Discover your next favorite story today.",
+        "downloadApp": "Download App",
+        "downloadIOS": "Download for iOS",
+        "downloadAndroid": "Download for Android",
+        "aboutUs": "About Us",
+        "contactUs": "Contact Us",
+        "privacyPolicy": "Privacy Policy",
+        "termsOfService": "Terms of Service",
+        "copyright": "© {{year}} NovelMax. All rights reserved."
     }
 }

@@ -33,7 +33,7 @@ export default function ChapterPreview({ firstChapter, novelId, locale }: Chapte
             {firstChapter.content && firstChapter.content.length > 500 && (
                 <button
                     onClick={() => setIsExpanded(!isExpanded)}
-                    className="mt-4 text-pink-600 hover:text-pink-700 font-semibold flex items-center gap-2 transition-colors"
+                    className="mt-4 text-[var(--color-primary)] hover:text-[var(--color-primary-light)] font-semibold flex items-center gap-2 transition-colors"
                 >
                     <span>{isExpanded ? 'Show Less' : 'Show More'}</span>
                     <Icon
@@ -48,11 +48,11 @@ export default function ChapterPreview({ firstChapter, novelId, locale }: Chapte
             <div className="flex gap-4 mt-6">
                 <Link
                     href={`/${locale}/novel/${novelId}/${firstChapter.title.replaceAll(' ', '-')}_${firstChapter.id}`}
-                    className="bg-pink-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-pink-700 transition-colors"
+                    className="bg-[var(--color-primary)] text-white px-6 py-3 rounded-lg font-semibold hover:bg-[var(--color-primary-light)] transition-colors"
                 >
                     Next Chapter
                 </Link>
-                <button className="bg-pink-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-pink-700 transition-colors">
+                <button className="bg-[var(--color-primary)] text-white px-6 py-3 rounded-lg font-semibold hover:bg-[var(--color-primary-light)] transition-colors">
                     Download
                 </button>
             </div>

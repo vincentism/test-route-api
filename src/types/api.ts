@@ -329,6 +329,7 @@ export interface AppPlatform {
 export interface AppConfig {
   // 应用基本信息
   appName: string;
+  logo: string;
   appVersion: string;
   appDescription: string;
   

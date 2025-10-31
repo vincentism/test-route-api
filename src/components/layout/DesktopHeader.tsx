@@ -105,7 +105,7 @@ export default function DesktopHeader({ locale, homeList, platformConfig, novelD
                         {/* Download Button */}
                         <button
                             onClick={handleDownload}
-                            className="px-4 py-2 bg-[#FB2D57] text-white rounded-lg hover:bg-[#E01F48] transition-colors duration-200 font-medium"
+                            className="px-4 py-2 bg-[var(--color-primary-hover)] text-white rounded-lg hover:bg-[var(--color-primary-dark)] transition-colors duration-200 font-medium"
                         >
                             {t('site.download')}
                         </button>

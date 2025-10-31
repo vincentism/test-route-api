@@ -77,7 +77,17 @@
         "prevChapter": "Poprzedni rozdział",
         "download": "Pobierz",
         "next": "Następny",
-        "prev": "Poprzedni"
+        "prev": "Poprzedni",
+        "chapterList": "Lista rozdziałów",
+        "totalChaptersTitle": "Łączne rozdziały",
+        "chaptersAvailable": "rozdziałów dostępnych",
+        "currentChapter": "Aktualny",
+        "downloadApp": "Pobierz aplikację",
+        "relatedNovels": "Powiązane powieści",
+        "youMayAlsoLike": "Może Ci się również spodobać",
+        "discoverMore": "Odkryj więcej niesamowitych historii",
+        "views": "wyświetlenia",
+        "readingProgress": "Postęp czytania"
     },
     "appDownload": {
         "tooltip": "Pobierz aplikację",
@@ -106,5 +116,17 @@
                 "⭐ Zakładka jednym kliknięciem, czytanie offline, przeżyj każdą dobrą książkę"
             ]
         }
+    },
+    "footer": {
+        "siteName": "NovelMax",
+        "appDescription": "Czytaj tysiące powieści w każdej chwili, wszędzie. Odkryj dzisiaj swoją następną ulubioną historię.",
+        "downloadApp": "Pobierz aplikację",
+        "downloadIOS": "Pobierz dla iOS",
+        "downloadAndroid": "Pobierz dla Android",
+        "aboutUs": "O nas",
+        "contactUs": "Skontaktuj się z nami",
+        "privacyPolicy": "Polityka prywatności",
+        "termsOfService": "Warunki korzystania z serwisu",
+        "copyright": "© {{year}} NovelMax. Wszelkie prawa zastrzeżone."
     }
 }

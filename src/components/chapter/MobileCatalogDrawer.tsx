@@ -75,7 +75,7 @@ export default function MobileCatalogDrawer({ open, onClose, chapterList, curren
                                 href={`/${locale}/novel/${novelId}/${item.title.replaceAll(' ', '-')}_${item.id}`}
                                 className={`block px-[1.2rem] py-[1.2rem] rounded-[0.8rem] mb-[0.8rem] transition-all duration-200 ${
                                     isActive
-                                        ? 'bg-gradient-to-r from-[#FF598A] to-[#FF8CB7] text-white shadow-lg'
+                                        ? 'bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-primary-light)] text-white shadow-lg'
                                         : 'bg-white text-[#333] hover:bg-[#FFE0EA]/50 hover:shadow-sm'
                                 }`}
                                 onClick={onClose}
@@ -107,7 +107,7 @@ export default function MobileCatalogDrawer({ open, onClose, chapterList, curren
                                     onClose();
                                     handleDownload();
                                 }}
-                                className="w-full h-[4.8rem] bg-gradient-to-r from-[#FF598A] to-[#FF8CB7] rounded-[1.2rem] flex items-center justify-center space-x-[0.8rem] shadow-lg shadow-pink-200 active:shadow-md transition-all"
+                                className="w-full h-[4.8rem] bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-primary-light)] rounded-[1.2rem] flex items-center justify-center space-x-[0.8rem] shadow-lg shadow-pink-200 active:shadow-md transition-all"
                             >
                                 <Icon name="arrowDown" size={16} color="white" className="rotate-180" />
                                 <span className="text-white text-[1.4rem] font-bold">

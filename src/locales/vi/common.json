@@ -77,7 +77,17 @@
         "prevChapter": "Chương trước",
         "download": "Tải xuống",
         "next": "Tiếp theo",
-        "prev": "Trước"
+        "prev": "Trước",
+        "chapterList": "Danh sách chương",
+        "totalChaptersTitle": "Tổng số chương",
+        "chaptersAvailable": "chương có sẵn",
+        "currentChapter": "Hiện tại",
+        "downloadApp": "Tải ứng dụng",
+        "relatedNovels": "Tiểu thuyết liên quan",
+        "youMayAlsoLike": "Bạn cũng có thể thích",
+        "discoverMore": "Khám phá thêm những câu chuyện tuyệt vời",
+        "views": "lượt xem",
+        "readingProgress": "Tiến độ đọc"
     },
     "appDownload": {
         "tooltip": "Tải ứng dụng",
@@ -106,5 +116,17 @@
                 "⭐ Đánh dấu một cú nhấp, đọc offline, sống trọn vẹn với mỗi cuốn sách hay"
             ]
         }
+    },
+    "footer": {
+        "siteName": "NovelMax",
+        "appDescription": "Đọc hàng ngàn tiểu thuyết bất cứ lúc nào, bất cứ đâu. Khám phá câu chuyện yêu thích tiếp theo của bạn ngay hôm nay.",
+        "downloadApp": "Tải ứng dụng",
+        "downloadIOS": "Tải cho iOS",
+        "downloadAndroid": "Tải cho Android",
+        "aboutUs": "Về chúng tôi",
+        "contactUs": "Liên hệ",
+        "privacyPolicy": "Chính sách bảo mật",
+        "termsOfService": "Điều khoản dịch vụ",
+        "copyright": "© {{year}} NovelMax. Bảo lưu mọi quyền."
     }
 }

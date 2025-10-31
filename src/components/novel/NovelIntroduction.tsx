@@ -24,7 +24,7 @@ export default function NovelIntroduction({ novel }: NovelIntroductionProps) {
                 {novel.tagList.map((tag) => (
                     <div
                         key={tag.id}
-                        className="text-[1.4rem] text-[#FF598A] inline-block bg-[#FEECF5] mr-[1rem] px-[1rem] rounded-full mb-[0.5rem] h-[3rem] leading-[3rem]"
+                        className="text-[1.4rem] text-[var(--color-primary)] inline-block bg-[#FEECF5] mr-[1rem] px-[1rem] rounded-full mb-[0.5rem] h-[3rem] leading-[3rem]"
                     >
                         {tag.name}
                     </div>

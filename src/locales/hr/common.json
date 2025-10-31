@@ -77,7 +77,17 @@
         "prevChapter": "Prethodno poglavlje",
         "download": "Preuzmi",
         "next": "Naprijed",
-        "prev": "Nazad"
+        "prev": "Nazad",
+        "chapterList": "Popis poglavlja",
+        "totalChaptersTitle": "Ukupno poglavlja",
+        "chaptersAvailable": "poglavlja dostupna",
+        "currentChapter": "Trenutno",
+        "downloadApp": "Preuzmi aplikaciju",
+        "relatedNovels": "Povezani romani",
+        "youMayAlsoLike": "Možda vam se također svidi",
+        "discoverMore": "Otkrijte više nevjerojatnih priča",
+        "views": "pregledi",
+        "readingProgress": "Napredak čitanja"
     },
     "appDownload": {
         "tooltip": "Preuzmi aplikaciju",
@@ -106,5 +116,17 @@
                 "⭐ Jednoklikni marker, offline čitanje, oživite svaku dobru knjigu"
             ]
         }
+    },
+    "footer": {
+        "siteName": "NovelMax",
+        "appDescription": "Čitajte tisuće romana bilo kada, bilo gdje. Otkrijte svoju sljedeću omiljenu priču danas.",
+        "downloadApp": "Preuzmi aplikaciju",
+        "downloadIOS": "Preuzmi za iOS",
+        "downloadAndroid": "Preuzmi za Android",
+        "aboutUs": "O nama",
+        "contactUs": "Kontaktirajte nas",
+        "privacyPolicy": "Politika privatnosti",
+        "termsOfService": "Uvjeti pružanja usluge",
+        "copyright": "© {{year}} NovelMax. Sva prava pridržana."
     }
 }

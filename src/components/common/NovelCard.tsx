@@ -77,7 +77,7 @@ export function NovelCard({
 
                         {/* 阅读按钮 */}
                         <div className="transform translate-y-4 transition-all duration-500 ease-out delay-250 group-hover:translate-y-0">
-                            <div className="inline-block px-6 py-2 bg-gradient-to-r from-pink-500 to-pink-600 text-white text-sm font-medium rounded-full hover:from-pink-600 hover:to-pink-700 transition-all duration-300 ease-out hover:shadow-lg hover:shadow-pink-500/25">
+                            <div className="inline-block px-6 py-2 bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-primary-light)] text-white text-sm font-medium rounded-full hover:from-[var(--color-primary-light)] hover:to-[var(--color-primary-dark)] transition-all duration-300 ease-out hover:shadow-lg hover:shadow-[var(--color-primary-dark)]/25">
                                 Rean now
                             </div>
                         </div>

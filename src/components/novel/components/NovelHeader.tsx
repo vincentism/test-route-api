@@ -133,16 +133,16 @@ export default function NovelHeader({ novel, chapters, locale, novelId }: NovelH
                         <div className="flex gap-4 mb-6">
                             <Link
                                 href={`/${locale}/novel/${novelId}/${chapters[0]?.title.replaceAll(' ', '-')}_${chapters[0]?.id}`}
-                                className="bg-pink-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-pink-700 transition-all duration-200 shadow-sm hover:shadow-md flex items-center gap-2"
+                                className="bg-[var(--color-primary)] text-white px-8 py-3 rounded-lg font-semibold hover:bg-[var(--color-primary-light)] transition-all duration-200 shadow-sm hover:shadow-md flex items-center gap-2"
                             >
                                 <Icon name="book" size={18} />
                                 Read
                             </Link>
-                            <button className="border border-gray-300 text-gray-700 px-6 py-3 rounded-lg font-semibold hover:border-gray-400 hover:bg-gray-50 transition-all duration-200 flex items-center gap-2">
+                            <button className="border border-gray-300 text-gray-700 px-6 py-3 rounded-lg font-semibold hover:border-[var(--color-primary)] hover:bg-gray-50 transition-all duration-200 flex items-center gap-2">
                                 <Icon name="heart" size={18} />
                                 Add to library
                             </button>
-                            <button className="border border-gray-300 text-gray-700 px-6 py-3 rounded-lg font-semibold hover:border-gray-400 hover:bg-gray-50 transition-all duration-200 flex items-center gap-2">
+                            <button className="border border-gray-300 text-gray-700 px-6 py-3 rounded-lg font-semibold hover:border-[var(--color-primary)] hover:bg-gray-50 transition-all duration-200 flex items-center gap-2">
                                 <Icon name="download" size={18} />
                                 Download
                             </button>

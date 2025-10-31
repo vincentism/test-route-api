@@ -3,19 +3,21 @@ import DrawerHeader from '@/components/common/DrawerHeader';
 import Icon from '@/components/common/Icon';
 import { useReadingSettings } from '@/hooks/useReadingSettings';
 import { useTranslation } from '@/hooks/useTranslation';
+import { Dictionary } from '@/lib/dictionaries';
 
 interface ReadingSettingsDrawerProps {
     open: boolean;
     onClose: () => void;
+    dictionary?: Dictionary;
 }
 
 /**
  * PC端阅读设置抽屉组件 - 专业UI设计
  * 直接应用设置到页面，使用多语言系统
  */
-export default function ReadingSettingsDrawer({ open, onClose }: ReadingSettingsDrawerProps) {
+export default function ReadingSettingsDrawer({ open, onClose,dictionary }: ReadingSettingsDrawerProps) {
     const { settings, update, increaseFont, decreaseFont, reset } = useReadingSettings();
-    const { t } = useTranslation();
+    const { t } = useTranslation({ dictionary });
 
     // 主题配置 - 使用指定的4种颜色
     const themes = [
@@ -49,7 +51,7 @@ export default function ReadingSettingsDrawer({ open, onClose }: ReadingSettings
                         <div className="flex items-center gap-4 bg-gray-50 rounded-xl p-4">
                             <button
                                 onClick={() => decreaseFont(2)}
-                                className="w-10 h-10 flex items-center justify-center bg-white border-2 border-gray-300 rounded-lg hover:border-pink-500 hover:bg-pink-50 transition-all active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed"
+                                className="w-10 h-10 flex items-center justify-center bg-white border-2 border-gray-300 rounded-lg hover:border-[var(--color-primary)] hover:bg-[var(--color-primary-light)]/10 transition-all active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed"
                                 disabled={settings.fontSizePx <= 12}
                             >
                                 <span className="text-lg font-bold text-gray-700">A-</span>
@@ -60,7 +62,7 @@ export default function ReadingSettingsDrawer({ open, onClose }: ReadingSettings
                             </div>
                             <button
                                 onClick={() => increaseFont(2)}
-                                className="w-10 h-10 flex items-center justify-center bg-white border-2 border-gray-300 rounded-lg hover:border-pink-500 hover:bg-pink-50 transition-all active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed"
+                                className="w-10 h-10 flex items-center justify-center bg-white border-2 border-gray-300 rounded-lg hover:border-[var(--color-primary)] hover:bg-[var(--color-primary-light)]/10 transition-all active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed"
                                 disabled={settings.fontSizePx >= 28}
                             >
                                 <span className="text-lg font-bold text-gray-700">A+</span>
@@ -80,8 +82,8 @@ export default function ReadingSettingsDrawer({ open, onClose }: ReadingSettings
                                     key={theme.value}
                                     onClick={() => update({ theme: theme.value })}
                                     className={`relative p-4 rounded-xl border-2 transition-all duration-200 ${settings.theme === theme.value
-                                        ? 'border-pink-500 ring-2 ring-pink-200 scale-105'
-                                        : 'border-gray-200 hover:border-pink-300 hover:scale-105'
+                                        ? 'border-[var(--color-primary)] ring-2 ring-[var(--color-primary-light)]/30 scale-105'
+                                        : 'border-gray-200 hover:border-[var(--color-primary-light)] hover:scale-105'
                                         }`}
                                 >
                                     {/* 色块预览 */}
@@ -97,7 +99,7 @@ export default function ReadingSettingsDrawer({ open, onClose }: ReadingSettings
                                     </div>
                                     {/* 选中标识 */}
                                     {settings.theme === theme.value && (
-                                        <div className="absolute top-2 right-2 w-5 h-5 bg-pink-500 rounded-full flex items-center justify-center">
+                                        <div className="absolute top-2 right-2 w-5 h-5 bg-[var(--color-primary)] rounded-full flex items-center justify-center">
                                             <Icon name="check" size={12} color="white" />
                                         </div>
                                     )}
@@ -118,8 +120,8 @@ export default function ReadingSettingsDrawer({ open, onClose }: ReadingSettings
                                     key={lh}
                                     onClick={() => update({ lineHeight: lh })}
                                     className={`flex-1 py-3 rounded-xl border-2 transition-all duration-200 ${settings.lineHeight === lh
-                                        ? 'border-pink-500 bg-pink-50 text-pink-700'
-                                        : 'border-gray-200 bg-white text-gray-700 hover:border-pink-300 hover:bg-gray-50'
+                                        ? 'border-[var(--color-primary)] bg-[var(--color-primary-light)]/10 text-[var(--color-primary-dark)]'
+                                        : 'border-gray-200 bg-white text-gray-700 hover:border-[var(--color-primary-light)] hover:bg-gray-50'
                                         }`}
                                 >
                                     <div className="text-sm font-semibold mb-1">
@@ -143,8 +145,8 @@ export default function ReadingSettingsDrawer({ open, onClose }: ReadingSettings
                                     key={fw}
                                     onClick={() => update({ fontWeight: fw })}
                                     className={`flex-1 py-3 rounded-xl border-2 transition-all duration-200 ${settings.fontWeight === fw
-                                        ? 'border-pink-500 bg-pink-50 text-pink-700'
-                                        : 'border-gray-200 bg-white text-gray-700 hover:border-pink-300 hover:bg-gray-50'
+                                        ? 'border-[var(--color-primary)] bg-[var(--color-primary-light)]/10 text-[var(--color-primary-dark)]'
+                                        : 'border-gray-200 bg-white text-gray-700 hover:border-[var(--color-primary-light)] hover:bg-gray-50'
                                         }`}
                                 >
                                     <div className="text-sm font-semibold">
@@ -160,7 +162,7 @@ export default function ReadingSettingsDrawer({ open, onClose }: ReadingSettings
                 <div className="p-6 border-t border-gray-200 bg-gray-50">
                     <button
                         onClick={reset}
-                        className="w-full py-3 px-4 bg-white border-2 border-gray-300 text-gray-700 rounded-xl font-semibold hover:border-pink-500 hover:bg-pink-50 hover:text-pink-700 transition-all duration-200 active:scale-95"
+                        className="w-full py-3 px-4 bg-white border-2 border-gray-300 text-gray-700 rounded-xl font-semibold hover:border-[var(--color-primary)] hover:bg-[var(--color-primary-light)]/10 hover:text-[var(--color-primary-dark)] transition-all duration-200 active:scale-95"
                     >
                         {t('reader.reset')}
                     </button>

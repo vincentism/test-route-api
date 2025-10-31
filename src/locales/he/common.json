@@ -77,7 +77,17 @@
         "prevChapter": "הפרק הקודם",
         "download": "הורדה",
         "next": "הבא",
-        "prev": "הקודם"
+        "prev": "הקודם",
+        "chapterList": "רשימת פרקים",
+        "totalChaptersTitle": "סה\"כ פרקים",
+        "chaptersAvailable": "פרקים זמינים",
+        "currentChapter": "נוכחי",
+        "downloadApp": "הורד אפליקציה",
+        "relatedNovels": "נובלות קשורות",
+        "youMayAlsoLike": "אולי גם תאהב",
+        "discoverMore": "גלה עוד סיפורים מדהימים",
+        "views": "צפיות",
+        "readingProgress": "התקדמות קריאה"
     },
     "appDownload": {
         "tooltip": "הורדת אפליקציה",
@@ -106,5 +116,17 @@
                 "⭐ סימניה בלחיצה אחת, קריאה לא מקוונת, חי כל ספר טוב"
             ]
         }
+    },
+    "footer": {
+        "siteName": "NovelMax",
+        "appDescription": "קראו אלפי רומנים בכל עת, בכל מקום. גלו את הסיפור האהוב הבא שלכם היום.",
+        "downloadApp": "הורד אפליקציה",
+        "downloadIOS": "הורד עבור iOS",
+        "downloadAndroid": "הורד עבור Android",
+        "aboutUs": "אודותינו",
+        "contactUs": "צור קשר",
+        "privacyPolicy": "מדיניות פרטיות",
+        "termsOfService": "תנאי שירות",
+        "copyright": "© {{year}} NovelMax. כל הזכויות שמורות."
     }
 }

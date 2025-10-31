@@ -39,7 +39,6 @@ const syncCache = new Map<Locale, Dictionary>();
  * @returns 翻译字典对象
  */
 export async function getDictionary(locale: Locale = 'en'): Promise<Dictionary> {
-    debugger
   // 检查同步缓存（用于同一请求内重复调用）
   if (syncCache.has(locale)) {
     return syncCache.get(locale)!;

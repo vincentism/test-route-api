@@ -201,7 +201,7 @@ export default function MobileChapterReader({
                                 handleDownload();
                                 resetAutoHide();
                             }}
-                            className="flex-1 flex items-center justify-center gap-[0.8rem] px-[1.6rem] py-[1.2rem] bg-gradient-to-r from-[#FF598A] to-[#FF8CB7] text-white rounded-[1.2rem] hover:opacity-90 transition-opacity active:scale-95 font-medium"
+                            className="flex-1 flex items-center justify-center gap-[0.8rem] px-[1.6rem] py-[1.2rem] bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-primary-light)] text-white rounded-[1.2rem] hover:opacity-90 transition-opacity active:scale-95 font-medium"
                         >
                             <Icon name="download" size="1.8rem" />
                             <span className="text-[1.5rem]">{t('reader.download')}</span>
@@ -211,7 +211,7 @@ export default function MobileChapterReader({
                         {nextChapter ? (
                             <Link
                                 href={`/${locale}/novel/${novelId}/${nextChapter.title.replaceAll(' ', '-')}_${nextChapter.id}`}
-                                className="flex-1 flex items-center justify-center gap-[0.8rem] px-[1.6rem] py-[1.2rem] bg-gradient-to-r from-[#FF598A] to-[#FF8CB7] text-white rounded-[1.2rem] hover:opacity-90 transition-opacity active:scale-95 font-medium"
+                                className="flex-1 flex items-center justify-center gap-[0.8rem] px-[1.6rem] py-[1.2rem] bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-primary-light)] text-white rounded-[1.2rem] hover:opacity-90 transition-opacity active:scale-95 font-medium"
                                 onClick={(e) => {
                                     e.stopPropagation();
                                     resetAutoHide();

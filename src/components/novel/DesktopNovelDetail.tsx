@@ -66,7 +66,7 @@ export default function DesktopNovelDetail({
             <button
               onClick={() => setActiveTab('overview')}
               className={`px-6 py-3 text-sm font-semibold border-b-2 transition-colors ${activeTab === 'overview'
-                ? 'border-pink-600 text-pink-600'
+                ? 'border-[var(--color-primary)] text-[var(--color-primary)]'
                 : 'border-transparent text-gray-600 hover:text-gray-900'
                 }`}
             >
@@ -75,14 +75,14 @@ export default function DesktopNovelDetail({
             <button
               onClick={() => setActiveTab('catalog')}
               className={`px-6 py-3 text-sm font-semibold border-b-2 transition-colors ${activeTab === 'catalog'
-                ? 'border-pink-600 text-pink-600'
+                ? 'border-[var(--color-primary)] text-[var(--color-primary)]'
                 : 'border-transparent text-gray-600 hover:text-gray-900'
                 }`}
             >
               Catalog
             </button>
           </div>
-          <button className="bg-pink-600 text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-pink-700 transition-colors">
+          <button className="bg-[var(--color-primary)] text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-[var(--color-primary-light)] transition-colors">
             SCAN CODE TO READ ON APP
           </button>
         </div>
@@ -93,7 +93,7 @@ export default function DesktopNovelDetail({
             {/* 简介 */}
             <div className="bg-white rounded-xl border border-gray-200 p-6">
               <h2 className="text-2xl font-bold mb-4 text-gray-900 flex items-center gap-2">
-                <div className="w-1 h-6 bg-purple-600 rounded-full"></div>
+                <div className="w-1 h-6 bg-[var(--color-primary)] rounded-full"></div>
                 Synopsis
               </h2>
               <div className="relative">
@@ -104,7 +104,7 @@ export default function DesktopNovelDetail({
                 {novel.summary.length > 200 && (
                   <button
                     onClick={() => setIsSummaryExpanded(!isSummaryExpanded)}
-                    className="mt-4 text-pink-600 hover:text-pink-700 font-semibold flex items-center gap-2 transition-colors"
+                    className="mt-4 text-[var(--color-primary)] hover:text-[var(--color-primary-light)] font-semibold flex items-center gap-2 transition-colors"
                   >
                     <span>{isSummaryExpanded ? 'Show Less' : 'Show More'}</span>
                     <Icon
@@ -135,7 +135,7 @@ export default function DesktopNovelDetail({
           /* 目录 */
           <div className="bg-white rounded-xl border border-gray-200 p-6">
             <h2 className="text-2xl font-bold mb-6 text-gray-900 flex items-center gap-2">
-              <div className="w-1 h-6 bg-purple-600 rounded-full"></div>
+              <div className="w-1 h-6 bg-[var(--color-primary)] rounded-full"></div>
               Latest chapter
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -143,10 +143,10 @@ export default function DesktopNovelDetail({
                 <Link
                   key={chapter.id}
                   href={`/${locale}/novel/${novelId}/${chapter.title.replaceAll(' ', '-')}_${chapter.id}`}
-                  className="group p-4 border border-gray-200 rounded-lg hover:border-pink-300 hover:bg-pink-50 transition-all duration-200"
+                  className="group p-4 border border-gray-200 rounded-lg hover:border-pink-300 hover:bg-[var(--color-primary-light)] transition-all duration-200"
                 >
                   <div className="flex justify-between items-start mb-2">
-                    <h3 className="text-pink-600 font-semibold text-sm group-hover:text-pink-700 transition-colors">
+                    <h3 className="text-[var(--color-primary)] font-semibold text-sm group-hover:text-[var(--color-primary-light)] transition-colors">
                       {novel.title}
                     </h3>
                     <span className="text-xs text-gray-500">
@@ -167,7 +167,7 @@ export default function DesktopNovelDetail({
               <div className="text-center mt-6">
                 <button
                   onClick={() => setIsChapterExpanded(!isChapterExpanded)}
-                  className="bg-pink-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-pink-700 transition-colors"
+                  className="bg-[var(--color-primary)] text-white px-6 py-3 rounded-lg font-semibold hover:bg-[var(--color-primary-light)] transition-colors"
                 >
                   {isChapterExpanded ? 'Show Less' : 'More Chapters'}
                 </button>

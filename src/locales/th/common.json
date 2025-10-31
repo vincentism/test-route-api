@@ -77,7 +77,17 @@
         "prevChapter": "บทก่อน",
         "download": "ดาวน์โหลด",
         "next": "ถัดไป",
-        "prev": "ก่อน"
+        "prev": "ก่อน",
+        "chapterList": "รายการบท",
+        "totalChaptersTitle": "บททั้งหมด",
+        "chaptersAvailable": "บทที่มีให้",
+        "currentChapter": "ปัจจุบัน",
+        "downloadApp": "ดาวน์โหลดแอป",
+        "relatedNovels": "นิยายที่เกี่ยวข้อง",
+        "youMayAlsoLike": "คุณอาจชอบเช่นกัน",
+        "discoverMore": "ค้นพบเรื่องราวที่น่าทึ่งเพิ่มเติม",
+        "views": "การดู",
+        "readingProgress": "ความคืบหน้าการอ่าน"
     },
     "appDownload": {
         "tooltip": "ดาวน์โหลดแอป",
@@ -106,5 +116,17 @@
                 "⭐ ทำเครื่องหมายด้วยคลิกเดียว อ่านออฟไลน์ ให้ชีวิตอยู่กับหนังสือดีๆ ทุกเล่ม"
             ]
         }
+    },
+    "footer": {
+        "siteName": "NovelMax",
+        "appDescription": "อ่านนวนิยายหลายพันเรื่องได้ทุกที่ทุกเวลา ค้นพบเรื่องโปรดเรื่องต่อไปของคุณวันนี้",
+        "downloadApp": "ดาวน์โหลดแอป",
+        "downloadIOS": "ดาวน์โหลดสำหรับ iOS",
+        "downloadAndroid": "ดาวน์โหลดสำหรับ Android",
+        "aboutUs": "เกี่ยวกับเรา",
+        "contactUs": "ติดต่อเรา",
+        "privacyPolicy": "นโยบายความเป็นส่วนตัว",
+        "termsOfService": "เงื่อนไขการใช้งาน",
+        "copyright": "© {{year}} NovelMax. สงวนลิขสิทธิ์"
     }
 }

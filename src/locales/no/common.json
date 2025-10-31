@@ -77,7 +77,17 @@
         "prevChapter": "Forrige kapittel",
         "download": "Last ned",
         "next": "Neste",
-        "prev": "Forrige"
+        "prev": "Forrige",
+        "chapterList": "Kapitelliste",
+        "totalChaptersTitle": "Totale kapitler",
+        "chaptersAvailable": "kapitler tilgjengelig",
+        "currentChapter": "Nåværende",
+        "downloadApp": "Last ned app",
+        "relatedNovels": "Relaterte romaner",
+        "youMayAlsoLike": "Du liker kanskje også",
+        "discoverMore": "Oppdag flere fantastiske historier",
+        "views": "visninger",
+        "readingProgress": "Lese fremgang"
     },
     "appDownload": {
         "tooltip": "Last ned app",
@@ -106,5 +116,17 @@
                 "⭐ Bokmerke med ett klikk, offline lesing, lever opp til hver god bok"
             ]
         }
+    },
+    "footer": {
+        "siteName": "NovelMax",
+        "appDescription": "Les tusenvis av romaner når som helst, hvor som helst. Oppdag din neste favoritthistorie i dag.",
+        "downloadApp": "Last ned app",
+        "downloadIOS": "Last ned for iOS",
+        "downloadAndroid": "Last ned for Android",
+        "aboutUs": "Om oss",
+        "contactUs": "Kontakt oss",
+        "privacyPolicy": "Personvernregler",
+        "termsOfService": "Tjenestevilkår",
+        "copyright": "© {{year}} NovelMax. Alle rettigheter reservert."
     }
 }

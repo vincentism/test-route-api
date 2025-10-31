@@ -5,6 +5,7 @@ import { ReactNode } from 'react';
 import AppDownloadFloating from '../common/AppDownloadFloating';
 import { AppPlatform } from '@/types/api';
 import { Dictionary } from '@/lib/dictionaries';
+import Footer from './Footer';
 
 
 interface BaseLayoutProps {

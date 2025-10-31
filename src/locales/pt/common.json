@@ -77,7 +77,17 @@
         "prevChapter": "Capítulo anterior",
         "download": "Baixar",
         "next": "Próximo",
-        "prev": "Anterior"
+        "prev": "Anterior",
+        "chapterList": "Lista de capítulos",
+        "totalChaptersTitle": "Total de capítulos",
+        "chaptersAvailable": "capítulos disponíveis",
+        "currentChapter": "Atual",
+        "downloadApp": "Baixar APP",
+        "relatedNovels": "Romances relacionados",
+        "youMayAlsoLike": "Você também pode gostar",
+        "discoverMore": "Descubra mais histórias incríveis",
+        "views": "visualizações",
+        "readingProgress": "Progresso de leitura"
     },
     "appDownload": {
         "tooltip": "Baixar aplicativo",
@@ -106,5 +116,17 @@
                 "⭐ Marcador com um clique, leitura offline, viva cada bom livro"
             ]
         }
+    },
+    "footer": {
+        "siteName": "NovelMax",
+        "appDescription": "Leia milhares de romances a qualquer hora, em qualquer lugar. Descubra sua próxima história favorita hoje.",
+        "downloadApp": "Baixar aplicativo",
+        "downloadIOS": "Baixar para iOS",
+        "downloadAndroid": "Baixar para Android",
+        "aboutUs": "Sobre nós",
+        "contactUs": "Entre em contato",
+        "privacyPolicy": "Política de privacidade",
+        "termsOfService": "Termos de serviço",
+        "copyright": "© {{year}} NovelMax. Todos os direitos reservados."
     }
 }

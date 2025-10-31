@@ -109,7 +109,7 @@ export default function MobileNovelDetail({ novel, chapters, locale, novelId, fi
                   />
                 </div>
                 <div className="flex-1 min-w-0 flex flex-col justify-center">
-                  <h3 className="text-[1.5rem] font-semibold text-black line-clamp-2 group-hover:text-[#FF598A] transition-colors mb-[0.4rem]">
+                  <h3 className="text-[1.5rem] font-semibold text-black line-clamp-2 group-hover:text-[var(--color-primary)] transition-colors mb-[0.4rem]">
                     {relatedNovel.title}
                   </h3>
                   <p className="text-[1.2rem] text-gray-500">Novel</p>
@@ -140,7 +140,7 @@ export default function MobileNovelDetail({ novel, chapters, locale, novelId, fi
               >
                 <span className={`text-[1.4rem] font-medium flex-1 ${
                   chapter.unlockStatus === 0 ? 'text-[#999]' : 'text-[#333]'
-                } group-hover:text-[#FF598A] transition-colors truncate`}>
+                } group-hover:text-[var(--color-primary)] transition-colors truncate`}>
                   {chapter.title}
                 </span>
                 {chapter.unlockStatus === 0 && (
@@ -156,7 +156,7 @@ export default function MobileNovelDetail({ novel, chapters, locale, novelId, fi
           <div className="px-[1.6rem] pb-[2rem]">
             <button
               onClick={handleDownload}
-              className="w-full h-[5rem] bg-gradient-to-r from-[#FF598A] to-[#FF8CB7] rounded-[1.2rem] flex items-center justify-center space-x-[0.8rem] shadow-lg shadow-pink-200 active:shadow-md transition-all"
+              className="w-full h-[5rem] bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-primary-light)] rounded-[1.2rem] flex items-center justify-center space-x-[0.8rem] shadow-lg shadow-pink-200 active:shadow-md transition-all"
             >
               <Icon name="arrowDown" size={16} color="white" className="rotate-180" />
               <span className="text-white text-[1.6rem] font-bold">
@@ -174,7 +174,7 @@ export default function MobileNovelDetail({ novel, chapters, locale, novelId, fi
       <div className='fixed bottom-0 left-0 right-0 h-[7rem] bg-white border-t border-[#eee] flex items-center shadow-[0_-2px_12px_rgba(0,0,0,0.04)]'>
         <Link 
           href={`/${locale}/novel/${novelId}/${chapters[0]?.title.replaceAll(' ', '-')}_${chapters[0]?.id}`} 
-          className='flex-1 flex items-center justify-center text-white h-full bg-gradient-to-r from-[#FF598A] to-[#FF8CB7] transition-opacity active:opacity-80' 
+          className='flex-1 flex items-center justify-center text-white h-full bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-primary-light)] transition-opacity active:opacity-80' 
         >
           <Icon name="read" size={20} color="white" />
           <span className='ml-[0.8rem] text-[1.6rem] font-bold'>{t('novel.readNow')}</span>

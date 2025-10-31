@@ -10,6 +10,7 @@ import { Metadata } from 'next';
 import { headers } from 'next/headers';
 import { notFound } from 'next/navigation';
 import { getPlatformConfig, SeoPageType } from '@/lib/app-config';
+import Footer from '@/components/layout/Footer';
 
 interface HomePageProps {
   params: Promise<{
@@ -58,6 +59,11 @@ export default async function Home({ params }: HomePageProps) {
     <BaseLayout deviceType={deviceInfo.type} dictionary={dictionary} platformConfig={platformConfig}>
       <Header deviceType={deviceInfo.type} locale={locale} config={config} homeList={homeList} platformConfig={platformConfig} dictionary={dictionary} />
       <HomePage deviceType={deviceInfo.type} config={config} homeData={homeData} locale={locale} homeList={homeList} dictionary={dictionary} />
+      <Footer 
+          deviceType={deviceInfo.type} 
+          dictionary={dictionary} 
+          locale={locale}
+        />
     </BaseLayout>
   );
 }

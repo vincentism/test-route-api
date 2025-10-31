@@ -80,7 +80,7 @@ export function Style2({ title,  columnData, locale }: StyleSectionProps) {
 
                                 <div className="line-clamp-1 w-full">
                                     {novel.tagList.map((tag, index) => (
-                                        <div key={index} className="inline-block h-[1.8rem] leading-[1.8rem] px-[1rem] bg-[#F4F5F6] rounded-[1.1rem] mr-[0.5rem] text-[#FF598A]"><span>{tag.name}</span></div>
+                                        <div key={index} className="inline-block h-[1.8rem] leading-[1.8rem] px-[1rem] bg-[#F4F5F6] rounded-[1.1rem] mr-[0.5rem] text-[var(--color-primary)]"><span>{tag.name}</span></div>
                                     ))}
                                 </div>
                             </div>

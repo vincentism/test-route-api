@@ -41,7 +41,7 @@ export default function MobileHeader({ config, locale, platformConfig, novelData
                             <span className='text-[1.3rem] text-white mt-[0.5rem] inline-block'>Download the book for free</span>
                         </div>
                     </div>
-                    <button onClick={handleDownload} className='h-[3.2rem] leading-[3.2rem] px-[1.4rem] bg-[#FB2D57] rounded-[1.6rem]'>
+                    <button onClick={handleDownload} className='h-[3.2rem] leading-[3.2rem] px-[1.4rem] bg-[var(--color-primary-hover)] rounded-[1.6rem] hover:bg-[var(--color-primary-dark)] transition-colors'>
                         <span className='text-[1.4rem] font-bold text-white'>Download</span>
                     </button>
                 </div>

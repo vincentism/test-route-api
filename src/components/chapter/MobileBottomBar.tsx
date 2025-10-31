@@ -33,12 +33,12 @@ export default function MobileBottomBar({
             {/* 目录 - 主功能 */}
             <button
                 onClick={onOpenCatalog}
-                className="flex flex-col items-center justify-center text-[#333] dark:text-white hover:text-[#FF598A] transition-all active:scale-95 flex-1 h-full relative"
+                className="flex flex-col items-center justify-center text-[#333] dark:text-white hover:text-[var(--color-primary)] transition-all active:scale-95 flex-1 h-full relative"
             >
                 <div className="relative">
                     <Icon name="menu" size="2.4rem" />
                     {visible && (
-                        <div className="absolute -top-[0.4rem] -right-[0.4rem] w-[1.2rem] h-[1.2rem] bg-[#FF598A] rounded-full border-2 border-white dark:border-[#1A1A1A] shadow-md" />
+                        <div className="absolute -top-[0.4rem] -right-[0.4rem] w-[1.2rem] h-[1.2rem] bg-[var(--color-primary)] rounded-full border-2 border-white dark:border-[#1A1A1A] shadow-md" />
                     )}
                 </div>
                 <span className="text-[1.2rem] font-medium mt-[0.6rem]">{t('reader.catalog')}</span>
@@ -50,7 +50,7 @@ export default function MobileBottomBar({
             {/* 主题切换 - 次要功能 */}
             <button
                 onClick={onToggleTheme}
-                className="flex flex-col items-center justify-center text-[#666] dark:text-[#999] hover:text-[#FF598A] transition-all active:scale-95 flex-1 h-full"
+                className="flex flex-col items-center justify-center text-[#666] dark:text-[#999] hover:text-[var(--color-primary)] transition-all active:scale-95 flex-1 h-full"
             >
                 {isDarkMode ? (
                     <>
@@ -71,7 +71,7 @@ export default function MobileBottomBar({
             {/* 设置 - 次要功能 */}
             <button
                 onClick={onOpenSettings}
-                className="flex flex-col items-center justify-center text-[#666] dark:text-[#999] hover:text-[#FF598A] transition-all active:scale-95 flex-1 h-full"
+                className="flex flex-col items-center justify-center text-[#666] dark:text-[#999] hover:text-[var(--color-primary)] transition-all active:scale-95 flex-1 h-full"
             >
                 <Icon name="read" size="2.4rem" />
                 <span className="text-[1.2rem] mt-[0.6rem]">{t('reader.settings')}</span>

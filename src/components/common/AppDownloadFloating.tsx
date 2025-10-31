@@ -122,21 +122,21 @@ export default function AppDownloadFloating({
     switch (layout) {
       case 'elegant':
         return {
-          button: 'bg-gradient-to-br from-purple-500 via-pink-500 to-rose-500',
+          button: 'bg-gradient-to-br from-[var(--color-primary)] via-[var(--color-primary-light)] to-[var(--color-primary-dark)]',
           card: 'from-purple-50 via-pink-50 to-rose-50',
           text: 'text-gray-800',
           accent: 'text-purple-600'
         };
       case 'minimal':
         return {
-          button: 'bg-gradient-to-br from-blue-400 to-cyan-400',
+          button: 'bg-gradient-to-br from-[var(--color-primary)] to-[var(--color-primary-light)]',
           card: 'from-blue-50 via-cyan-50 to-indigo-50',
           text: 'text-gray-700',
           accent: 'text-blue-600'
         };
       default: // modern
         return {
-          button: 'bg-gradient-to-br from-pink-500 via-rose-500 to-fuchsia-600',
+          button: 'bg-gradient-to-br from-[var(--color-primary)] via-[var(--color-primary-light)] to-[var(--color-primary-dark)]',
           card: 'from-pink-50 via-rose-50 to-fuchsia-50',
           text: 'text-gray-800',
           accent: 'text-pink-600'

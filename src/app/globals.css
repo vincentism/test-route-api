@@ -3,6 +3,12 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  
+  /* 品牌主色调 */
+  --color-primary: #C74AFC;
+  --color-primary-light: #8454FD;
+  --color-primary-dark: #A637D9;
+  --color-primary-hover: #B541E6;
 }
 
 @theme inline {
@@ -10,6 +16,12 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  
+  /* 主题颜色 - 用于 Tailwind */
+  --color-primary: var(--color-primary);
+  --color-primary-light: var(--color-primary-light);
+  --color-primary-dark: var(--color-primary-dark);
+  --color-primary-hover: var(--color-primary-hover);
 }
 
 @media (prefers-color-scheme: dark) {

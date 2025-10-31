@@ -77,7 +77,17 @@
         "prevChapter": "Προηγούμενο κεφάλαιο",
         "download": "Λήψη",
         "next": "Επόμενο",
-        "prev": "Προηγούμενο"
+        "prev": "Προηγούμενο",
+        "chapterList": "Λίστα κεφαλαίων",
+        "totalChaptersTitle": "Σύνολο κεφαλαίων",
+        "chaptersAvailable": "κεφάλαια διαθέσιμα",
+        "currentChapter": "Τρέχον",
+        "downloadApp": "Λήψη εφαρμογής",
+        "relatedNovels": "Συναφή μυθιστορήματα",
+        "youMayAlsoLike": "Μπορεί επίσης να σας αρέσει",
+        "discoverMore": "Ανακαλύψτε περισσότερες καταπληκτικές ιστορίες",
+        "views": "προβολές",
+        "readingProgress": "Πρόοδος ανάγνωσης"
     },
     "appDownload": {
         "tooltip": "Λήψη εφαρμογής",
@@ -106,5 +116,17 @@
                 "⭐ Σελιδοδείκτης με ένα κλικ, ανάγνωση offline, ζήστε κάθε καλό βιβλίο"
             ]
         }
+    },
+    "footer": {
+        "siteName": "NovelMax",
+        "appDescription": "Διαβάστε χιλιάδες μυθιστορήματα οποιαδήποτε στιγμή, οπουδήποτε. Ανακαλύψτε την επόμενη αγαπημένη σας ιστορία σήμερα.",
+        "downloadApp": "Λήψη εφαρμογής",
+        "downloadIOS": "Λήψη για iOS",
+        "downloadAndroid": "Λήψη για Android",
+        "aboutUs": "Σχετικά με εμάς",
+        "contactUs": "Επικοινωνήστε μαζί μας",
+        "privacyPolicy": "Πολιτική απορρήτου",
+        "termsOfService": "Όροι χρήσης",
+        "copyright": "© {{year}} NovelMax. Όλα τα δικαιώματα διατηρούνται."
     }
 }

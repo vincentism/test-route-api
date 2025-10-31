@@ -93,7 +93,7 @@ export default function NovelDetail({ firstChapter, nextUrl }: NovelDetailProps)
             </div>
 
             <div className='h-[5rem] bg-white  border-[#eee] flex items-center mt-[2rem] space-x-[1.6rem]'>
-                <Link href={nextUrl} className='flex-1 flex items-center justify-center border border-[#eee] text-[#FF598A] h-full rounded-[0.3rem]'>
+                <Link href={nextUrl} className='flex-1 flex items-center justify-center border border-[#eee] text-[var(--color-primary)] h-full rounded-[0.3rem]'>
                     <span className='text-[1.5rem] font-bold'>Next Chapter</span>
                 </Link>
                 <div className='flex-1 flex items-center justify-center text-black h-full border border-[#eee] rounded-[0.3rem]'>

@@ -77,7 +77,17 @@
         "prevChapter": "Vorige hoofdstuk",
         "download": "Downloaden",
         "next": "Volgende",
-        "prev": "Vorige"
+        "prev": "Vorige",
+        "chapterList": "Hoofdstuklijst",
+        "totalChaptersTitle": "Totaal hoofdstukken",
+        "chaptersAvailable": "hoofdstukken beschikbaar",
+        "currentChapter": "Huidig",
+        "downloadApp": "Download app",
+        "relatedNovels": "Gerelateerde romans",
+        "youMayAlsoLike": "Je vindt dit misschien ook leuk",
+        "discoverMore": "Ontdek meer geweldige verhalen",
+        "views": "weergaven",
+        "readingProgress": "Leesvoortgang"
     },
     "appDownload": {
         "tooltip": "App downloaden",
@@ -106,5 +116,17 @@
                 "⭐ Bladwijzer met één klik, offline lezen, leef elk goed boek"
             ]
         }
+    },
+    "footer": {
+        "siteName": "NovelMax",
+        "appDescription": "Lees duizenden romans altijd en overal. Ontdek vandaag je volgende favoriete verhaal.",
+        "downloadApp": "Download app",
+        "downloadIOS": "Download voor iOS",
+        "downloadAndroid": "Download voor Android",
+        "aboutUs": "Over ons",
+        "contactUs": "Neem contact op",
+        "privacyPolicy": "Privacybeleid",
+        "termsOfService": "Servicevoorwaarden",
+        "copyright": "© {{year}} NovelMax. Alle rechten voorbehouden."
     }
 }

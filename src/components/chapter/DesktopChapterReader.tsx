@@ -9,6 +9,7 @@ import QRCode from '../common/QRCode';
 import ChapterListDrawer from './drawers/ChapterListDrawer';
 import ReadingSettingsDrawer from './drawers/ReadingSettingsDrawer';
 import RelatedNovelsDrawer from './drawers/RelatedNovelsDrawer';
+import Footer from '../layout/Footer';
 
 interface DesktopChapterReaderProps {
     novel: NovelItem;
@@ -30,7 +31,8 @@ export default function DesktopChapterReader({
     locale,
     novelId,
     chapterList,
-    platformConfig
+    platformConfig,
+    dictionary,
 }: DesktopChapterReaderProps) {
     const [activeDrawer, setActiveDrawer] = useState<'chapterList' | 'settings' | 'related' | 'share' | null>(null);
 
@@ -129,7 +131,7 @@ export default function DesktopChapterReader({
                         {prevChapter ? (
                             <Link
                                 href={`/${locale}/novel/${novelId}/${prevChapter.title.replaceAll(' ', '-')}_${prevChapter.id}`}
-                                className="px-6 py-3 bg-pink-100 text-pink-600 rounded-lg font-semibold hover:bg-pink-200 transition-colors"
+                                className="px-6 py-3 bg-pink-100 text-[var(--color-primary)] rounded-lg font-semibold hover:bg-[var(--color-primary-light)] transition-colors"
                             >
                                 ◄ Previous Chapter
                             </Link>
@@ -142,7 +144,7 @@ export default function DesktopChapterReader({
                         {nextChapter ? (
                             <Link
                                 href={`/${locale}/novel/${novelId}/${nextChapter.title.replaceAll(' ', '-')}_${nextChapter.id}`}
-                                className="px-6 py-3 bg-pink-600 text-white rounded-lg font-semibold hover:bg-pink-700 transition-colors"
+                                className="px-6 py-3 bg-[var(--color-primary)] text-white rounded-lg font-semibold hover:bg-[var(--color-primary-light)] transition-colors"
                             >
                                 Next Chapter ▸
                             </Link>
@@ -156,7 +158,7 @@ export default function DesktopChapterReader({
                     {/* 最新章节预览 */}
                     <div className="reader-surface rounded-xl border border-gray-200 p-6 mb-8">
                         <h2 className="text-2xl font-bold mb-6 text-gray-900 flex items-center gap-2">
-                            <div className="w-1 h-6 bg-pink-600 rounded-full"></div>
+                            <div className="w-1 h-6 bg-[var(--color-primary)] rounded-full"></div>
                             Latest chapter
                         </h2>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -167,7 +169,7 @@ export default function DesktopChapterReader({
                                     className="group p-4 border border-gray-200 rounded-lg hover:border-pink-300 hover:bg-pink-50 transition-all duration-200"
                                 >
                                     <div className="flex justify-between items-start mb-2">
-                                        <h3 className="text-pink-600 font-semibold text-sm group-hover:text-pink-700 transition-colors">
+                                        <h3 className="text-[var(--color-primary)] font-semibold text-sm group-hover:text-[var(--color-primary-light)] transition-colors">
                                             {novel.title}
                                         </h3>
                                         <span className="text-xs text-gray-500">
@@ -175,7 +177,7 @@ export default function DesktopChapterReader({
                                             {formatTime(novel.lastChapterUpdateTime)}
                                         </span>
                                     </div>
-                                    <div className="text-gray-900 font-medium mb-2 group-hover:text-pink-600 transition-colors">
+                                    <div className="text-gray-900 font-medium mb-2 group-hover:text-[var(--color-primary)] transition-colors">
                                         Chapter {chapterItem.chapterNum}
                                     </div>
                                     <p className="text-sm text-gray-600 line-clamp-2">
@@ -185,7 +187,7 @@ export default function DesktopChapterReader({
                             ))}
                         </div>
                         <div className="text-center mt-6">
-                            <button className="bg-pink-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-pink-700 transition-colors">
+                            <button className="bg-[var(--color-primary)] text-white px-6 py-3 rounded-lg font-semibold hover:bg-[var(--color-primary-light)] transition-colors">
                                 More Chapters
                             </button>
                         </div>
@@ -194,7 +196,7 @@ export default function DesktopChapterReader({
                     {/* 推荐小说 */}
                     <div className="reader-surface rounded-xl border border-gray-200 p-6">
                         <h2 className="text-2xl font-bold mb-6 text-gray-900 flex items-center gap-2">
-                            <div className="w-1 h-6 bg-pink-600 rounded-full"></div>
+                            <div className="w-1 h-6 bg-[var(--color-primary)] rounded-full"></div>
                             You may also like
                         </h2>
                         <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
@@ -213,7 +215,7 @@ export default function DesktopChapterReader({
                                             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                                         />
                                     </div>
-                                    <h3 className="text-sm font-semibold text-gray-900 group-hover:text-pink-600 transition-colors line-clamp-2 mb-1">
+                                    <h3 className="text-sm font-semibold text-gray-900 group-hover:text-[var(--color-primary)] transition-colors line-clamp-2 mb-1">
                                         {relatedNovel.title}
                                     </h3>
                                     <p className="text-xs text-gray-500 mb-1">Author Name</p>
@@ -231,7 +233,7 @@ export default function DesktopChapterReader({
                         <button
                             onClick={() => setActiveDrawer(activeDrawer === 'chapterList' ? null : 'chapterList')}
                             className={`w-10 h-10 rounded-lg flex items-center justify-center transition-all duration-200 ${activeDrawer === 'chapterList'
-                                ? 'bg-pink-600 hover:bg-pink-700'
+                                ? 'bg-[var(--color-primary)] hover:bg-[var(--color-primary-light)]'
                                 : 'bg-gray-700 hover:bg-gray-600'
                                 }`}
                             title="Chapter List"
@@ -243,7 +245,7 @@ export default function DesktopChapterReader({
                         <button
                             onClick={() => setActiveDrawer(activeDrawer === 'settings' ? null : 'settings')}
                             className={`w-10 h-10 rounded-lg flex items-center justify-center transition-all duration-200 ${activeDrawer === 'settings'
-                                ? 'bg-pink-600 hover:bg-pink-700'
+                                ? 'bg-[var(--color-primary)] hover:bg-[var(--color-primary-light)]'
                                 : 'bg-gray-700 hover:bg-gray-600'
                                 }`}
                             title="Reading Settings"
@@ -256,7 +258,7 @@ export default function DesktopChapterReader({
                         <button
                             onClick={() => setActiveDrawer(activeDrawer === 'related' ? null : 'related')}
                             className={`w-10 h-10 rounded-lg flex items-center justify-center transition-all duration-200 ${activeDrawer === 'related'
-                                ? 'bg-pink-600 hover:bg-pink-700'
+                                ? 'bg-[var(--color-primary)] hover:bg-[var(--color-primary-light)]'
                                 : 'bg-gray-700 hover:bg-gray-600'
                                 }`}
                             title="You May Also Like"
@@ -264,22 +266,6 @@ export default function DesktopChapterReader({
                             <Icon name="heart" size={20} color="white" />
                         </button>
                     </div>
-                </div>
-            </div>
-
-            {/* 固定在右下角的二维码 */}
-            <div className="fixed bottom-8 right-8 reader-surface rounded-lg shadow-lg p-4 ">
-                <div className="text-center">
-                    <div className="w-8 h-8 bg-gray-800 rounded-full flex items-center justify-center mx-auto mb-2">
-                        <span className="text-white font-bold text-sm">G</span>
-                    </div>
-                    <QRCode
-                        url={`${typeof window !== 'undefined' ? window.location.origin : ''}/${locale}/novel/${novelId}`}
-                        size={120}
-                        platformConfig={platformConfig}
-                        showScanText={false}
-                    />
-                    <p className="text-xs text-gray-600 mt-2 font-medium">SCAN CODE TO READ ON APP</p>
                 </div>
             </div>
 
@@ -291,11 +277,13 @@ export default function DesktopChapterReader({
                 currentChapterId={chapter.id}
                 novelId={novelId}
                 locale={locale}
+                dictionary={dictionary}
             />
 
             {/* 阅读设置抽屉 */}
             <ReadingSettingsDrawer
                 open={activeDrawer === 'settings'}
+                dictionary={dictionary}
                 onClose={() => setActiveDrawer(null)}
             />
 
@@ -305,8 +293,14 @@ export default function DesktopChapterReader({
                 onClose={() => setActiveDrawer(null)}
                 relatedNovels={novel.relatedNovelList || []}
                 locale={locale}
+                dictionary={dictionary}
             />
 
+            <Footer 
+                deviceType="desktop" 
+                dictionary={dictionary!} 
+                locale={locale}
+            />
         </div>
     );
 }

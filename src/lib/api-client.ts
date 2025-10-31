@@ -150,6 +150,9 @@ class APIClient {
 
   private async getHeaders(locale?: string): Promise<HeadersInit> {
     const token = await this.getValidToken();
+    if(!this.accessToken){
+       this.accessToken = token;
+    }
     const dynamicHeaders = await getDynamicHeaders(locale);
     return {
       ...dynamicHeaders,
@@ -158,28 +161,22 @@ class APIClient {
     };
   }
 
-  private async getValidToken(): Promise<string | null> {
+  public async getValidToken(): Promise<string | null> {
     // 🔑 优先从 Request Headers 读取 token（Edge Runtime 传递过来的）
     try {
       const headersList = await headers();
       const tokenFromHeader = headersList.get('x-device-token');
-      const expiryFromHeader = headersList.get('x-token-expiry');
 
-      if (tokenFromHeader && expiryFromHeader) {
-        const expiry = parseInt(expiryFromHeader);
-        if (expiry > Date.now()) {
-          console.log('🔑 Using token from Edge Runtime via header');
-          this.accessToken = tokenFromHeader;
-          this.tokenExpiry = expiry;
-          return tokenFromHeader;
-        }
+      if (tokenFromHeader ) {
+        this.accessToken = tokenFromHeader;
+       return tokenFromHeader
       }
     } catch {
       // 在某些环境下可能无法获取 headers，忽略错误
     }
 
     // 如果已有有效 token，直接返回
-    if (this.accessToken && this.tokenExpiry && this.tokenExpiry > Date.now()) {
+    if (this.accessToken) {
       return this.accessToken;
     }
 

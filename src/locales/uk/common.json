@@ -77,7 +77,17 @@
         "prevChapter": "Попередній розділ",
         "download": "Завантажити",
         "next": "Далі",
-        "prev": "Назад"
+        "prev": "Назад",
+        "chapterList": "Список розділів",
+        "totalChaptersTitle": "Всього розділів",
+        "chaptersAvailable": "розділів доступно",
+        "currentChapter": "Поточний",
+        "downloadApp": "Завантажити додаток",
+        "relatedNovels": "Пов'язані романи",
+        "youMayAlsoLike": "Вам також може сподобатися",
+        "discoverMore": "Відкрийте для себе більше чудових історій",
+        "views": "перегляди",
+        "readingProgress": "Прогрес читання"
     },
     "appDownload": {
         "tooltip": "Завантажити додаток",
@@ -106,5 +116,17 @@
                 "⭐ Закладка одним кліком, офлайн-читання, живіть кожну хорошу книгу"
             ]
         }
+    },
+    "footer": {
+        "siteName": "NovelMax",
+        "appDescription": "Читайте тисячі романів будь-коли, будь-де. Відкрийте для себе вашу наступну улюблену історію сьогодні.",
+        "downloadApp": "Завантажити додаток",
+        "downloadIOS": "Завантажити для iOS",
+        "downloadAndroid": "Завантажити для Android",
+        "aboutUs": "Про нас",
+        "contactUs": "Зв'яжіться з нами",
+        "privacyPolicy": "Політика конфіденційності",
+        "termsOfService": "Умови використання",
+        "copyright": "© {{year}} NovelMax. Всі права захищено."
     }
 }

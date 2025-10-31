@@ -77,7 +77,17 @@
         "prevChapter": "الفصل السابق",
         "download": "تحميل",
         "next": "التالي",
-        "prev": "السابق"
+        "prev": "السابق",
+        "chapterList": "قائمة الفصول",
+        "totalChaptersTitle": "إجمالي الفصول",
+        "chaptersAvailable": "فصول متاحة",
+        "currentChapter": "الحالي",
+        "downloadApp": "تحميل التطبيق",
+        "relatedNovels": "روايات ذات صلة",
+        "youMayAlsoLike": "قد يعجبك أيضًا",
+        "discoverMore": "اكتشف المزيد من القصص الرائعة",
+        "views": "مشاهدات",
+        "readingProgress": "تقدم القراءة"
     },
     "appDownload": {
         "tooltip": "تحميل التطبيق",
@@ -106,5 +116,17 @@
                 "⭐ إشارة مرجعية بنقرة واحدة، قراءة بدون اتصال، عش كل كتاب جيد"
             ]
         }
+    },
+    "footer": {
+        "siteName": "NovelMax",
+        "appDescription": "اقرأ آلاف الروايات في أي وقت وفي أي مكان. اكتشف قصتك المفضلة التالية اليوم.",
+        "downloadApp": "تحميل التطبيق",
+        "downloadIOS": "تحميل لـ iOS",
+        "downloadAndroid": "تحميل لـ Android",
+        "aboutUs": "من نحن",
+        "contactUs": "اتصل بنا",
+        "privacyPolicy": "سياسة الخصوصية",
+        "termsOfService": "شروط الخدمة",
+        "copyright": "© {{year}} NovelMax. جميع الحقوق محفوظة."
     }
 }

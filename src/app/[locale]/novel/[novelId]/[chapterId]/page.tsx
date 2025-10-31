@@ -10,6 +10,7 @@ import { Locale } from "@/lib/i18n";
 import { headers } from "next/headers";
 import { generateMetadata as generateSEOMetadata, SeoPageType } from '@/lib/seo';
 import { Metadata } from "next";
+import Footer from "@/components/layout/Footer";
 
 // ISG revalidate time: 2 hours
 export const revalidate = 7200;
@@ -22,8 +23,8 @@ interface NovelChapterPageProps {
     };
 }
 export async function generateMetadata(defaultParams: any): Promise<Metadata> {
-    return await generateSEOMetadata({ params: defaultParams.params, pageType: SeoPageType.CHAPTER_DETAIL});
-  }
+    return await generateSEOMetadata({ params: defaultParams.params, pageType: SeoPageType.CHAPTER_DETAIL });
+}
 
 export default async function NovelChapter({ params }: NovelChapterPageProps) {
     const { locale, novelId, chapterId } = await params;

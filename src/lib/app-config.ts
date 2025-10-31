@@ -11,7 +11,8 @@ import { PlatformType } from '@/types/device';
  */
 export const appConfig: AppConfig = {
   // 应用基本信息
-  appName: 'Novel Reader',
+  appName: 'FicSpire',
+  logo: 'icons/fs_logo.webp',
   appVersion: '1.0.0',
   appDescription: 'A modern novel reading platform with SEO optimization',
   
@@ -48,8 +49,8 @@ export const appConfig: AppConfig = {
   
   // 主题配置
   theme: {
-    primaryColor: '#3B82F6',
-    secondaryColor: '#1E40AF',
+    primaryColor: '#C74AFC',
+    secondaryColor: '#8454FD',
     backgroundColor: '#FFFFFF',
     textColor: '#1F2937',
   },

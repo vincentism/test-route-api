@@ -77,7 +77,17 @@
         "prevChapter": "Capitolul anterior",
         "download": "Descărcare",
         "next": "Următor",
-        "prev": "Anterior"
+        "prev": "Anterior",
+        "chapterList": "Listă capitole",
+        "totalChaptersTitle": "Total capitole",
+        "chaptersAvailable": "capitole disponibile",
+        "currentChapter": "Curent",
+        "downloadApp": "Descarcă aplicația",
+        "relatedNovels": "Romane conexe",
+        "youMayAlsoLike": "Ați putea dori și",
+        "discoverMore": "Descoperiți mai multe povești uimitoare",
+        "views": "vizualizări",
+        "readingProgress": "Progres lectură"
     },
     "appDownload": {
         "tooltip": "Descarcă aplicația",
@@ -106,5 +116,17 @@
                 "⭐ Marcat una cu un clic, citire offline, trăiește fiecare carte bună"
             ]
         }
+    },
+    "footer": {
+        "siteName": "NovelMax",
+        "appDescription": "Citiți mii de romane oricând, oriunde. Descoperiți următoarea voastră poveste preferată astăzi.",
+        "downloadApp": "Descarcă aplicația",
+        "downloadIOS": "Descarcă pentru iOS",
+        "downloadAndroid": "Descarcă pentru Android",
+        "aboutUs": "Despre noi",
+        "contactUs": "Contactează-ne",
+        "privacyPolicy": "Politica de confidențialitate",
+        "termsOfService": "Termenii serviciului",
+        "copyright": "© {{year}} NovelMax. Toate drepturile rezervate."
     }
 }

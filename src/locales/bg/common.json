@@ -77,7 +77,17 @@
         "prevChapter": "Предишна глава",
         "download": "Изтегляне",
         "next": "Напред",
-        "prev": "Назад"
+        "prev": "Назад",
+        "chapterList": "Списък с глави",
+        "totalChaptersTitle": "Общо глави",
+        "chaptersAvailable": "глави налични",
+        "currentChapter": "Текуща",
+        "downloadApp": "Изтегляне на приложението",
+        "relatedNovels": "Свързани романи",
+        "youMayAlsoLike": "Може също да ви хареса",
+        "discoverMore": "Открийте още удивителни истории",
+        "views": "прегледи",
+        "readingProgress": "Прогрес на четене"
     },
     "appDownload": {
         "tooltip": "Изтегляне на приложението",
@@ -106,5 +116,17 @@
                 "⭐ Маркер с едно щракане, офлайн четене, живейте всяка добра книга"
             ]
         }
+    },
+    "footer": {
+        "siteName": "NovelMax",
+        "appDescription": "Четете хиляди романи по всяко време, навсякъде. Открийте вашата следваща любима история днес.",
+        "downloadApp": "Изтегляне на приложението",
+        "downloadIOS": "Изтегляне за iOS",
+        "downloadAndroid": "Изтегляне за Android",
+        "aboutUs": "За нас",
+        "contactUs": "Свържете се с нас",
+        "privacyPolicy": "Политика за поверителност",
+        "termsOfService": "Условия за ползване",
+        "copyright": "© {{year}} NovelMax. Всички права запазени."
     }
 }

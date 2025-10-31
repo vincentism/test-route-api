@@ -56,10 +56,10 @@ export default function MobileHomePage({ homeData, homeList, locale, homeId }: M
           <Link
             id={firstHomeId === item.id ? 'active-category' : undefined}
             href={`/${locale}/stories/${item.title.replaceAll(' ', '-')}_${item.id}`}
-            className={`rounded-[0.8rem] p-[1.2rem] inline-block mr-[1.2rem] ${firstHomeId === item.id ? 'bg-[#FF598A] text-white' : 'bg-[#F4F5F6]'}`}
+            className={`rounded-[0.8rem] p-[1.2rem] inline-block mr-[1.2rem] ${firstHomeId === item.id ? 'bg-[var(--color-primary)] text-white' : 'bg-[#F4F5F6]'}`}
             key={item.id}
           >
-            <span className={`text-[#FF598A] text-[1.2rem] font-bold ${firstHomeId === item.id ? 'text-white' : ''}`}> {item.title} </span>
+            <span className={`text-[var(--color-primary)] text-[1.2rem] font-bold ${firstHomeId === item.id ? 'text-white' : ''}`}> {item.title} </span>
           </Link>
         ))}
       </section>
@@ -80,7 +80,7 @@ export default function MobileHomePage({ homeData, homeList, locale, homeId }: M
         }
       })}
 
-      <span className='hidden bg-[#FF598A] bg-[#F4F5F6]'></span>
+      <span className='hidden bg-[var(--color-primary)] bg-[#F4F5F6]'></span>
 
       <PromoBanner />
     </div>

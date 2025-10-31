@@ -3,6 +3,7 @@ import { configService } from '@/lib/config-service';
 import { getDeviceFromHeaders } from '@/lib/device-detection';
 import { detectUserLocale, getCountryByLocale, getDefaultLocale, getSupportedLocales, isValidLocale, updateLocaleConfig } from '@/lib/i18n';
 import { NextRequest, NextResponse } from 'next/server';
+import { apiClient } from './lib/api-client';
 
 /**
  * 根据国家代码获取时区
@@ -90,10 +91,9 @@ export async function middleware(request: NextRequest) {
   // 2. 🔑 如果 Edge Runtime 已经获取了 token，通过 header 传递
   if (config) {
     try {
-      const tokenData = await configService.getTokenForSharing();
-      if (tokenData) {
-        requestHeaders.set('x-device-token', tokenData.accessToken);
-        requestHeaders.set('x-token-expiry', tokenData.expiresAt.toString());
+      const token = await apiClient.getValidToken();
+      if (token) {
+        requestHeaders.set('x-device-token', token);
       }
     } catch {
       // 忽略错误，让 Node.js Runtime 自己登录

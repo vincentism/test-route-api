@@ -10,6 +10,7 @@ import { Locale } from '@/lib/i18n';
 import { headers } from 'next/headers';
 import { generateMetadata as generateSEOMetadata, SeoPageType } from '@/lib/seo';
 import { Metadata } from 'next';
+import Footer from '@/components/layout/Footer';
 interface NovelPageProps {
   params: {
     locale: Locale;
@@ -77,6 +78,11 @@ export default async function Novel({ params, searchParams }: NovelPageProps) {
         platformConfig={platformConfig}
         dictionary={dictionary}
       />
+      <Footer 
+          deviceType={deviceInfo.type} 
+          dictionary={dictionary} 
+          locale={locale}
+        />
     </BaseLayout>
   );
 }
