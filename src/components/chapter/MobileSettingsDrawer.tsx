@@ -2,11 +2,13 @@
 import { useDrawerSwipe } from '@/hooks/useDrawerSwipe';
 import { useReadingSettings } from '@/hooks/useReadingSettings';
 import { useTranslation } from '@/hooks/useTranslation';
+import { Dictionary } from '@/lib/dictionaries';
 
 interface Props {
     open: boolean;
     onClose: () => void;
     bottomBarHeight?: number;
+    dictionary?: Dictionary;
 }
 
 /**
@@ -14,9 +16,9 @@ interface Props {
  * 紧凑布局：主题色块 + 字体大小在一排，行高和字重选项
  * 使用多语言系统，支持拖动手势关闭（仅在拖动条区域）
  */
-export default function MobileSettingsDrawer({ open, onClose, bottomBarHeight = 64 }: Props) {
+export default function MobileSettingsDrawer({ open, onClose, bottomBarHeight = 64, dictionary }: Props) {
     const { settings, update, increaseFont, decreaseFont } = useReadingSettings();
-    const { t } = useTranslation();
+    const { t } = useTranslation({ dictionary });
 
     // 使用拖动手势 Hook
     const { isDragging, dragOffset, drawerRef, handleRef } = useDrawerSwipe({
@@ -25,11 +27,11 @@ export default function MobileSettingsDrawer({ open, onClose, bottomBarHeight = 
         isOpen: open
     });
 
-    // 主题配置 - 使用指定的4种颜色
+    // 主题配置 - 使用指定的4种颜色，优化背景色搭配
     const themes = [
         { value: 'light', bg: '#FFFFFF', fg: '#1a1a1a' },
-        { value: 'green', bg: '#DEEDD6', fg: '#1a3a1a' },
-        { value: 'brown', bg: '#D9B887', fg: '#2b1f15' },
+        { value: 'green', bg: '#F0F8E8', fg: '#2d4a2d' },
+        { value: 'brown', bg: '#F5F1E8', fg: '#4a3728' },
     ] as const;
 
     return (
@@ -71,7 +73,7 @@ export default function MobileSettingsDrawer({ open, onClose, bottomBarHeight = 
                                     key={theme.value}
                                     onClick={() => update({ theme: theme.value })}
                                     className={`flex-1 h-[2.8rem] rounded-[0.8rem] flex items-center justify-center transition-all duration-200 relative ${settings.theme === theme.value
-                                        ? 'ring-2 ring-pink-500 ring-offset-2 '
+                                        ? 'ring-2 ring-[#C74AFC] ring-offset-2 '
                                         : ''
                                         }`}
                                     style={{
@@ -88,7 +90,7 @@ export default function MobileSettingsDrawer({ open, onClose, bottomBarHeight = 
                         <div className="flex items-center gap-[0.8rem] bg-[#eee] rounded-[0.8rem] px-[1.2rem]  min-w-[30vw]">
                             <button
                                 onClick={() => decreaseFont(1)}
-                                className="w-[2.8rem] h-[2.8rem] flex items-center justify-center text-gray-700 hover:text-pink-600 transition-colors"
+                                className="w-[2.8rem] h-[2.8rem] flex items-center justify-center text-gray-700 hover:text-[#C74AFC] transition-colors"
                             >
                                 <span className="text-lg font-bold">A-</span>
                             </button>
@@ -97,7 +99,7 @@ export default function MobileSettingsDrawer({ open, onClose, bottomBarHeight = 
                             </div>
                             <button
                                 onClick={() => increaseFont(1)}
-                                className="w-[2.8rem] h-[2.8rem] flex items-center justify-center text-gray-700 hover:text-pink-600 transition-colors"
+                                className="w-[2.8rem] h-[2.8rem] flex items-center justify-center text-gray-700 hover:text-[#C74AFC] transition-colors"
                             >
                                 <span className="text-lg font-bold">A+</span>
                             </button>
@@ -113,7 +115,7 @@ export default function MobileSettingsDrawer({ open, onClose, bottomBarHeight = 
                                     key={lh}
                                     onClick={() => update({ lineHeight: lh })}
                                     className={`flex-1 py-[0.8rem] rounded-[0.8rem] text-[1.1rem] font-medium transition-all duration-200 ${settings.lineHeight === lh
-                                        ? 'bg-pink-500 text-white shadow-md'
+                                        ? 'bg-[#C74AFC] text-white shadow-md'
                                         : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
                                         }`}
                                 >
@@ -132,7 +134,7 @@ export default function MobileSettingsDrawer({ open, onClose, bottomBarHeight = 
                                     key={fw}
                                     onClick={() => update({ fontWeight: fw })}
                                     className={`flex-1 py-[0.8rem] rounded-[0.8rem] text-[1.1rem] font-medium transition-all duration-200 ${settings.fontWeight === fw
-                                        ? 'bg-pink-500 text-white shadow-md'
+                                        ? 'bg-[#C74AFC] text-white shadow-md'
                                         : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
                                         }`}
                                 >

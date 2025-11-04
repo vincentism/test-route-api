@@ -9,7 +9,7 @@ import { useMemo } from 'react';
 /**
  * 获取嵌套的翻译值
  */
-function getNestedValue(dictionary: Dictionary, key: string): string {
+function getNestedValue(dictionary: Dictionary, key: string, params?: Record<string, string>): string {
   const keys = key.split('.');
   let value: any = dictionary;
   
@@ -20,8 +20,16 @@ function getNestedValue(dictionary: Dictionary, key: string): string {
       return key; // 找不到时返回原始键
     }
   }
+
+  if(typeof value === 'string' && params){
+    let result = value;
+    Object.entries(params).forEach(([key, value]) => {
+      result = result.replace(`{${key}}`, value);
+    });
+    return result;
+  }
   
-  return (value !== undefined && value !== null) ? value : key;
+  return value;
 }
 
 interface UseTranslationProps {
@@ -55,9 +63,9 @@ export function useTranslation(props?: UseTranslationProps) {
   const dictionary = props?.dictionary;
 
   const t = useMemo(() => {
-    return (key: string): string => {
+    return (key: string, params?: Record<string, string>): string => {
       if (dictionary) {
-        return getNestedValue(dictionary, key);
+        return getNestedValue(dictionary, key, params);
       }
       // 如果没有提供字典，返回键值（用于开发阶段）
       return key;

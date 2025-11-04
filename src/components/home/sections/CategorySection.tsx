@@ -2,6 +2,8 @@ import ImageWithFallback from '@/components/common/ImageWithFallback';
 import { ColumnItem } from '@/types/api';
 import { DeviceType } from '@/types/device';
 import Link from 'next/link';
+import { useTranslation } from '@/hooks/useTranslation';
+import { Dictionary } from '@/lib/dictionaries';
 
 interface CategorySectionProps {
   title: string;
@@ -9,6 +11,7 @@ interface CategorySectionProps {
   category: string;
   columnData?: ColumnItem;
   locale: string;
+  dictionary?: Dictionary;
 }
 
 /**
@@ -19,8 +22,9 @@ interface CategorySectionProps {
 
 
 
-export default function CategorySection({ title, deviceType, columnData, locale }: CategorySectionProps) {
+export default function CategorySection({ title, deviceType, columnData, locale, dictionary }: CategorySectionProps) {
   const isMobile = deviceType === 'mobile';
+  const { t } = useTranslation({ dictionary });
 
   // 获取小说数据
   const novels = columnData?.novelList || [];
@@ -29,7 +33,7 @@ export default function CategorySection({ title, deviceType, columnData, locale 
     <div>
       <div className="flex justify-between items-center mb-4">
         <h2 className="text-lg font-bold text-gray-900">{title}</h2>
-        <a href="#" className="text-blue-600 text-sm">More</a>
+        <a href="#" className="text-blue-600 text-sm">{t('common.more')}</a>
       </div>
 
       {novels.length > 0 ? (

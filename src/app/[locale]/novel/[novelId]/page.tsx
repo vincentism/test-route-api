@@ -82,6 +82,7 @@ export default async function Novel({ params, searchParams }: NovelPageProps) {
           deviceType={deviceInfo.type} 
           dictionary={dictionary} 
           locale={locale}
+          platformConfig={platformConfig}
         />
     </BaseLayout>
   );

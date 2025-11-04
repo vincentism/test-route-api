@@ -5,10 +5,12 @@ import Link from 'next/link';
 import { useState } from 'react';
 import Icon from '../common/Icon';
 import ChapterPreview from './components/ChapterPreview';
-import CompactShareButtons from './components/CompactShareButtons';
 import FixedQRCode from './components/FixedQRCode';
 import NovelHeader from './components/NovelHeader';
 import RelatedNovels from './components/RelatedNovels';
+import { formatDate } from '@/lib/date-formatter';
+import { triggerAppDownloadExpand } from "@/lib/util";
+import { useTranslation } from '@/hooks/useTranslation';
 
 interface DesktopNovelDetailProps {
   novel: NovelItem;
@@ -22,7 +24,7 @@ interface DesktopNovelDetailProps {
 }
 
 /**
- * PC端小说详情页 - 全新设计，参考现代阅读平台UI
+ * PC端小说详情页 - 现代化设计，优化SEO和用户体验
  */
 export default function DesktopNovelDetail({
   novel,
@@ -31,145 +33,221 @@ export default function DesktopNovelDetail({
   novelId,
   firstChapter,
   platformConfig,
+  dictionary,
 }: DesktopNovelDetailProps) {
   const [activeTab, setActiveTab] = useState<'overview' | 'catalog'>('overview');
   const [isSummaryExpanded, setIsSummaryExpanded] = useState(false);
   const [isChapterExpanded, setIsChapterExpanded] = useState(false);
+  const { t } = useTranslation({ dictionary });
 
-  // 格式化更新时间
+  // 格式化更新时间 - 使用多语言格式化
   const formatUpdateTime = (timestamp: number) => {
-    const date = new Date(timestamp);
-    return date.toLocaleDateString('en-US', {
-      year: 'numeric',
-      month: 'short',
-      day: 'numeric'
-    });
+    return formatDate(timestamp, locale);
   };
 
   return (
-    <div className="min-h-screen bg-white pt-20">
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-50 pt-16">
       {/* 小说头部信息 */}
-      <NovelHeader novel={novel} chapters={chapters} locale={locale} novelId={novelId} />
+      <header className="relative">
+        <NovelHeader novel={novel} chapters={chapters} locale={locale} novelId={novelId} dictionary={dictionary} />
+      </header>
 
-      {/* 分享按钮 */}
-      <div className="max-w-7xl mx-auto px-6 mb-8">
-        <CompactShareButtons
-          shareUrl={`${typeof window !== 'undefined' ? window.location.origin : ''}/${locale}/novel/${novelId}`}
-          shareText={`${novel.title} by ${novel.author}`}
-        />
-      </div>
-
-      <main className="max-w-7xl mx-auto px-6 pb-8">
-        {/* 标签页导航 */}
-        <div className="flex items-center justify-between mb-6">
-          <div className="flex border-b border-gray-200">
-            <button
-              onClick={() => setActiveTab('overview')}
-              className={`px-6 py-3 text-sm font-semibold border-b-2 transition-colors ${activeTab === 'overview'
-                ? 'border-[var(--color-primary)] text-[var(--color-primary)]'
-                : 'border-transparent text-gray-600 hover:text-gray-900'
+      <main className="max-w-7xl mx-auto px-6 pb-16" role="main">
+        {/* 标签页导航 - 更紧凑的现代化设计 */}
+        <nav className="flex items-center justify-between mb-8" role="tablist" aria-label={t('novel.navigationTabs')}>
+          <div className="relative bg-white/95 backdrop-blur-sm rounded-xl border border-slate-200/60 p-1 shadow-sm">
+            <div className="flex relative">
+              {/* 活动标签背景 */}
+              <div 
+                className={`absolute top-0.5 bottom-0.5 bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-primary-light)] rounded-lg shadow-sm transition-all duration-300 ease-out ${
+                  activeTab === 'overview' ? 'left-0.5 w-[calc(50%-0.125rem)]' : 'left-1/2 w-[calc(50%-0.125rem)]'
                 }`}
-            >
-              Overview
-            </button>
-            <button
-              onClick={() => setActiveTab('catalog')}
-              className={`px-6 py-3 text-sm font-semibold border-b-2 transition-colors ${activeTab === 'catalog'
-                ? 'border-[var(--color-primary)] text-[var(--color-primary)]'
-                : 'border-transparent text-gray-600 hover:text-gray-900'
+              />
+              
+              <button
+                onClick={() => setActiveTab('overview')}
+                role="tab"
+                aria-selected={activeTab === 'overview'}
+                aria-controls="overview-panel"
+                className={`relative z-10 px-6 py-2.5 text-sm font-medium rounded-lg transition-all duration-300 ${
+                  activeTab === 'overview'
+                    ? 'text-white'
+                    : 'text-slate-600 hover:text-slate-900'
                 }`}
-            >
-              Catalog
-            </button>
+              >
+                {t('novel.overview')}
+              </button>
+              <button
+                onClick={() => setActiveTab('catalog')}
+                role="tab"
+                aria-selected={activeTab === 'catalog'}
+                aria-controls="catalog-panel"
+                className={`relative z-10 px-6 py-2.5 text-sm font-medium rounded-lg transition-all duration-300 ${
+                  activeTab === 'catalog'
+                    ? 'text-white'
+                    : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                {t('novel.catalog')}
+              </button>
+            </div>
           </div>
-          <button className="bg-[var(--color-primary)] text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-[var(--color-primary-light)] transition-colors">
-            SCAN CODE TO READ ON APP
+          
+          {/* 扫码阅读按钮 - 更紧凑的设计 */}
+          <button 
+            onClick={() => triggerAppDownloadExpand()} 
+            className="group relative bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-primary-light)] text-white px-5 py-2.5 rounded-xl text-sm font-medium shadow-md hover:shadow-lg hover:scale-105 transition-all duration-300 ease-out"
+            aria-label={t('novel.scanCodeToRead')}
+          >
+            <div className="flex items-center gap-2">
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" />
+              </svg>
+              <span>{t('novel.scanCodeToRead')}</span>
+            </div>
           </button>
-        </div>
+        </nav>
 
         {/* 内容区域 */}
         {activeTab === 'overview' ? (
-          <div className="space-y-8">
-            {/* 简介 */}
-            <div className="bg-white rounded-xl border border-gray-200 p-6">
-              <h2 className="text-2xl font-bold mb-4 text-gray-900 flex items-center gap-2">
-                <div className="w-1 h-6 bg-[var(--color-primary)] rounded-full"></div>
-                Synopsis
-              </h2>
+          <div id="overview-panel" role="tabpanel" aria-labelledby="overview-tab" className="space-y-8">
+            {/* 简介区域 - 更紧凑的现代化卡片设计 */}
+            <section className="bg-white/95 backdrop-blur-sm rounded-xl border border-slate-200/60 p-6 shadow-sm hover:shadow-md transition-shadow duration-300">
+              <header className="mb-4">
+                <h2 className="text-xl font-semibold text-slate-900 flex items-center gap-2">
+                  <div className="w-1 h-5 bg-gradient-to-b from-[var(--color-primary)] to-[var(--color-primary-light)] rounded-full"></div>
+                  <span>{t('novel.synopsis')}</span>
+                </h2>
+              </header>
+              
               <div className="relative">
-                <p className={`text-gray-700 leading-relaxed transition-all duration-300 ${isSummaryExpanded ? '' : 'line-clamp-4'
-                  }`}>
-                  {novel.summary}
-                </p>
+                <div className={`transition-all duration-500 ease-out ${
+                  isSummaryExpanded ? 'max-h-none' : 'max-h-20 overflow-hidden'
+                }`}>
+                  <p className="text-slate-700 leading-relaxed text-sm">
+                    {novel.summary}
+                  </p>
+                </div>
+                
+                {/* 渐变遮罩效果 */}
+                {!isSummaryExpanded && novel.summary.length > 200 && (
+                  <div className="absolute bottom-0 left-0 right-0 h-8 bg-gradient-to-t from-white to-transparent pointer-events-none"></div>
+                )}
+                
                 {novel.summary.length > 200 && (
                   <button
                     onClick={() => setIsSummaryExpanded(!isSummaryExpanded)}
-                    className="mt-4 text-[var(--color-primary)] hover:text-[var(--color-primary-light)] font-semibold flex items-center gap-2 transition-colors"
+                    className="group mt-3 inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-50 hover:bg-slate-100 text-slate-600 hover:text-[var(--color-primary)] text-sm font-medium rounded-lg border border-slate-200 hover:border-[var(--color-primary)]/30 transition-all duration-300"
+                    aria-expanded={isSummaryExpanded}
+                    aria-controls="novel-summary"
                   >
-                    <span>{isSummaryExpanded ? 'Show Less' : 'Show More'}</span>
+                    <span>{isSummaryExpanded ? t('novel.showLess') : t('novel.showMore')}</span>
                     <Icon
                       name="arrowDown"
-                      size={16}
+                      size={14}
                       color="currentColor"
                       className={`transition-transform duration-300 ${isSummaryExpanded ? 'rotate-180' : ''}`}
                     />
                   </button>
                 )}
               </div>
-            </div>
+            </section>
 
             {/* 第一章预览 */}
             <ChapterPreview
               firstChapter={firstChapter}
               novelId={novelId}
               locale={locale}
+              dictionary={dictionary}
             />
 
             {/* 推荐小说 - 移动到第一章下方 */}
             <RelatedNovels
               relatedNovels={novel.relatedNovelList}
               locale={locale}
+              dictionary={dictionary}
             />
           </div>
         ) : (
-          /* 目录 */
-          <div className="bg-white rounded-xl border border-gray-200 p-6">
-            <h2 className="text-2xl font-bold mb-6 text-gray-900 flex items-center gap-2">
-              <div className="w-1 h-6 bg-[var(--color-primary)] rounded-full"></div>
-              Latest chapter
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {(isChapterExpanded ? chapters : chapters.slice(0, 6)).map((chapter) => (
-                <Link
-                  key={chapter.id}
-                  href={`/${locale}/novel/${novelId}/${chapter.title.replaceAll(' ', '-')}_${chapter.id}`}
-                  className="group p-4 border border-gray-200 rounded-lg hover:border-pink-300 hover:bg-[var(--color-primary-light)] transition-all duration-200"
-                >
-                  <div className="flex justify-between items-start mb-2">
-                    <h3 className="text-[var(--color-primary)] font-semibold text-sm group-hover:text-[var(--color-primary-light)] transition-colors">
-                      {novel.title}
-                    </h3>
-                    <span className="text-xs text-gray-500">
-                      <Icon name="clock" size={12} className="inline mr-1" />
-                      {formatUpdateTime(novel.lastChapterUpdateTime)}
-                    </span>
-                  </div>
-                  <div className="text-gray-900 font-medium mb-2 group-hover:text-pink-600 transition-colors">
-                    Chapter {chapter.chapterNum}
-                  </div>
-                  <p className="text-sm text-gray-600 line-clamp-2">
-                    {chapter.title}
-                  </p>
-                </Link>
+          /* 目录 - 更紧凑的现代化章节列表设计 */
+          <div id="catalog-panel" role="tabpanel" aria-labelledby="catalog-tab" className="bg-white/95 backdrop-blur-sm rounded-xl border border-slate-200/60 p-6 shadow-sm">
+            <header className="mb-6">
+              <h2 className="text-xl font-semibold text-slate-900 flex items-center gap-2">
+                <div className="w-1 h-5 bg-gradient-to-b from-[var(--color-primary)] to-[var(--color-primary-light)] rounded-full"></div>
+                <span>{t('novel.latestChapter')}</span>
+              </h2>
+              <p className="text-slate-600 text-sm mt-2 ml-3">
+                {t('novel.totalChaptersTitle')}: {chapters.length}
+              </p>
+            </header>
+            
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {(isChapterExpanded ? chapters : chapters.slice(0, 9)).map((chapter) => (
+                <article key={chapter.id} className="group">
+                  <Link
+                    href={`/${locale}/novel/${novelId}/${chapter.title.replaceAll(' ', '-')}_${chapter.id}`}
+                    className="block relative bg-white rounded-lg p-4 border border-slate-200/60 hover:border-[var(--color-primary)]/40 transition-all duration-300 ease-out hover:shadow-md hover:shadow-[var(--color-primary)]/10 hover:-translate-y-0.5 group-hover:bg-gradient-to-br group-hover:from-white group-hover:to-[var(--color-primary)]/5"
+                    aria-label={`${t('novel.readChapter')} ${chapter.chapterNum}: ${chapter.title}`}
+                  >
+                    {/* 章节编号装饰 */}
+                    <div className="absolute top-3 right-3 w-6 h-6 bg-[var(--color-primary)]/10 rounded-full flex items-center justify-center text-xs font-semibold text-[var(--color-primary)] group-hover:bg-[var(--color-primary)]/20 transition-all duration-300">
+                      {chapter.chapterNum}
+                    </div>
+                    
+                    <div className="pr-8">
+                      {/* 小说标题 */}
+                      <div className="mb-2">
+                        <h3 className="text-[var(--color-primary)] font-medium text-xs group-hover:text-[var(--color-primary-dark)] transition-colors line-clamp-1">
+                          {novel.title}
+                        </h3>
+                      </div>
+                      
+                      {/* 章节标题 */}
+                      <h4 className="text-slate-900 font-semibold text-sm mb-2 group-hover:text-[var(--color-primary-dark)] transition-colors line-clamp-2 leading-tight">
+                        {chapter.title}
+                      </h4>
+                      
+                      {/* 更新时间 */}
+                      <div className="flex items-center gap-1.5 text-xs text-slate-500 group-hover:text-slate-600 transition-colors">
+                        <Icon name="clock" size={10} className="opacity-60" />
+                        <time dateTime={new Date(Number(novel.lastChapterUpdateTime)).toISOString()}>
+                          {formatUpdateTime(novel.lastChapterUpdateTime)}
+                        </time>
+                      </div>
+                      
+                      {/* 悬浮时显示的装饰线 */}
+                      <div className="w-0 h-0.5 bg-[var(--color-primary)] rounded-full mt-3 transition-all duration-300 group-hover:w-12"></div>
+                    </div>
+                    
+                    {/* 悬浮时的箭头图标 */}
+                    <div className="absolute bottom-3 right-3 w-5 h-5 bg-white/90 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-x-1 group-hover:translate-x-0 shadow-sm">
+                      <svg className="w-2.5 h-2.5 text-[var(--color-primary)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                      </svg>
+                    </div>
+                  </Link>
+                </article>
               ))}
             </div>
-            {chapters.length > 6 && (
+            
+            {/* 展开/收起按钮 */}
+            {chapters.length > 9 && (
               <div className="text-center mt-6">
                 <button
                   onClick={() => setIsChapterExpanded(!isChapterExpanded)}
-                  className="bg-[var(--color-primary)] text-white px-6 py-3 rounded-lg font-semibold hover:bg-[var(--color-primary-light)] transition-colors"
+                  className="group relative bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-primary-light)] text-white px-6 py-2.5 rounded-xl font-medium shadow-md hover:shadow-lg hover:scale-105 transition-all duration-300 ease-out"
+                  aria-expanded={isChapterExpanded}
+                  aria-controls="chapter-list"
                 >
-                  {isChapterExpanded ? 'Show Less' : 'More Chapters'}
+                  <div className="flex items-center gap-2">
+                    <span>{isChapterExpanded ? t('novel.showLess') : t('novel.moreChapters')}</span>
+                    <Icon
+                      name="arrowDown"
+                      size={14}
+                      color="currentColor"
+                      className={`transition-transform duration-300 ${isChapterExpanded ? 'rotate-180' : ''}`}
+                    />
+                  </div>
                 </button>
               </div>
             )}

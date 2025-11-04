@@ -2,7 +2,9 @@
     "site": {
         "name": "NovelMax",
         "tagline": "Download the book for free",
-        "download": "Download"
+        "download": "Download",
+        "welcomeTitle": "Welcome to {siteName}",
+        "welcomeSubtitle": "Discover {siteName} and find your next favorite story"
     },
     "navigation": {
         "home": "Home",
@@ -17,7 +19,6 @@
         "bookmark": "Bookmark",
         "chapters": "Chapters",
         "author": "Author",
-        "status": "Status",
         "genre": "Genre",
         "rating": "Rating",
         "readNow": "Read Now",
@@ -25,7 +26,26 @@
         "viewAllChapters": "View All Chapters in App",
         "totalChapters": "Total Chapters",
         "introduction": "Introduction",
-        "relatedNovels": "Related Novels"
+        "relatedNovels": "Related Novels",
+        "lastUpdated": "Last Updated",
+        "addToLibrary": "Add to library",
+        "words": "words",
+        "title": "Novel",
+        "overview": "Overview",
+        "catalog": "Catalog",
+        "synopsis": "Synopsis",
+        "latestChapter": "Latest chapter",
+        "showMore": "Show More",
+        "showLess": "Show Less",
+        "moreChapters": "More Chapters",
+        "scanCodeToRead": "SCAN CODE TO read ON APP",
+        "shareTheBook": "Share the book",
+        "firstChapter": "First Chapter",
+        "readChapter": "Read chapter",
+        "status": {
+            "completed": "Completed",
+            "ongoing": "Ongoing"
+        }
     },
     "common": {
         "loading": "Loading...",
@@ -33,7 +53,10 @@
         "retry": "Try again",
         "search": "Search",
         "filter": "Filter",
-        "sort": "Sort"
+        "sort": "Sort",
+        "linkCopied": "Link copied to clipboard!",
+        "more": "More",
+        "allNovels": "All Novels"
     },
     "language": {
         "select": "Select The Language",
@@ -86,8 +109,12 @@
         "relatedNovels": "Related Novels",
         "youMayAlsoLike": "You May Also Like",
         "discoverMore": "Discover more amazing stories",
+        "discoverMoreContent": "Discover more amazing content",
         "views": "views",
-        "readingProgress": "Reading Progress"
+        "readingProgress": "Reading Progress",
+        "backToNovelDetail": "Back to novel detail",
+        "share": "Share",
+        "startReading": "Start Reading"
     },
     "appDownload": {
         "tooltip": "Download App",
@@ -127,6 +154,11 @@
         "contactUs": "Contact Us",
         "privacyPolicy": "Privacy Policy",
         "termsOfService": "Terms of Service",
-        "copyright": "© {{year}} NovelMax. All rights reserved."
+        "copyright": "© {{year}} {{appName}}. All rights reserved."
+    },
+    "promoBanner": {
+        "message": "Didn't find your book? Explore all books for free",
+        "open": "Open",
+        "close": "Close"
     }
 }

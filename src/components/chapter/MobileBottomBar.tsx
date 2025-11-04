@@ -2,6 +2,7 @@
 import Icon from '@/components/common/Icon';
 import { ReaderTheme } from '@/hooks/useReadingSettings';
 import { useTranslation } from '@/hooks/useTranslation';
+import { Dictionary } from '@/lib/dictionaries';
 
 interface MobileBottomBarProps {
     visible: boolean;
@@ -9,6 +10,7 @@ interface MobileBottomBarProps {
     onOpenCatalog: () => void;
     onToggleTheme: () => void;
     onOpenSettings: () => void;
+    dictionary?: Dictionary;
 }
 
 /**
@@ -21,9 +23,10 @@ export default function MobileBottomBar({
     currentTheme,
     onOpenCatalog,
     onToggleTheme,
-    onOpenSettings
+    onOpenSettings,
+    dictionary
 }: MobileBottomBarProps) {
-    const { t } = useTranslation();
+    const { t } = useTranslation({ dictionary });
 
     // 暗黑模式判断
     const isDarkMode = currentTheme === 'dark';

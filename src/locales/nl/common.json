@@ -2,13 +2,15 @@
     "site": {
         "name": "NovelMax",
         "tagline": "Download het boek gratis",
-        "download": "Downloaden"
+        "download": "Downloaden",
+        "welcomeTitle": "Welkom bij {siteName}",
+        "welcomeSubtitle": "Ontdek {siteName} en vind je volgende favoriete verhaal"
     },
     "navigation": {
         "home": "Home",
         "categories": "Categorieën",
         "trending": "Trending",
-        "library": "Mijn bibliotheek"
+        "library": "Mijn Bibliotheek"
     },
     "novel": {
         "read": "Lezen",
@@ -17,27 +19,48 @@
         "bookmark": "Bladwijzer",
         "chapters": "Hoofdstukken",
         "author": "Auteur",
-        "status": "Status",
         "genre": "Genre",
         "rating": "Beoordeling",
-        "readNow": "Nu lezen",
-        "viewMoreChapters": "Meer hoofdstukken bekijken",
-        "viewAllChapters": "Bekijk alle hoofdstukken in de app",
-        "totalChapters": "Totaal hoofdstukken",
-        "introduction": "Inleiding",
-        "relatedNovels": "Gerelateerde romans"
+        "readNow": "Nu Lezen",
+        "viewMoreChapters": "Meer Hoofdstukken Bekijken",
+        "viewAllChapters": "Alle Hoofdstukken in App Bekijken",
+        "totalChapters": "Totaal Hoofdstukken",
+        "introduction": "Introductie",
+        "relatedNovels": "Gerelateerde Romans",
+        "lastUpdated": "Laatst Bijgewerkt",
+        "addToLibrary": "Toevoegen aan bibliotheek",
+        "words": "woorden",
+        "title": "Roman",
+        "overview": "Overzicht",
+        "catalog": "Catalogus",
+        "synopsis": "Synopsis",
+        "latestChapter": "Laatste hoofdstuk",
+        "showMore": "Meer Tonen",
+        "showLess": "Minder Tonen",
+        "moreChapters": "Meer Hoofdstukken",
+        "scanCodeToRead": "SCAN CODE OM TE LEZEN IN APP",
+        "shareTheBook": "Het boek delen",
+        "firstChapter": "Eerste Hoofdstuk",
+        "readChapter": "Hoofdstuk lezen",
+        "status": {
+            "completed": "Voltooid",
+            "ongoing": "Bezig"
+        }
     },
     "common": {
         "loading": "Laden...",
         "error": "Er is iets misgegaan",
         "retry": "Probeer opnieuw",
         "search": "Zoeken",
-        "filter": "Filteren",
-        "sort": "Sorteren"
+        "filter": "Filter",
+        "sort": "Sorteren",
+        "linkCopied": "Link gekopieerd naar klembord!",
+        "more": "Meer",
+        "allNovels": "Alle Romans"
     },
     "language": {
-        "select": "Selecteer taal",
-        "current": "Huidige taal"
+        "select": "Selecteer Taal",
+        "current": "Huidige Taal"
     },
     "header": {
         "stories": "Verhalen",
@@ -50,15 +73,15 @@
         "theme": "Thema",
         "lineHeight": "Regelhoogte",
         "fontWeight": "Letterdikte",
-        "currentSize": "Huidige grootte",
+        "currentSize": "Huidige Grootte",
         "themes": {
             "light": "Standaard",
             "green": "Oogbescherming",
-            "brown": "Bruin papier",
+            "brown": "Bruin Papier",
             "dark": "Donker"
         },
         "lineHeights": {
-            "tight": "Compact",
+            "tight": "Strak",
             "normal": "Normaal",
             "relaxed": "Ontspannen"
         },
@@ -67,43 +90,47 @@
             "medium": "Cursief",
             "semibold": "Vet"
         },
-        "reset": "Herstel standaardinstellingen",
+        "reset": "Reset naar Standaard",
         "catalog": "Catalogus",
         "dayMode": "Dag",
         "nightMode": "Nacht",
-        "viewMoreChapters": "Meer hoofdstukken bekijken",
-        "viewAllInApp": "Bekijk alle hoofdstukken in de app",
-        "nextChapter": "Volgende hoofdstuk",
-        "prevChapter": "Vorige hoofdstuk",
+        "viewMoreChapters": "Meer Hoofdstukken Bekijken",
+        "viewAllInApp": "Alle Hoofdstukken in App Bekijken",
+        "nextChapter": "Volgend Hoofdstuk",
+        "prevChapter": "Vorig Hoofdstuk",
         "download": "Downloaden",
         "next": "Volgende",
         "prev": "Vorige",
-        "chapterList": "Hoofdstuklijst",
-        "totalChaptersTitle": "Totaal hoofdstukken",
+        "chapterList": "Hoofdstukkenlijst",
+        "totalChaptersTitle": "Totaal Hoofdstukken",
         "chaptersAvailable": "hoofdstukken beschikbaar",
         "currentChapter": "Huidig",
-        "downloadApp": "Download app",
-        "relatedNovels": "Gerelateerde romans",
-        "youMayAlsoLike": "Je vindt dit misschien ook leuk",
+        "downloadApp": "App Downloaden",
+        "relatedNovels": "Gerelateerde Romans",
+        "youMayAlsoLike": "Dit Vind Je Misschien Ook Leuk",
         "discoverMore": "Ontdek meer geweldige verhalen",
+        "discoverMoreContent": "Ontdek meer geweldige inhoud",
         "views": "weergaven",
-        "readingProgress": "Leesvoortgang"
+        "readingProgress": "Leesvoortgang",
+        "backToNovelDetail": "Terug naar romandetails",
+        "share": "Delen",
+        "startReading": "Begin met Lezen"
     },
     "appDownload": {
-        "tooltip": "App downloaden",
-        "downloadNow": "Nu downloaden",
-        "download": "App downloaden",
+        "tooltip": "App Downloaden",
+        "downloadNow": "Nu Downloaden",
+        "download": "App Downloaden",
         "elegantDownload": "Downloaden",
         "titles": {
-            "modern": "App-downloadervaring",
-            "elegant": "Neem mooi lezen met je mee",
-            "minimal": "Ontdek een betere leeservaring"
+            "modern": "Download App Ervaring",
+            "elegant": "Draag Mooi Lezen Met Je Mee",
+            "minimal": "Ontdek Een Betere Leeservaring"
         },
         "descriptions": {
             "modern": [
-                "🌸 Lees vlotter met de app, volg je favoriete romans altijd en overal~",
-                "💕 Geen advertentieonderbrekingen, focus op je leestijd, download nu!",
-                "✨ Markeer je favoriete romans, lees offline, maak lezen een gewoonte!"
+                "🌸 Lees vloeiender met de app, geniet altijd en overal van je favoriete romans~",
+                "💕 Geen advertentie-onderbrekingen, focus op je leestijd, download nu!",
+                "✨ Markeer je favoriete romans, lees offline, maak van lezen een gewoonte!"
             ],
             "elegant": [
                 "📖 Een elegante leeservaring, laat het verhaal langzaam in je hart stromen",
@@ -111,22 +138,27 @@
                 "🌺 Gepersonaliseerde boekenlijst, bewaar je lijst voor altijd"
             ],
             "minimal": [
-                "📚 Vlotter lezen, snellere updates, alles in de app voor jou",
-                "🦋 Schone interface, laat lezen terugkeren naar puur",
-                "⭐ Bladwijzer met één klik, offline lezen, leef elk goed boek"
+                "📚 Vloeiender lezen, snellere updates, alles in de app voor jou",
+                "🦋 Schone interface, laat lezen terugkeren naar zuiverheid",
+                "⭐ Bladwijzer met één klik, offline lezen, laat geen goed boek in de steek"
             ]
         }
     },
     "footer": {
         "siteName": "NovelMax",
         "appDescription": "Lees duizenden romans altijd en overal. Ontdek vandaag je volgende favoriete verhaal.",
-        "downloadApp": "Download app",
-        "downloadIOS": "Download voor iOS",
-        "downloadAndroid": "Download voor Android",
-        "aboutUs": "Over ons",
-        "contactUs": "Neem contact op",
+        "downloadApp": "App Downloaden",
+        "downloadIOS": "Downloaden voor iOS",
+        "downloadAndroid": "Downloaden voor Android",
+        "aboutUs": "Over Ons",
+        "contactUs": "Contact Opnemen",
         "privacyPolicy": "Privacybeleid",
         "termsOfService": "Servicevoorwaarden",
-        "copyright": "© {{year}} NovelMax. Alle rechten voorbehouden."
+        "copyright": "© {{year}} {{appName}}. Alle rechten voorbehouden."
+    },
+    "promoBanner": {
+        "message": "Je boek niet gevonden? Ontdek alle boeken gratis",
+        "open": "Openen",
+        "close": "Sluiten"
     }
 }

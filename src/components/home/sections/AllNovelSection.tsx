@@ -1,10 +1,13 @@
 import ImageWithFallback from '@/components/common/ImageWithFallback';
 import { HomeData } from '@/types/api';
 import { DeviceType } from '@/types/device';
+import { useTranslation } from '@/hooks/useTranslation';
+import { Dictionary } from '@/lib/dictionaries';
 
 interface AllNovelSectionProps {
   deviceType: DeviceType;
   homeData?: HomeData | null;
+  dictionary?: Dictionary;
 }
 
 /**
@@ -12,8 +15,9 @@ interface AllNovelSectionProps {
  * 移动端：列表布局
  * PC端：网格布局
  */
-export default function AllNovelSection({ deviceType, homeData }: AllNovelSectionProps) {
+export default function AllNovelSection({ deviceType, homeData, dictionary }: AllNovelSectionProps) {
   const isMobile = deviceType === 'mobile';
+  const { t } = useTranslation({ dictionary });
 
   // 获取所有小说数据，合并所有 columnList 中的 novelList
   const allNovels = homeData?.columnList.flatMap(column => column.novelList) || [];
@@ -21,8 +25,8 @@ export default function AllNovelSection({ deviceType, homeData }: AllNovelSectio
   return (
     <div>
       <div className="flex justify-between items-center mb-4">
-        <h2 className="text-lg font-bold text-gray-900">All Novel</h2>
-        <a href="#" className="text-blue-600 text-sm">More</a>
+        <h2 className="text-lg font-bold text-gray-900">{t('common.allNovels')}</h2>
+        <a href="#" className="text-blue-600 text-sm">{t('common.more')}</a>
       </div>
 
       {isMobile ? (

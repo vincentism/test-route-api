@@ -3,47 +3,100 @@
 import { RelatedNovelList } from "@/types/api";
 import Link from 'next/link';
 import ImageWithFallback from '../../common/ImageWithFallback';
+import { Dictionary } from "@/lib/dictionaries";
+import { useTranslation } from "@/hooks/useTranslation";
 
 interface RelatedNovelsProps {
     relatedNovels: RelatedNovelList[];
     locale: string;
+    dictionary?: Dictionary;
 }
 
-export default function RelatedNovels({ relatedNovels, locale }: RelatedNovelsProps) {
+export default function RelatedNovels({ relatedNovels, locale, dictionary }: RelatedNovelsProps) {
+    const { t } = useTranslation({ dictionary });
+    
     if (!relatedNovels || relatedNovels.length === 0) return null;
 
     return (
-        <div className="bg-white rounded-xl border border-gray-200 p-6">
-            <h3 className="text-xl font-bold mb-4 text-gray-900 flex items-center gap-2">
-                <div className="w-1 h-5 bg-purple-600 rounded-full"></div>
-                You may also like
-            </h3>
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+        <section 
+            className="bg-gradient-to-br from-white to-gray-50/50 rounded-2xl border border-gray-200/60 p-8 shadow-lg shadow-gray-100/50 backdrop-blur-sm"
+            aria-labelledby="related-novels-heading"
+        >
+            {/* 标题区域 - 增强视觉层次 */}
+            <header className="mb-8">
+                <h2 
+                    id="related-novels-heading"
+                    className="text-2xl font-bold text-gray-900 flex items-center gap-3 relative"
+                >
+                    <div className="flex items-center gap-2">
+                        <div className="w-1.5 h-6 bg-gradient-to-b from-purple-600 to-pink-600 rounded-full shadow-sm"></div>
+                        <div className="w-1 h-4 bg-gradient-to-b from-purple-400 to-pink-400 rounded-full opacity-60"></div>
+                    </div>
+                    <span className="bg-gradient-to-r from-gray-900 to-gray-700 bg-clip-text text-transparent">
+                        {t('reader.youMayAlsoLike')}
+                    </span>
+                    <div className="absolute -bottom-2 left-8 w-12 h-0.5 bg-gradient-to-r from-purple-600 to-pink-600 rounded-full opacity-60"></div>
+                </h2>
+                <p className="text-gray-600 text-sm mt-2 ml-8">
+                    {t('reader.discoverMoreContent')}
+                </p>
+            </header>
+
+            {/* 小说网格 - 改进响应式和视觉效果 */}
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6">
                 {relatedNovels.slice(0, 6).map((novel) => (
-                    <Link
-                        key={novel.id}
-                        href={`/${locale}/novel/${novel.id}`}
-                        className="group flex flex-col items-center hover:bg-gray-50 p-3 rounded-lg transition-all duration-200"
-                    >
-                        <div className="w-20 h-28 bg-gray-100 rounded-lg flex-shrink-0 overflow-hidden shadow-sm mb-3">
-                            <ImageWithFallback
-                                width={80}
-                                height={112}
-                                src={novel.cover}
-                                alt={novel.title}
-                                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                            />
-                        </div>
-                        <div className="text-center">
-                            <h4 className="text-sm font-semibold text-gray-900 line-clamp-2 group-hover:text-pink-600 transition-colors mb-1">
-                                {novel.title}
-                            </h4>
-                            <p className="text-xs text-gray-500 mb-1">Author Name</p>
-                            <p className="text-xs text-gray-400">1.2M views</p>
-                        </div>
-                    </Link>
+                    <article key={novel.id} className="group">
+                        <Link
+                            href={`/${locale}/novel/${novel.id}`}
+                            className="block relative"
+                            aria-label={`${t('novel.read')}: ${novel.title}`}
+                        >
+                            {/* 卡片容器 - 增强阴影和动画效果 */}
+                            <div className="relative bg-white rounded-xl p-4 transition-all duration-300 ease-out hover:shadow-xl hover:shadow-purple-100/50 hover:-translate-y-2 border border-gray-100 hover:border-purple-200/50 group-hover:bg-gradient-to-br group-hover:from-white group-hover:to-purple-50/30">
+                                
+                                {/* 封面图片容器 - 改进尺寸和效果 */}
+                                <div className="relative w-full aspect-[3/4] bg-gradient-to-br from-gray-100 to-gray-200 rounded-lg overflow-hidden shadow-md mb-4 group-hover:shadow-lg transition-shadow duration-300">
+                                    <ImageWithFallback
+                                        width={120}
+                                        height={160}
+                                        src={novel.cover}
+                                        alt={`${novel.title} - ${t('novel.title')}`}
+                                        className="w-full h-full object-cover transition-all duration-500 ease-out group-hover:scale-110 group-hover:brightness-105"
+                                    />
+                                    
+                                    {/* 悬浮渐变遮罩 */}
+                                    <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                                    
+                                    {/* 悬浮时的装饰元素 */}
+                                    <div className="absolute top-2 right-2 w-6 h-6 bg-white/90 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-x-2 group-hover:translate-x-0">
+                                        <svg className="w-3 h-3 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                                        </svg>
+                                    </div>
+                                </div>
+
+                                {/* 标题区域 - 改进排版和动画 */}
+                                <div className="text-center space-y-1">
+                                    <h3 className="text-sm font-semibold text-gray-900 line-clamp-2 leading-tight transition-colors duration-200 group-hover:text-purple-700 min-h-[2.5rem] flex items-center justify-center">
+                                        {novel.title}
+                                    </h3>
+                                    
+                                    {/* 悬浮时显示的装饰线 */}
+                                    <div className="w-0 h-0.5 bg-gradient-to-r from-purple-600 to-pink-600 rounded-full mx-auto transition-all duration-300 group-hover:w-8"></div>
+                                </div>
+
+                                {/* 卡片边框光效 */}
+                                <div className="absolute inset-0 rounded-xl bg-gradient-to-r from-purple-600/0 via-purple-600/0 to-pink-600/0 group-hover:from-purple-600/10 group-hover:via-transparent group-hover:to-pink-600/10 transition-all duration-500 pointer-events-none"></div>
+                            </div>
+                        </Link>
+                    </article>
                 ))}
             </div>
-        </div>
+
+            {/* 底部装饰 */}
+            <div className="mt-8 flex justify-center">
+                <div className="w-16 h-1 bg-gradient-to-r from-transparent via-gray-300 to-transparent rounded-full"></div>
+            </div>
+        </section>
     );
 }

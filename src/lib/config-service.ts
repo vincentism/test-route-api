@@ -1,6 +1,7 @@
 import { ConfigData } from '@/types/api';
 import { apiClient } from './api-client';
 import { serverCache } from './server-cache';
+import { tokenManager } from './token-manager';
 
 class ConfigService {
   private static instance: ConfigService;
@@ -114,7 +115,14 @@ class ConfigService {
    * 这个方法允许 Middleware (Edge Runtime) 将 token 传递给 Page (Node.js Runtime)
    */
   async getTokenForSharing(): Promise<{ accessToken: string; expiresAt: number } | null> {
-    return apiClient.getCurrentToken();
+    const tokenData = await tokenManager.getToken();
+    if (tokenData) {
+      return {
+        accessToken: tokenData.accessToken,
+        expiresAt: tokenData.expiresAt
+      };
+    }
+    return null;
   }
 }
 

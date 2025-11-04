@@ -2,13 +2,15 @@
     "site": {
         "name": "NovelMax",
         "tagline": "Pobierz książkę za darmo",
-        "download": "Pobierz"
+        "download": "Pobierz",
+        "welcomeTitle": "Witamy w {siteName}",
+        "welcomeSubtitle": "Odkryj {siteName} i znajdź swoją następną ulubioną historię"
     },
     "navigation": {
-        "home": "Strona główna",
+        "home": "Strona Główna",
         "categories": "Kategorie",
         "trending": "Popularne",
-        "library": "Moja biblioteka"
+        "library": "Moja Biblioteka"
     },
     "novel": {
         "read": "Czytaj",
@@ -17,15 +19,33 @@
         "bookmark": "Zakładka",
         "chapters": "Rozdziały",
         "author": "Autor",
-        "status": "Status",
         "genre": "Gatunek",
         "rating": "Ocena",
-        "readNow": "Czytaj teraz",
-        "viewMoreChapters": "Zobacz więcej rozdziałów",
-        "viewAllChapters": "Zobacz wszystkie rozdziały w aplikacji",
-        "totalChapters": "Łączne rozdziały",
+        "readNow": "Czytaj Teraz",
+        "viewMoreChapters": "Zobacz Więcej Rozdziałów",
+        "viewAllChapters": "Zobacz Wszystkie Rozdziały w Aplikacji",
+        "totalChapters": "Wszystkie Rozdziały",
         "introduction": "Wprowadzenie",
-        "relatedNovels": "Powiązane powieści"
+        "relatedNovels": "Powiązane Powieści",
+        "lastUpdated": "Ostatnia Aktualizacja",
+        "addToLibrary": "Dodaj do biblioteki",
+        "words": "słowa",
+        "title": "Powieść",
+        "overview": "Przegląd",
+        "catalog": "Katalog",
+        "synopsis": "Streszczenie",
+        "latestChapter": "Najnowszy rozdział",
+        "showMore": "Pokaż Więcej",
+        "showLess": "Pokaż Mniej",
+        "moreChapters": "Więcej Rozdziałów",
+        "scanCodeToRead": "ZESKANUJ KOD, ABY CZYTAĆ W APLIKACJI",
+        "shareTheBook": "Udostępnij książkę",
+        "firstChapter": "Pierwszy Rozdział",
+        "readChapter": "Czytaj rozdział",
+        "status": {
+            "completed": "Ukończono",
+            "ongoing": "W Trakcie"
+        }
     },
     "common": {
         "loading": "Ładowanie...",
@@ -33,11 +53,14 @@
         "retry": "Spróbuj ponownie",
         "search": "Szukaj",
         "filter": "Filtruj",
-        "sort": "Sortuj"
+        "sort": "Sortuj",
+        "linkCopied": "Link skopiowany do schowka!",
+        "more": "Więcej",
+        "allNovels": "Wszystkie Powieści"
     },
     "language": {
-        "select": "Wybierz język",
-        "current": "Aktualny język"
+        "select": "Wybierz Język",
+        "current": "Obecny Język"
     },
     "header": {
         "stories": "Historie",
@@ -45,88 +68,97 @@
         "language": "Język"
     },
     "reader": {
-        "settings": "Ustawienia czytania",
-        "fontSize": "Rozmiar czcionki",
+        "settings": "Ustawienia Czytania",
+        "fontSize": "Rozmiar Czcionki",
         "theme": "Motyw",
-        "lineHeight": "Wysokość linii",
-        "fontWeight": "Grubość czcionki",
-        "currentSize": "Aktualny rozmiar",
+        "lineHeight": "Wysokość Wiersza",
+        "fontWeight": "Grubość Czcionki",
+        "currentSize": "Obecny Rozmiar",
         "themes": {
             "light": "Domyślny",
-            "green": "Ochrona oczu",
-            "brown": "Brązowy papier",
+            "green": "Ochrona Oczu",
+            "brown": "Brązowy Papier",
             "dark": "Ciemny"
         },
         "lineHeights": {
-            "tight": "Zwięzły",
+            "tight": "Wąski",
             "normal": "Normalny",
-            "relaxed": "Luźny"
+            "relaxed": "Szeroki"
         },
         "fontWeights": {
             "normal": "Normalny",
             "medium": "Kursywa",
             "semibold": "Pogrubiony"
         },
-        "reset": "Resetuj do domyślnych",
+        "reset": "Przywróć Domyślne",
         "catalog": "Katalog",
         "dayMode": "Dzień",
         "nightMode": "Noc",
-        "viewMoreChapters": "Zobacz więcej rozdziałów",
-        "viewAllInApp": "Zobacz wszystkie rozdziały w aplikacji",
-        "nextChapter": "Następny rozdział",
-        "prevChapter": "Poprzedni rozdział",
+        "viewMoreChapters": "Zobacz Więcej Rozdziałów",
+        "viewAllInApp": "Zobacz Wszystkie Rozdziały w Aplikacji",
+        "nextChapter": "Następny Rozdział",
+        "prevChapter": "Poprzedni Rozdział",
         "download": "Pobierz",
         "next": "Następny",
         "prev": "Poprzedni",
-        "chapterList": "Lista rozdziałów",
-        "totalChaptersTitle": "Łączne rozdziały",
+        "chapterList": "Lista Rozdziałów",
+        "totalChaptersTitle": "Wszystkie Rozdziały",
         "chaptersAvailable": "rozdziałów dostępnych",
-        "currentChapter": "Aktualny",
-        "downloadApp": "Pobierz aplikację",
-        "relatedNovels": "Powiązane powieści",
-        "youMayAlsoLike": "Może Ci się również spodobać",
+        "currentChapter": "Obecny",
+        "downloadApp": "Pobierz Aplikację",
+        "relatedNovels": "Powiązane Powieści",
+        "youMayAlsoLike": "Może Ci Się Również Spodobać",
         "discoverMore": "Odkryj więcej niesamowitych historii",
-        "views": "wyświetlenia",
-        "readingProgress": "Postęp czytania"
+        "discoverMoreContent": "Odkryj więcej niesamowitych treści",
+        "views": "wyświetleń",
+        "readingProgress": "Postęp Czytania",
+        "backToNovelDetail": "Wróć do szczegółów powieści",
+        "share": "Udostępnij",
+        "startReading": "Rozpocznij Czytanie"
     },
     "appDownload": {
-        "tooltip": "Pobierz aplikację",
-        "downloadNow": "Pobierz teraz",
-        "download": "Pobierz aplikację",
+        "tooltip": "Pobierz Aplikację",
+        "downloadNow": "Pobierz Teraz",
+        "download": "Pobierz Aplikację",
         "elegantDownload": "Pobierz",
         "titles": {
-            "modern": "Doświadczenie pobierania aplikacji",
-            "elegant": "Zabierz piękne czytanie ze sobą",
-            "minimal": "Odkryj lepsze doświadczenie czytania"
+            "modern": "Pobierz Aplikację",
+            "elegant": "Noś Piękne Czytanie Ze Sobą",
+            "minimal": "Odkryj Lepsze Doświadczenie Czytania"
         },
         "descriptions": {
             "modern": [
-                "🌸 Czytaj bardziej płynnie z aplikacją, śledź swoje ulubione powieści w każdej chwili, wszędzie~",
-                "💕 Bez przerw na reklamy, skup się na swoim czasie czytania, pobierz teraz!",
-                "✨ Oznacz swoje ulubione powieści, czytaj offline, uczynić czytanie nawykiem!"
+                "🌸 Czytaj płynniej z aplikacją, czytaj ulubione powieści zawsze i wszędzie~",
+                "💕 Brak przerw reklamowych, skup się na czytaniu, pobierz teraz!",
+                "✨ Dodawaj zakładki do ulubionych powieści, czytaj offline, uczyń czytanie nawykiem!"
             ],
             "elegant": [
-                "📖 Eleganckie doświadczenie czytania, pozwól, aby historia płynęła powoli w twoim sercu",
-                "🎀 Czyste środowisko czytania, bez wyskakujących okienek, tylko świetne książki dla ciebie",
+                "📖 Eleganckie doświadczenie czytania, pozwól historii płynąć powoli w twoim sercu",
+                "🎀 Czyste środowisko do czytania, bez wyskakujących okienek, tylko świetne książki dla ciebie",
                 "🌺 Spersonalizowana lista książek, zachowaj swoją listę na zawsze"
             ],
             "minimal": [
-                "📚 Bardziej płynne czytanie, szybsze aktualizacje, wszystko w aplikacji dla ciebie",
-                "🦋 Czysty interfejs, pozwól, aby czytanie powróciło do czystości",
-                "⭐ Zakładka jednym kliknięciem, czytanie offline, przeżyj każdą dobrą książkę"
+                "📚 Płynniejsze czytanie, szybsze aktualizacje, wszystko w aplikacji dla ciebie",
+                "🦋 Czysty interfejs, pozwól czytaniu wrócić do czystości",
+                "⭐ Zakładka jednym kliknięciem, czytanie offline, nie zawiedź żadnej dobrej książki"
             ]
         }
     },
     "footer": {
         "siteName": "NovelMax",
-        "appDescription": "Czytaj tysiące powieści w każdej chwili, wszędzie. Odkryj dzisiaj swoją następną ulubioną historię.",
-        "downloadApp": "Pobierz aplikację",
+        "appDescription": "Czytaj tysiące powieści zawsze i wszędzie. Odkryj swoją następną ulubioną historię już dziś.",
+        "downloadApp": "Pobierz Aplikację",
         "downloadIOS": "Pobierz dla iOS",
         "downloadAndroid": "Pobierz dla Android",
-        "aboutUs": "O nas",
-        "contactUs": "Skontaktuj się z nami",
-        "privacyPolicy": "Polityka prywatności",
-        "termsOfService": "Warunki korzystania z serwisu",
-        "copyright": "© {{year}} NovelMax. Wszelkie prawa zastrzeżone."
+        "aboutUs": "O Nas",
+        "contactUs": "Skontaktuj się z Nami",
+        "privacyPolicy": "Polityka Prywatności",
+        "termsOfService": "Warunki Usługi",
+        "copyright": "© {{year}} {{appName}}. Wszelkie prawa zastrzeżone."
+    },
+    "promoBanner": {
+        "message": "Nie znalazłeś swojej książki? Przeglądaj wszystkie książki za darmo",
+        "open": "Otwórz",
+        "close": "Zamknij"
     }
 }

@@ -49,21 +49,24 @@ export default function RelatedNovelsDrawer({ open, onClose, relatedNovels, loca
                 onClick={onClose}
             />
             <div
-                className={`fixed top-0 right-0 bottom-0 z-50 w-96 bg-[#FEF3E7] shadow-xl transition-transform duration-200 ${open ? 'translate-x-0' : 'translate-x-full'} flex flex-col`}
+                className={`fixed top-0 right-0 bottom-0 z-50 w-96 bg-gradient-to-br from-slate-50 via-white to-slate-50 shadow-2xl transition-transform duration-300 ease-out ${open ? 'translate-x-0' : 'translate-x-full'} flex flex-col`}
             >
                 <DrawerHeader title={t('reader.relatedNovels')} onClose={onClose} />
 
                 <div className="h-[calc(100%-56px)] overflow-y-auto custom-scrollbar">
-                    <div className="p-4 h-full">
+                    <div className="p-6 h-full">
                         {/* 头部信息 */}
-                        <div className="mb-6 p-4 bg-gradient-to-r from-[var(--color-primary-light)]/20 to-[var(--color-primary)]/20 rounded-lg">
+                        <div className="mb-6 p-6 bg-gradient-to-r from-[var(--color-primary)]/10 via-white to-[var(--color-primary-light)]/10 rounded-xl border border-slate-200/60 shadow-sm">
                             <div className="flex items-center gap-3">
-                                <div className="w-12 h-12 bg-[var(--color-primary-light)]/30 rounded-full flex items-center justify-center">
+                                <div className="w-12 h-12 bg-[var(--color-primary)]/10 rounded-xl flex items-center justify-center">
                                     <Icon name="heart" size={24} color="var(--color-primary)" />
                                 </div>
                                 <div>
-                                    <h3 className="text-lg font-semibold text-gray-900">{t('reader.youMayAlsoLike')}</h3>
-                                    <p className="text-sm text-gray-600">{t('reader.discoverMore')}</p>
+                                    <h3 className="text-lg font-semibold text-slate-900 flex items-center gap-2">
+                                        <div className="w-1 h-5 bg-gradient-to-b from-[var(--color-primary)] to-[var(--color-primary-light)] rounded-full"></div>
+                                        {t('reader.youMayAlsoLike')}
+                                    </h3>
+                                    <p className="text-sm text-slate-600 mt-1 ml-3">{t('reader.discoverMore')}</p>
                                 </div>
                             </div>
                         </div>
@@ -71,69 +74,77 @@ export default function RelatedNovelsDrawer({ open, onClose, relatedNovels, loca
                         {/* 推荐小说列表 */}
                         <div className="space-y-4 pb-4 overflow-y-auto custom-scrollbar">
                             {relatedNovels.slice(0, 8).map((novel, index) => (
-                                <Link
-                                    key={novel.id}
-                                    href={`/${locale}/novel/${novel.code}_${novel.id}`}
-                                    className="block group card-hover-scale"
-                                    style={{
-                                        animationDelay: `${index * 100}ms`,
-                                        animation: 'fadeInUp 0.4s ease-out forwards'
-                                    }}
-                                >
-                                    <div className="flex gap-4 p-4 rounded-lg border border-gray-200 hover:border-[var(--color-primary-light)] hover:bg-[var(--color-primary-light)]/10 transition-all duration-200">
-                                        {/* 封面 */}
-                                        <div className="w-16 h-20 bg-gray-200 rounded-lg overflow-hidden flex-shrink-0">
-                                            <ImageWithFallback
-                                                width={64}
-                                                height={96}
-                                                src={novel.cover}
-                                                alt={novel.title}
-                                                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                                            />
-                                        </div>
-
-                                        {/* 内容 */}
-                                        <div className="flex-1 min-w-0">
-                                            <div className="flex items-start justify-between mb-2">
-                                                <h4 className="font-semibold text-gray-900 group-hover:text-[var(--color-primary)] transition-colors line-clamp-2 text-sm">
-                                                    {novel.title}
-                                                </h4>
-                                                <div className="flex items-center gap-1 ml-2 flex-shrink-0">
-                                                    <Icon name="heart" size={14} className="text-[var(--color-primary)]" />
-                                                    <span className="text-xs text-gray-500">{getRandomRating()}</span>
-                                                </div>
+                                <article key={novel.id} className="group">
+                                    <Link
+                                        href={`/${locale}/novel/${novel.code}_${novel.id}`}
+                                        className="block"
+                                        style={{
+                                            animationDelay: `${index * 120}ms`,
+                                            animation: 'fadeInUp 0.5s ease-out forwards'
+                                        }}
+                                    >
+                                        <div className="relative flex gap-4 p-5 bg-white/95 backdrop-blur-sm rounded-xl border border-slate-200/60 hover:border-[var(--color-primary)]/40 hover:bg-gradient-to-br hover:from-white hover:to-[var(--color-primary)]/5 hover:shadow-md hover:shadow-[var(--color-primary)]/10 hover:-translate-y-0.5 transition-all duration-300 ease-out">
+                                            {/* 封面 */}
+                                            <div className="w-16 h-20 bg-slate-200 rounded-lg overflow-hidden flex-shrink-0">
+                                                <ImageWithFallback
+                                                    width={64}
+                                                    height={96}
+                                                    src={novel.cover}
+                                                    alt={novel.title}
+                                                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                                                />
                                             </div>
 
-                                            <p className="text-xs text-gray-600 mb-2 line-clamp-2">
-                                                {novel.summary || novel.title}
-                                            </p>
-
-                                            <div className="flex items-center justify-between text-xs text-gray-500">
-                                                <div className="flex items-center gap-3">
-                                                    <span className="flex items-center gap-1">
-                                                        <Icon name="read" size={12} />
-                                                        {formatNumber(getRandomViews())} {t('reader.views')}
-                                                    </span>
-                                                    <span className="flex items-center gap-1">
-                                                        <Icon name="clock" size={12} />
-                                                        {/* Chapter count would come from API */}
-                                                    </span>
+                                            {/* 内容 */}
+                                            <div className="flex-1 min-w-0">
+                                                <div className="flex items-start justify-between mb-2">
+                                                    <h4 className="font-semibold text-slate-900 group-hover:text-[var(--color-primary-dark)] transition-colors line-clamp-2 text-sm leading-tight">
+                                                        {novel.title}
+                                                    </h4>
+                                                    <div className="flex items-center gap-1 ml-2 flex-shrink-0">
+                                                        <Icon name="heart" size={12} className="text-[var(--color-primary)] opacity-60" />
+                                                        <span className="text-xs text-slate-500">{getRandomRating()}</span>
+                                                    </div>
                                                 </div>
-                                                <div className="flex items-center gap-1">
-                                                    {/* Tags would come from novel.tagList */}
-                                                    {novel.tagList && novel.tagList.length > 0 && (
-                                                        <span className="px-2 py-1 bg-[var(--color-primary-light)]/20 text-[var(--color-primary-dark)] rounded-full text-xs font-medium">
-                                                            {novel.tagList[0]?.name || ''}
+
+                                                <p className="text-xs text-slate-600 mb-3 line-clamp-2 leading-relaxed">
+                                                    {novel.summary || novel.title}
+                                                </p>
+
+                                                <div className="flex items-center justify-between text-xs text-slate-500">
+                                                    <div className="flex items-center gap-3">
+                                                        <span className="flex items-center gap-1">
+                                                            <Icon name="read" size={10} className="opacity-60" />
+                                                            <span>{formatNumber(getRandomViews())}</span>
                                                         </span>
-                                                    )}
+                                                        <span className="flex items-center gap-1">
+                                                            <Icon name="clock" size={10} className="opacity-60" />
+                                                            <span>2h ago</span>
+                                                        </span>
+                                                    </div>
+                                                    <div className="flex items-center gap-1">
+                                                        {/* 标签 */}
+                                                        {novel.tagList && novel.tagList.length > 0 && (
+                                                            <span className="px-2 py-1 bg-[var(--color-primary)]/10 text-[var(--color-primary-dark)] rounded-full text-xs font-medium">
+                                                                {novel.tagList[0]?.name || 'Romance'}
+                                                            </span>
+                                                        )}
+                                                    </div>
                                                 </div>
+                                                
+                                                {/* 悬浮时显示的装饰线 */}
+                                                <div className="w-0 h-0.5 bg-[var(--color-primary)] rounded-full mt-3 transition-all duration-300 group-hover:w-16"></div>
                                             </div>
-
-                                            {/* 进度条（模拟阅读进度） */}
-                                            {/* Reading progress removed - would need API data */}
+                                            
+                                            {/* 悬浮时的箭头图标 */}
+                                            <div className="absolute bottom-4 right-4 w-5 h-5 bg-white/90 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-x-1 group-hover:translate-x-0 shadow-sm">
+                                                <svg className="w-2.5 h-2.5 text-[var(--color-primary)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                                                </svg>
+                                            </div>
                                         </div>
-                                    </div>
-                                </Link>
+                                    </Link>
+                                </article>
                             ))}
                         </div>
 

@@ -2,30 +2,50 @@
     "site": {
         "name": "NovelMax",
         "tagline": "Kitabı ücretsiz indirin",
-        "download": "İndir"
+        "download": "İndir",
+        "welcomeTitle": "{siteName}'e Hoş Geldiniz",
+        "welcomeSubtitle": "{siteName}'i keşfedin ve bir sonraki favori hikayenizi bulun"
     },
     "navigation": {
         "home": "Ana Sayfa",
         "categories": "Kategoriler",
-        "trending": "Popüler",
+        "trending": "Trend Olanlar",
         "library": "Kütüphanem"
     },
     "novel": {
         "read": "Oku",
         "download": "İndir",
         "share": "Paylaş",
-        "bookmark": "Yer İşareti",
+        "bookmark": "Yer İmi",
         "chapters": "Bölümler",
         "author": "Yazar",
-        "status": "Durum",
         "genre": "Tür",
         "rating": "Değerlendirme",
-        "readNow": "Şimdi oku",
-        "viewMoreChapters": "Daha fazla bölüm görüntüle",
-        "viewAllChapters": "Uygulamadaki tüm bölümleri görüntüle",
-        "totalChapters": "Toplam bölüm",
+        "readNow": "Şimdi Oku",
+        "viewMoreChapters": "Daha Fazla Bölüm Görüntüle",
+        "viewAllChapters": "Tüm Bölümleri Uygulamada Görüntüle",
+        "totalChapters": "Toplam Bölüm",
         "introduction": "Giriş",
-        "relatedNovels": "İlgili romanlar"
+        "relatedNovels": "İlgili Romanlar",
+        "lastUpdated": "Son Güncelleme",
+        "addToLibrary": "Kütüphaneye ekle",
+        "words": "kelime",
+        "title": "Roman",
+        "overview": "Genel Bakış",
+        "catalog": "Katalog",
+        "synopsis": "Özet",
+        "latestChapter": "En son bölüm",
+        "showMore": "Daha Fazla Göster",
+        "showLess": "Daha Az Göster",
+        "moreChapters": "Daha Fazla Bölüm",
+        "scanCodeToRead": "UYGULAMADA OKUMAK İÇİN KODU TARAYIN",
+        "shareTheBook": "Kitabı paylaş",
+        "firstChapter": "İlk Bölüm",
+        "readChapter": "Bölümü oku",
+        "status": {
+            "completed": "Tamamlandı",
+            "ongoing": "Devam Ediyor"
+        }
     },
     "common": {
         "loading": "Yükleniyor...",
@@ -33,11 +53,14 @@
         "retry": "Tekrar dene",
         "search": "Ara",
         "filter": "Filtrele",
-        "sort": "Sırala"
+        "sort": "Sırala",
+        "linkCopied": "Bağlantı panoya kopyalandı!",
+        "more": "Daha Fazla",
+        "allNovels": "Tüm Romanlar"
     },
     "language": {
-        "select": "Dil seçin",
-        "current": "Mevcut dil"
+        "select": "Dil Seçin",
+        "current": "Mevcut Dil"
     },
     "header": {
         "stories": "Hikayeler",
@@ -45,20 +68,20 @@
         "language": "Dil"
     },
     "reader": {
-        "settings": "Okuma ayarları",
-        "fontSize": "Yazı boyutu",
+        "settings": "Okuma Ayarları",
+        "fontSize": "Yazı Boyutu",
         "theme": "Tema",
-        "lineHeight": "Satır yüksekliği",
-        "fontWeight": "Yazı kalınlığı",
-        "currentSize": "Mevcut boyut",
+        "lineHeight": "Satır Yüksekliği",
+        "fontWeight": "Yazı Kalınlığı",
+        "currentSize": "Mevcut Boyut",
         "themes": {
             "light": "Varsayılan",
-            "green": "Göz koruma",
-            "brown": "Kahverengi kağıt",
+            "green": "Göz Koruma",
+            "brown": "Kahverengi Kağıt",
             "dark": "Karanlık"
         },
         "lineHeights": {
-            "tight": "Sıkı",
+            "tight": "Dar",
             "normal": "Normal",
             "relaxed": "Rahat"
         },
@@ -67,14 +90,14 @@
             "medium": "İtalik",
             "semibold": "Kalın"
         },
-        "reset": "Varsayılana sıfırla",
+        "reset": "Varsayılana Sıfırla",
         "catalog": "Katalog",
         "dayMode": "Gündüz",
         "nightMode": "Gece",
-        "viewMoreChapters": "Daha fazla bölüm görüntüle",
-        "viewAllInApp": "Uygulamadaki tüm bölümleri görüntüle",
-        "nextChapter": "Sonraki bölüm",
-        "prevChapter": "Önceki bölüm",
+        "viewMoreChapters": "Daha Fazla Bölüm Görüntüle",
+        "viewAllInApp": "Tüm Bölümleri Uygulamada Görüntüle",
+        "nextChapter": "Sonraki Bölüm",
+        "prevChapter": "Önceki Bölüm",
         "download": "İndir",
         "next": "Sonraki",
         "prev": "Önceki",
@@ -84,49 +107,58 @@
         "currentChapter": "Mevcut",
         "downloadApp": "Uygulamayı İndir",
         "relatedNovels": "İlgili Romanlar",
-        "youMayAlsoLike": "Bunlar da hoşunuza gidebilir",
+        "youMayAlsoLike": "Bunları Da Beğenebilirsiniz",
         "discoverMore": "Daha fazla harika hikaye keşfedin",
+        "discoverMoreContent": "Daha fazla harika içerik keşfedin",
         "views": "görüntüleme",
-        "readingProgress": "Okuma İlerlemesi"
+        "readingProgress": "Okuma İlerlemesi",
+        "backToNovelDetail": "Roman detaylarına dön",
+        "share": "Paylaş",
+        "startReading": "Okumaya Başla"
     },
     "appDownload": {
         "tooltip": "Uygulamayı İndir",
-        "downloadNow": "Hemen İndir",
+        "downloadNow": "Şimdi İndir",
         "download": "Uygulamayı İndir",
         "elegantDownload": "İndir",
         "titles": {
-            "modern": "Uygulama İndirme Deneyimi",
-            "elegant": "Güzel Okumayı Yanınıza Alın",
-            "minimal": "Daha İyi Okuma Deneyimi Keşfedin"
+            "modern": "Uygulama Deneyimini İndirin",
+            "elegant": "Güzel Okumayı Yanınızda Taşıyın",
+            "minimal": "Daha İyi Bir Okuma Deneyimi Keşfedin"
         },
         "descriptions": {
             "modern": [
-                "🌸 Uygulamayla daha akıcı okuyun, sevdiğiniz romanları her zaman, her yerde takip edin~",
-                "💕 Reklam kesintisi yok, okuma zamanınıza odaklanın, hemen indirin!",
-                "✨ Sevdiğiniz romanları işaretleyin, çevrimdışı okuyun, okumayı alışkanlık haline getirin!"
+                "🌸 Uygulama ile daha akıcı okuyun, favori romanlarınıza her zaman, her yerde ulaşın~",
+                "💕 Reklam kesintisi yok, okuma zamanınıza odaklanın, şimdi indirin!",
+                "✨ Favori romanlarınızı işaretleyin, çevrimdışı okuyun, okumayı bir alışkanlık haline getirin!"
             ],
             "elegant": [
-                "📖 Zarif bir okuma deneyimi, hikayenin yavaşça kalbinizde akmasına izin verin",
-                "🎀 Saf okuma ortamı, açılır pencere yok, sadece sizin için harika kitaplar",
+                "📖 Zarif bir okuma deneyimi, hikayenin kalbinizde yavaşça akmasına izin verin",
+                "🎀 Saf bir okuma ortamı, açılır pencere yok, sadece sizin için harika kitaplar",
                 "🌺 Kişiselleştirilmiş kitap listesi, listenizi sonsuza kadar saklayın"
             ],
             "minimal": [
-                "📚 Daha akıcı okuma, daha hızlı güncellemeler, hepsi uygulamada sizin için",
+                "📚 Daha akıcı okuma, daha hızlı güncellemeler, hepsi sizin için uygulamada",
                 "🦋 Temiz arayüz, okumanın saflığa dönmesine izin verin",
-                "⭐ Tek tık yer imi, çevrimdışı okuma, her iyi kitabı yaşayın"
+                "⭐ Tek tıkla yer imi, çevrimdışı okuma, hiçbir iyi kitabı hayal kırıklığına uğratmayın"
             ]
         }
     },
     "footer": {
         "siteName": "NovelMax",
-        "appDescription": "Her zaman, her yerde binlerce roman okuyun. Bugün bir sonraki favori hikayenizi keşfedin.",
-        "downloadApp": "Uygulamayı indir",
-        "downloadIOS": "iOS için indir",
-        "downloadAndroid": "Android için indir",
+        "appDescription": "Binlerce romanı her zaman, her yerde okuyun. Bir sonraki favori hikayenizi bugün keşfedin.",
+        "downloadApp": "Uygulamayı İndir",
+        "downloadIOS": "iOS için İndir",
+        "downloadAndroid": "Android için İndir",
         "aboutUs": "Hakkımızda",
-        "contactUs": "Bize ulaşın",
+        "contactUs": "Bize Ulaşın",
         "privacyPolicy": "Gizlilik Politikası",
         "termsOfService": "Hizmet Şartları",
-        "copyright": "© {{year}} NovelMax. Tüm hakları saklıdır."
+        "copyright": "© {{year}} {{appName}}. Tüm hakları saklıdır."
+    },
+    "promoBanner": {
+        "message": "Kitabınızı bulamadınız mı? Tüm kitapları ücretsiz keşfedin",
+        "open": "Aç",
+        "close": "Kapat"
     }
 }

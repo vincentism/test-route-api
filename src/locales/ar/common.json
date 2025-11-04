@@ -1,39 +1,62 @@
 {
     "site": {
         "name": "NovelMax",
-        "tagline": "تحميل الكتاب مجانا",
-        "download": "تحميل"
+        "tagline": "تنزيل الكتاب مجاناً",
+        "download": "تنزيل",
+        "welcomeTitle": "مرحباً بك في {siteName}",
+        "welcomeSubtitle": "اكتشف {siteName} وابحث عن قصتك المفضلة التالية"
     },
     "navigation": {
-        "home": "الصفحة الرئيسية",
+        "home": "الرئيسية",
         "categories": "الفئات",
-        "trending": "الأكثر شيوعاً",
+        "trending": "الأكثر رواجاً",
         "library": "مكتبتي"
     },
     "novel": {
-        "read": "قراءة",
-        "download": "تحميل",
+        "read": "اقرأ",
+        "download": "تنزيل",
         "share": "مشاركة",
         "bookmark": "إشارة مرجعية",
         "chapters": "الفصول",
         "author": "المؤلف",
-        "status": "الحالة",
         "genre": "النوع",
         "rating": "التقييم",
         "readNow": "اقرأ الآن",
         "viewMoreChapters": "عرض المزيد من الفصول",
         "viewAllChapters": "عرض جميع الفصول في التطبيق",
         "totalChapters": "إجمالي الفصول",
-        "introduction": "مقدمة",
-        "relatedNovels": "روايات ذات صلة"
+        "introduction": "المقدمة",
+        "relatedNovels": "الروايات ذات الصلة",
+        "lastUpdated": "آخر تحديث",
+        "addToLibrary": "أضف إلى المكتبة",
+        "words": "كلمات",
+        "title": "رواية",
+        "overview": "نظرة عامة",
+        "catalog": "الفهرس",
+        "synopsis": "الملخص",
+        "latestChapter": "أحدث فصل",
+        "showMore": "عرض المزيد",
+        "showLess": "عرض أقل",
+        "moreChapters": "المزيد من الفصول",
+        "scanCodeToRead": "امسح الرمز للقراءة في التطبيق",
+        "shareTheBook": "مشاركة الكتاب",
+        "firstChapter": "الفصل الأول",
+        "readChapter": "قراءة الفصل",
+        "status": {
+            "completed": "مكتمل",
+            "ongoing": "مستمر"
+        }
     },
     "common": {
-        "loading": "جار التحميل...",
+        "loading": "جاري التحميل...",
         "error": "حدث خطأ ما",
         "retry": "حاول مرة أخرى",
         "search": "بحث",
         "filter": "تصفية",
-        "sort": "ترتيب"
+        "sort": "ترتيب",
+        "linkCopied": "تم نسخ الرابط إلى الحافظة!",
+        "more": "المزيد",
+        "allNovels": "جميع الروايات"
     },
     "language": {
         "select": "اختر اللغة",
@@ -69,64 +92,73 @@
         },
         "reset": "إعادة تعيين إلى الافتراضي",
         "catalog": "الفهرس",
-        "dayMode": "النهار",
-        "nightMode": "الليل",
+        "dayMode": "نهار",
+        "nightMode": "ليل",
         "viewMoreChapters": "عرض المزيد من الفصول",
         "viewAllInApp": "عرض جميع الفصول في التطبيق",
         "nextChapter": "الفصل التالي",
         "prevChapter": "الفصل السابق",
-        "download": "تحميل",
+        "download": "تنزيل",
         "next": "التالي",
         "prev": "السابق",
         "chapterList": "قائمة الفصول",
         "totalChaptersTitle": "إجمالي الفصول",
         "chaptersAvailable": "فصول متاحة",
         "currentChapter": "الحالي",
-        "downloadApp": "تحميل التطبيق",
-        "relatedNovels": "روايات ذات صلة",
-        "youMayAlsoLike": "قد يعجبك أيضًا",
-        "discoverMore": "اكتشف المزيد من القصص الرائعة",
+        "downloadApp": "تنزيل التطبيق",
+        "relatedNovels": "الروايات ذات الصلة",
+        "youMayAlsoLike": "قد يعجبك أيضاً",
+        "discoverMore": "اكتشف المزيد من القصص المذهلة",
+        "discoverMoreContent": "اكتشف المزيد من المحتوى المذهل",
         "views": "مشاهدات",
-        "readingProgress": "تقدم القراءة"
+        "readingProgress": "تقدم القراءة",
+        "backToNovelDetail": "العودة إلى تفاصيل الرواية",
+        "share": "مشاركة",
+        "startReading": "ابدأ القراءة"
     },
     "appDownload": {
-        "tooltip": "تحميل التطبيق",
-        "downloadNow": "تحميل الآن",
-        "download": "تحميل التطبيق",
-        "elegantDownload": "تحميل",
+        "tooltip": "تنزيل التطبيق",
+        "downloadNow": "تنزيل الآن",
+        "download": "تنزيل التطبيق",
+        "elegantDownload": "تنزيل",
         "titles": {
-            "modern": "تجربة تحميل التطبيق",
+            "modern": "تجربة تنزيل التطبيق",
             "elegant": "احمل القراءة الجميلة معك",
             "minimal": "اكتشف تجربة قراءة أفضل"
         },
         "descriptions": {
             "modern": [
-                "🌸 اقرأ بسلاسة أكبر مع التطبيق، تابع رواياتك المفضلة في أي وقت وفي أي مكان~",
-                "💕 بدون مقاطعات إعلانية، ركز على وقت القراءة، حمل الآن!",
-                "✨ ضع علامة على رواياتك المفضلة، اقرأ دون اتصال، اجعل القراءة عادة!"
+                "🌸 اقرأ بسلاسة أكبر مع التطبيق، واستمتع برواياتك المفضلة في أي وقت وفي أي مكان~",
+                "💕 بدون إعلانات مزعجة، ركز على وقت قراءتك، حمّل الآن!",
+                "✨ ضع إشارة مرجعية لرواياتك المفضلة، اقرأ دون اتصال، اجعل القراءة عادة!"
             ],
             "elegant": [
                 "📖 تجربة قراءة أنيقة، دع القصة تتدفق ببطء في قلبك",
-                "🎀 بيئة قراءة نقية، بدون نافذة منبثقة، فقط كتب رائعة لك",
-                "🌺 قائمة كتب مخصصة، احتفظ بقائمتك إلى الأبد"
+                "🎀 بيئة قراءة نقية، لا نوافذ منبثقة، فقط كتب رائعة لك",
+                "🌺 قائمة كتب مخصصة، احفظ قائمتك للأبد"
             ],
             "minimal": [
-                "📚 قراءة أكثر سلاسة، تحديثات أسرع، كل شيء في التطبيق لك",
+                "📚 قراءة أكثر سلاسة، تحديثات أسرع، كل شيء في التطبيق من أجلك",
                 "🦋 واجهة نظيفة، دع القراءة تعود إلى النقاء",
-                "⭐ إشارة مرجعية بنقرة واحدة، قراءة بدون اتصال، عش كل كتاب جيد"
+                "⭐ إشارة مرجعية بنقرة واحدة، قراءة دون اتصال، لا تخيب أمل أي كتاب جيد"
             ]
         }
     },
     "footer": {
         "siteName": "NovelMax",
         "appDescription": "اقرأ آلاف الروايات في أي وقت وفي أي مكان. اكتشف قصتك المفضلة التالية اليوم.",
-        "downloadApp": "تحميل التطبيق",
-        "downloadIOS": "تحميل لـ iOS",
-        "downloadAndroid": "تحميل لـ Android",
+        "downloadApp": "تنزيل التطبيق",
+        "downloadIOS": "تنزيل لنظام iOS",
+        "downloadAndroid": "تنزيل لنظام Android",
         "aboutUs": "من نحن",
         "contactUs": "اتصل بنا",
         "privacyPolicy": "سياسة الخصوصية",
         "termsOfService": "شروط الخدمة",
-        "copyright": "© {{year}} NovelMax. جميع الحقوق محفوظة."
+        "copyright": "© {{year}} {{appName}}. جميع الحقوق محفوظة."
+    },
+    "promoBanner": {
+        "message": "لم تجد كتابك؟ استكشف جميع الكتب مجاناً",
+        "open": "فتح",
+        "close": "إغلاق"
     }
 }

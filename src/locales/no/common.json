@@ -2,13 +2,15 @@
     "site": {
         "name": "NovelMax",
         "tagline": "Last ned boken gratis",
-        "download": "Last ned"
+        "download": "Last ned",
+        "welcomeTitle": "Velkommen til {siteName}",
+        "welcomeSubtitle": "Oppdag {siteName} og finn din neste favoritthistorie"
     },
     "navigation": {
         "home": "Hjem",
         "categories": "Kategorier",
         "trending": "Populært",
-        "library": "Mitt bibliotek"
+        "library": "Mitt Bibliotek"
     },
     "novel": {
         "read": "Les",
@@ -17,27 +19,48 @@
         "bookmark": "Bokmerke",
         "chapters": "Kapitler",
         "author": "Forfatter",
-        "status": "Status",
         "genre": "Sjanger",
         "rating": "Vurdering",
-        "readNow": "Les nå",
-        "viewMoreChapters": "Se flere kapitler",
-        "viewAllChapters": "Se alle kapitler i appen",
-        "totalChapters": "Totale kapitler",
+        "readNow": "Les Nå",
+        "viewMoreChapters": "Se Flere Kapitler",
+        "viewAllChapters": "Se Alle Kapitler i Appen",
+        "totalChapters": "Totalt Kapitler",
         "introduction": "Introduksjon",
-        "relatedNovels": "Relaterte romaner"
+        "relatedNovels": "Relaterte Romaner",
+        "lastUpdated": "Sist Oppdatert",
+        "addToLibrary": "Legg til i bibliotek",
+        "words": "ord",
+        "title": "Roman",
+        "overview": "Oversikt",
+        "catalog": "Katalog",
+        "synopsis": "Synopsis",
+        "latestChapter": "Siste kapittel",
+        "showMore": "Vis Mer",
+        "showLess": "Vis Mindre",
+        "moreChapters": "Flere Kapitler",
+        "scanCodeToRead": "SKANN KODEN FOR Å LESE I APPEN",
+        "shareTheBook": "Del boken",
+        "firstChapter": "Første Kapittel",
+        "readChapter": "Les kapittel",
+        "status": {
+            "completed": "Fullført",
+            "ongoing": "Pågående"
+        }
     },
     "common": {
         "loading": "Laster...",
         "error": "Noe gikk galt",
         "retry": "Prøv igjen",
         "search": "Søk",
-        "filter": "Filter",
-        "sort": "Sorter"
+        "filter": "Filtrer",
+        "sort": "Sorter",
+        "linkCopied": "Lenke kopiert til utklippstavle!",
+        "more": "Mer",
+        "allNovels": "Alle Romaner"
     },
     "language": {
-        "select": "Velg språk",
-        "current": "Nåværende språk"
+        "select": "Velg Språk",
+        "current": "Nåværende Språk"
     },
     "header": {
         "stories": "Historier",
@@ -50,11 +73,11 @@
         "theme": "Tema",
         "lineHeight": "Linjehøyde",
         "fontWeight": "Skrifttykkelse",
-        "currentSize": "Nåværende størrelse",
+        "currentSize": "Nåværende Størrelse",
         "themes": {
             "light": "Standard",
-            "green": "Øyevern",
-            "brown": "Brunt papir",
+            "green": "Øyebeskyttelse",
+            "brown": "Brunt Papir",
             "dark": "Mørk"
         },
         "lineHeights": {
@@ -67,66 +90,75 @@
             "medium": "Kursiv",
             "semibold": "Fet"
         },
-        "reset": "Tilbakestill til standard",
+        "reset": "Tilbakestill til Standard",
         "catalog": "Katalog",
         "dayMode": "Dag",
         "nightMode": "Natt",
-        "viewMoreChapters": "Se flere kapitler",
-        "viewAllInApp": "Se alle kapitler i appen",
-        "nextChapter": "Neste kapittel",
-        "prevChapter": "Forrige kapittel",
+        "viewMoreChapters": "Se Flere Kapitler",
+        "viewAllInApp": "Se Alle Kapitler i Appen",
+        "nextChapter": "Neste Kapittel",
+        "prevChapter": "Forrige Kapittel",
         "download": "Last ned",
         "next": "Neste",
         "prev": "Forrige",
-        "chapterList": "Kapitelliste",
-        "totalChaptersTitle": "Totale kapitler",
+        "chapterList": "Kapittelliste",
+        "totalChaptersTitle": "Totalt Kapitler",
         "chaptersAvailable": "kapitler tilgjengelig",
         "currentChapter": "Nåværende",
-        "downloadApp": "Last ned app",
-        "relatedNovels": "Relaterte romaner",
-        "youMayAlsoLike": "Du liker kanskje også",
+        "downloadApp": "Last ned App",
+        "relatedNovels": "Relaterte Romaner",
+        "youMayAlsoLike": "Du Liker Kanskje Også",
         "discoverMore": "Oppdag flere fantastiske historier",
+        "discoverMoreContent": "Oppdag mer fantastisk innhold",
         "views": "visninger",
-        "readingProgress": "Lese fremgang"
+        "readingProgress": "Leseframgang",
+        "backToNovelDetail": "Tilbake til romandetaljer",
+        "share": "Del",
+        "startReading": "Begynn å Lese"
     },
     "appDownload": {
-        "tooltip": "Last ned app",
-        "downloadNow": "Last ned nå",
-        "download": "Last ned app",
+        "tooltip": "Last ned App",
+        "downloadNow": "Last ned Nå",
+        "download": "Last ned App",
         "elegantDownload": "Last ned",
         "titles": {
-            "modern": "App-nedlastingsopplevelse",
-            "elegant": "Ta vakker lesing med deg",
-            "minimal": "Opplev en bedre leseopplevelse"
+            "modern": "Last ned App-opplevelse",
+            "elegant": "Ta Med Deg Vakker Lesing",
+            "minimal": "Oppdag en Bedre Leseopplevelse"
         },
         "descriptions": {
             "modern": [
-                "🌸 Les mer glatt med appen, følg favorittromanene dine når som helst, hvor som helst~",
-                "💕 Ingen annonseavbrudd, fokuser på lestiden din, last ned nå!",
-                "✨ Marker favorittromanene dine, les offline, gjør lesing til en vane!"
+                "🌸 Les mer flytende med appen, nyt favorittromaner når som helst, hvor som helst~",
+                "💕 Ingen reklamepauser, fokuser på lesetiden din, last ned nå!",
+                "✨ Bokmerk favorittromaner, les offline, gjør lesing til en vane!"
             ],
             "elegant": [
                 "📖 En elegant leseopplevelse, la historien flyte sakte i hjertet ditt",
-                "🎀 Et rent lesemiljø, ingen pop-ups, bare fantastiske bøker til deg",
-                "🌺 Personalisert bokliste, bevar listen din for alltid"
+                "🎀 Et rent lesemiljø, ingen pop-ups, bare flotte bøker for deg",
+                "🌺 Personlig bokliste, ta vare på listen din for alltid"
             ],
             "minimal": [
-                "📚 Glattere lesing, raskere oppdateringer, alt i appen til deg",
-                "🦋 Rent grensesnitt, la lesing vende tilbake til rent",
-                "⭐ Bokmerke med ett klikk, offline lesing, lever opp til hver god bok"
+                "📚 Mer flytende lesing, raskere oppdateringer, alt i appen for deg",
+                "🦋 Rent grensesnitt, la lesing returnere til renhet",
+                "⭐ Bokmerke med ett klikk, offline lesing, skuff ikke noen god bok"
             ]
         }
     },
     "footer": {
         "siteName": "NovelMax",
         "appDescription": "Les tusenvis av romaner når som helst, hvor som helst. Oppdag din neste favoritthistorie i dag.",
-        "downloadApp": "Last ned app",
+        "downloadApp": "Last ned App",
         "downloadIOS": "Last ned for iOS",
         "downloadAndroid": "Last ned for Android",
-        "aboutUs": "Om oss",
-        "contactUs": "Kontakt oss",
+        "aboutUs": "Om Oss",
+        "contactUs": "Kontakt Oss",
         "privacyPolicy": "Personvernregler",
         "termsOfService": "Tjenestevilkår",
-        "copyright": "© {{year}} NovelMax. Alle rettigheter reservert."
+        "copyright": "© {{year}} {{appName}}. Alle rettigheter reservert."
+    },
+    "promoBanner": {
+        "message": "Fant du ikke boken din? Utforsk alle bøker gratis",
+        "open": "Åpne",
+        "close": "Lukk"
     }
 }

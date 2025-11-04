@@ -2,13 +2,15 @@
     "site": {
         "name": "NovelMax",
         "tagline": "Stáhněte si knihu zdarma",
-        "download": "Stáhnout"
+        "download": "Stáhnout",
+        "welcomeTitle": "Vítejte v {siteName}",
+        "welcomeSubtitle": "Objevte {siteName} a najděte svůj další oblíbený příběh"
     },
     "navigation": {
         "home": "Domů",
         "categories": "Kategorie",
         "trending": "Populární",
-        "library": "Moje knihovna"
+        "library": "Moje Knihovna"
     },
     "novel": {
         "read": "Číst",
@@ -17,27 +19,48 @@
         "bookmark": "Záložka",
         "chapters": "Kapitoly",
         "author": "Autor",
-        "status": "Stav",
         "genre": "Žánr",
         "rating": "Hodnocení",
-        "readNow": "Číst nyní",
-        "viewMoreChapters": "Zobrazit více kapitol",
-        "viewAllChapters": "Zobrazit všechny kapitoly v aplikaci",
-        "totalChapters": "Celkem kapitol",
+        "readNow": "Číst Nyní",
+        "viewMoreChapters": "Zobrazit Více Kapitol",
+        "viewAllChapters": "Zobrazit Všechny Kapitoly v Aplikaci",
+        "totalChapters": "Celkem Kapitol",
         "introduction": "Úvod",
-        "relatedNovels": "Související romány"
+        "relatedNovels": "Související Romány",
+        "lastUpdated": "Poslední Aktualizace",
+        "addToLibrary": "Přidat do knihovny",
+        "words": "slova",
+        "title": "Román",
+        "overview": "Přehled",
+        "catalog": "Katalog",
+        "synopsis": "Synopse",
+        "latestChapter": "Nejnovější kapitola",
+        "showMore": "Zobrazit Více",
+        "showLess": "Zobrazit Méně",
+        "moreChapters": "Více Kapitol",
+        "scanCodeToRead": "NASKENUJTE KÓD PRO ČTENÍ V APLIKACI",
+        "shareTheBook": "Sdílet knihu",
+        "firstChapter": "První Kapitola",
+        "readChapter": "Číst kapitolu",
+        "status": {
+            "completed": "Dokončeno",
+            "ongoing": "Probíhá"
+        }
     },
     "common": {
         "loading": "Načítání...",
         "error": "Něco se pokazilo",
         "retry": "Zkusit znovu",
         "search": "Hledat",
-        "filter": "Filtr",
-        "sort": "Seřadit"
+        "filter": "Filtrovat",
+        "sort": "Seřadit",
+        "linkCopied": "Odkaz zkopírován do schránky!",
+        "more": "Více",
+        "allNovels": "Všechny Romány"
     },
     "language": {
-        "select": "Vyberte jazyk",
-        "current": "Aktuální jazyk"
+        "select": "Vyberte Jazyk",
+        "current": "Aktuální Jazyk"
     },
     "header": {
         "stories": "Příběhy",
@@ -45,88 +68,97 @@
         "language": "Jazyk"
     },
     "reader": {
-        "settings": "Nastavení čtení",
-        "fontSize": "Velikost písma",
-        "theme": "Motiv",
-        "lineHeight": "Výška řádku",
-        "fontWeight": "Tloušťka písma",
-        "currentSize": "Aktuální velikost",
+        "settings": "Nastavení Čtení",
+        "fontSize": "Velikost Písma",
+        "theme": "Téma",
+        "lineHeight": "Výška Řádku",
+        "fontWeight": "Tloušťka Písma",
+        "currentSize": "Aktuální Velikost",
         "themes": {
             "light": "Výchozí",
-            "green": "Ochrana očí",
-            "brown": "Hnědý papír",
-            "dark": "Tmavý"
+            "green": "Ochrana Očí",
+            "brown": "Hnědý Papír",
+            "dark": "Tmavé"
         },
         "lineHeights": {
-            "tight": "Těsné",
+            "tight": "Úzký",
             "normal": "Normální",
-            "relaxed": "Volné"
+            "relaxed": "Uvolněný"
         },
         "fontWeights": {
             "normal": "Normální",
             "medium": "Kurzíva",
             "semibold": "Tučné"
         },
-        "reset": "Obnovit výchozí",
+        "reset": "Obnovit Výchozí",
         "catalog": "Katalog",
         "dayMode": "Den",
         "nightMode": "Noc",
-        "viewMoreChapters": "Zobrazit více kapitol",
-        "viewAllInApp": "Zobrazit všechny kapitoly v aplikaci",
-        "nextChapter": "Další kapitola",
-        "prevChapter": "Předchozí kapitola",
+        "viewMoreChapters": "Zobrazit Více Kapitol",
+        "viewAllInApp": "Zobrazit Všechny Kapitoly v Aplikaci",
+        "nextChapter": "Další Kapitola",
+        "prevChapter": "Předchozí Kapitola",
         "download": "Stáhnout",
         "next": "Další",
         "prev": "Předchozí",
-        "chapterList": "Seznam kapitol",
-        "totalChaptersTitle": "Celkem kapitol",
-        "chaptersAvailable": "kapitol dostupných",
+        "chapterList": "Seznam Kapitol",
+        "totalChaptersTitle": "Celkem Kapitol",
+        "chaptersAvailable": "kapitol k dispozici",
         "currentChapter": "Aktuální",
-        "downloadApp": "Stáhnout aplikaci",
-        "relatedNovels": "Související romány",
-        "youMayAlsoLike": "Mohlo by se vám také líbit",
+        "downloadApp": "Stáhnout Aplikaci",
+        "relatedNovels": "Související Romány",
+        "youMayAlsoLike": "Mohlo By Se Vám Líbit",
         "discoverMore": "Objevte více úžasných příběhů",
+        "discoverMoreContent": "Objevte více úžasného obsahu",
         "views": "zobrazení",
-        "readingProgress": "Pokrok čtení"
+        "readingProgress": "Průběh Čtení",
+        "backToNovelDetail": "Zpět k detailům románu",
+        "share": "Sdílet",
+        "startReading": "Začít Číst"
     },
     "appDownload": {
-        "tooltip": "Stáhnout aplikaci",
-        "downloadNow": "Stáhnout nyní",
-        "download": "Stáhnout aplikaci",
+        "tooltip": "Stáhnout Aplikaci",
+        "downloadNow": "Stáhnout Nyní",
+        "download": "Stáhnout Aplikaci",
         "elegantDownload": "Stáhnout",
         "titles": {
-            "modern": "Zkušenost se stažením aplikace",
-            "elegant": "Vezměte si krásné čtení s sebou",
-            "minimal": "Objevte lepší zážitek ze čtení"
+            "modern": "Stáhnout Aplikaci",
+            "elegant": "Noste Krásné Čtení S Sebou",
+            "minimal": "Objevte Lepší Zážitek ze Čtení"
         },
         "descriptions": {
             "modern": [
-                "🌸 Čtěte plynuleji s aplikací, sledujte své oblíbené romány kdykoli, kdekoli~",
-                "💕 Žádné přerušení reklamami, zaměřte se na svůj čas čtení, stáhněte nyní!",
-                "✨ Označte své oblíbené romány, čtěte offline, udělejte z čtení zvyk!"
+                "🌸 Čtěte plynuleji s aplikací, užívejte si své oblíbené romány kdykoli a kdekoli~",
+                "💕 Žádné reklamní přerušení, soustřeďte se na čtení, stáhněte si nyní!",
+                "✨ Označte si své oblíbené romány, čtěte offline, udělejte ze čtení návyk!"
             ],
             "elegant": [
-                "📖 Elegantní zážitek z čtení, nechte příběh plynout pomalu ve vašem srdci",
-                "🎀 Čisté prostředí pro čtení, žádné pop-upy, pouze skvělé knihy pro vás",
-                "🌺 Personalizovaný seznam knih, uchovejte svůj seznam navždy"
+                "📖 Elegantní zážitek ze čtení, nechte příběh plynout pomalu ve vašem srdci",
+                "🎀 Čisté prostředí pro čtení, žádné vyskakovací okna, jen skvělé knihy pro vás",
+                "🌺 Personalizovaný seznam knih, uchovejte si svůj seznam navždy"
             ],
             "minimal": [
                 "📚 Plynulejší čtení, rychlejší aktualizace, vše v aplikaci pro vás",
-                "🦋 Čisté rozhraní, nechte čtení vrátit se k čistému",
-                "⭐ Záložka jedním kliknutím, offline čtení, žijte každou dobrou knihu"
+                "🦋 Čisté rozhraní, nechte čtení vrátit se k čistotě",
+                "⭐ Záložka jedním kliknutím, čtení offline, nezklameš žádnou dobrou knihu"
             ]
         }
     },
     "footer": {
         "siteName": "NovelMax",
-        "appDescription": "Čtěte tisíce románů kdykoli, kdekoli. Objevte svůj další oblíbený příběh ještě dnes.",
-        "downloadApp": "Stáhnout aplikaci",
+        "appDescription": "Čtěte tisíce románů kdykoli a kdekoli. Objevte svůj další oblíbený příběh ještě dnes.",
+        "downloadApp": "Stáhnout Aplikaci",
         "downloadIOS": "Stáhnout pro iOS",
         "downloadAndroid": "Stáhnout pro Android",
-        "aboutUs": "O nás",
-        "contactUs": "Kontaktujte nás",
-        "privacyPolicy": "Zásady ochrany osobních údajů",
-        "termsOfService": "Podmínky služby",
-        "copyright": "© {{year}} NovelMax. Všechna práva vyhrazena."
+        "aboutUs": "O Nás",
+        "contactUs": "Kontaktujte Nás",
+        "privacyPolicy": "Zásady Ochrany Soukromí",
+        "termsOfService": "Podmínky Služby",
+        "copyright": "© {{year}} {{appName}}. Všechna práva vyhrazena."
+    },
+    "promoBanner": {
+        "message": "Nenašli jste svou knihu? Prozkoumejte všechny knihy zdarma",
+        "open": "Otevřít",
+        "close": "Zavřít"
     }
 }

@@ -1,9 +1,8 @@
 import { ConfigData, HomeData, HomeListItem } from '@/types/api';
 import { DeviceType } from '@/types/device';
+import { Dictionary } from '@/lib/dictionaries';
 import DesktopHomePage from './DesktopHomePage';
 import MobileHomePage from './MobileHomePage';
-
-type Dictionary = Record<string, any>;
 
 interface HomePageProps {
   deviceType: DeviceType;

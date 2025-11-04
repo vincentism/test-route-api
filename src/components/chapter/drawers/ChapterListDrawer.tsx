@@ -26,23 +26,26 @@ export default function MobileCatalogDrawer({ open, onClose, chapterList, curren
                 onClick={onClose}
             />
             <div
-                className={`fixed top-0 right-0 bottom-0 z-50 w-96 bg-[#FEF3E7] shadow-xl transition-transform duration-200 ${open ? 'translate-x-0' : 'translate-x-full'} flex flex-col`}
+                className={`fixed top-0 right-0 bottom-0 z-50 w-96 bg-gradient-to-br from-slate-50 via-white to-slate-50 shadow-2xl transition-transform duration-300 ease-out ${open ? 'translate-x-0' : 'translate-x-full'} flex flex-col`}
             >
                 <DrawerHeader title={t('reader.chapterList')} onClose={onClose} />
 
                 <div className="h-[calc(100%-56px)]">
-                    <div className="p-4 h-full flex flex-col">
+                    <div className="p-6 h-full flex flex-col">
                         {/* 章节列表 */}
                         <div className='flex-1 relative'>
-                            <div className="space-y-2 overflow-y-auto custom-scrollbar absolute top-0 right-0 left-0 bottom-0">
+                            <div className="space-y-3 overflow-y-auto custom-scrollbar absolute top-0 right-0 left-0 bottom-0">
                                 {/* 章节统计信息 */}
-                                <div className="mb-4 p-4 bg-gray-50 rounded-lg">
+                                <div className="mb-6 p-6 bg-gradient-to-r from-[var(--color-primary)]/10 via-white to-[var(--color-primary-light)]/10 rounded-xl border border-slate-200/60 shadow-sm">
                                     <div className="flex items-center justify-between">
                                         <div>
-                                            <h3 className="text-lg font-semibold text-gray-900">{t('reader.totalChaptersTitle')}</h3>
-                                            <p className="text-sm text-gray-600">{chapterList.list.length} {t('reader.chaptersAvailable')}</p>
+                                            <h3 className="text-lg font-semibold text-slate-900 flex items-center gap-2">
+                                                <div className="w-1 h-5 bg-gradient-to-b from-[var(--color-primary)] to-[var(--color-primary-light)] rounded-full"></div>
+                                                {t('reader.totalChaptersTitle')}
+                                            </h3>
+                                            <p className="text-sm text-slate-600 mt-1 ml-3">{chapterList.list.length} {t('reader.chaptersAvailable')}</p>
                                         </div>
-                                        <div className="w-12 h-12  flex items-center justify-center">
+                                        <div className="w-12 h-12 bg-[var(--color-primary)]/10 rounded-xl flex items-center justify-center">
                                             <Icon name="catalog" size={24} color="var(--color-primary)" />
                                         </div>
                                     </div>
@@ -52,56 +55,82 @@ export default function MobileCatalogDrawer({ open, onClose, chapterList, curren
                                     const isCurrentChapter = chapter.id === currentChapterId;
 
                                     return (
-                                        <Link
-                                            key={chapter.id}
-                                            href={`/${locale}/novel/${novelId}/${chapter.title.replaceAll(' ', '-')}_${chapter.id}`}
-                                            className={`block p-4 rounded-lg transition-all duration-200 group card-hover-scale ${isCurrentChapter
-                                                ? 'bg-[var(--color-primary-light)]/20 border-2 border-[var(--color-primary)]'
-                                                : 'bg-white border border-gray-200 hover:border-[var(--color-primary-light)] hover:bg-[var(--color-primary-light)]/10'
-                                                }`}
-                                            style={{
-                                                animationDelay: `${index * 50}ms`,
-                                                animation: 'fadeInUp 0.3s ease-out forwards'
-                                            }}
-                                        >
-                                            <div className="flex items-start justify-between">
-                                                <div className="flex-1 min-w-0">
-                                                    <div className="flex items-center gap-2 mb-1">
-                                                        <span className={`text-sm font-medium ${isCurrentChapter ? 'text-[var(--color-primary-dark)]' : 'text-gray-500'
-                                                            }`}>
+                                        <article key={chapter.id} className="group">
+                                            <Link
+                                                href={`/${locale}/novel/${novelId}/${chapter.title.replaceAll(' ', '-')}_${chapter.id}`}
+                                                className={`block relative p-5 rounded-xl transition-all duration-300 ease-out group ${isCurrentChapter
+                                                    ? 'bg-gradient-to-r from-[var(--color-primary)]/15 to-[var(--color-primary-light)]/15 border-2 border-[var(--color-primary)]/40 shadow-md shadow-[var(--color-primary)]/10'
+                                                    : 'bg-white/95 backdrop-blur-sm border border-slate-200/60 hover:border-[var(--color-primary)]/40 hover:bg-gradient-to-br hover:from-white hover:to-[var(--color-primary)]/5 hover:shadow-md hover:shadow-[var(--color-primary)]/10 hover:-translate-y-0.5'
+                                                    }`}
+                                                style={{
+                                                    animationDelay: `${index * 80}ms`,
+                                                    animation: 'fadeInUp 0.4s ease-out forwards'
+                                                }}
+                                                aria-label={`${t('novel.readChapter')} ${chapter.chapterNum}: ${chapter.title}`}
+                                            >
+                                                {/* 章节编号装饰 */}
+                                                <div className={`absolute top-4 right-4 w-7 h-7 rounded-full flex items-center justify-center text-xs font-semibold transition-all duration-300 ${
+                                                    isCurrentChapter 
+                                                        ? 'bg-[var(--color-primary)]/20 text-[var(--color-primary-dark)]'
+                                                        : 'bg-slate-100 text-slate-600 group-hover:bg-[var(--color-primary)]/10 group-hover:text-[var(--color-primary)]'
+                                                }`}>
+                                                    {chapter.chapterNum}
+                                                </div>
+                                                
+                                                <div className="pr-10">
+                                                    {/* 章节标签 */}
+                                                    <div className="flex items-center gap-2 mb-2">
+                                                        <span className={`text-xs font-medium ${isCurrentChapter ? 'text-[var(--color-primary-dark)]' : 'text-slate-500'}`}>
                                                             {t('novel.chapters')} {chapter.chapterNum}
                                                         </span>
                                                         {isCurrentChapter && (
-                                                            <span className="px-2 py-1 text-xs font-medium text-[var(--color-primary-dark)] bg-[var(--color-primary-light)]/30 rounded-full">
+                                                            <span className="px-2 py-1 text-xs font-medium text-[var(--color-primary-dark)] bg-[var(--color-primary)]/20 rounded-full">
                                                                 {t('reader.currentChapter')}
                                                             </span>
                                                         )}
                                                     </div>
-                                                    <h4 className={`font-medium text-sm mb-2 line-clamp-2 group-hover:text-[var(--color-primary)] transition-colors ${isCurrentChapter ? 'text-[var(--color-primary-dark)]' : 'text-gray-900'
-                                                        }`}>
+                                                    
+                                                    {/* 章节标题 */}
+                                                    <h4 className={`font-semibold text-sm mb-3 line-clamp-2 leading-tight transition-colors ${
+                                                        isCurrentChapter 
+                                                            ? 'text-[var(--color-primary-dark)]' 
+                                                            : 'text-slate-900 group-hover:text-[var(--color-primary-dark)]'
+                                                    }`}>
                                                         {chapter.title}
                                                     </h4>
-                                                    <div className="flex items-center gap-4 text-xs text-gray-500">
+                                                    
+                                                    {/* 元数据 */}
+                                                    <div className="flex items-center gap-4 text-xs text-slate-500">
                                                         <span className="flex items-center gap-1">
-                                                            <Icon name="clock" size={12} />
-                                                            {/* {formatTime(Date.now())} */}
+                                                            <Icon name="clock" size={10} className="opacity-60" />
+                                                            <span>2h ago</span>
                                                         </span>
                                                         <span className="flex items-center gap-1">
-                                                            <Icon name="read" size={12} />
-                                                            {/* Views count would come from API */}
+                                                            <Icon name="read" size={10} className="opacity-60" />
+                                                            <span>1.2K</span>
                                                         </span>
                                                     </div>
+                                                    
+                                                    {/* 悬浮时显示的装饰线 */}
+                                                    <div className={`h-0.5 rounded-full mt-3 transition-all duration-300 ${
+                                                        isCurrentChapter 
+                                                            ? 'w-16 bg-[var(--color-primary)]'
+                                                            : 'w-0 bg-[var(--color-primary)] group-hover:w-12'
+                                                    }`}></div>
                                                 </div>
-                                                <div className="ml-3 flex-shrink-0">
-                                                    <Icon
-                                                        name="more"
-                                                        size={16}
-                                                        className={`transition-colors ${isCurrentChapter ? 'text-[var(--color-primary)]' : 'text-gray-400 group-hover:text-[var(--color-primary)]'
-                                                            }`}
-                                                    />
+                                                
+                                                {/* 悬浮时的箭头图标 */}
+                                                <div className={`absolute bottom-4 right-4 w-5 h-5 rounded-full flex items-center justify-center transition-all duration-300 ${
+                                                    isCurrentChapter 
+                                                        ? 'bg-[var(--color-primary)]/20 opacity-100'
+                                                        : 'bg-white/90 shadow-sm opacity-0 group-hover:opacity-100 transform translate-x-1 group-hover:translate-x-0'
+                                                }`}>
+                                                    <svg className="w-2.5 h-2.5 text-[var(--color-primary)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                                                    </svg>
                                                 </div>
-                                            </div>
-                                        </Link>
+                                            </Link>
+                                        </article>
                                     );
                                 })}
                             </div>
@@ -109,10 +138,10 @@ export default function MobileCatalogDrawer({ open, onClose, chapterList, curren
 
 
                         {/* 底部操作 */}
-                        <div className="mt-6 pt-6 border-t border-gray-200 min-h-8">
+                        <div className="mt-6 pt-6 border-t border-slate-200/60 bg-gradient-to-r from-slate-50/50 to-white/50 backdrop-blur-sm rounded-t-xl -mx-6 px-6">
                             <div className="flex gap-3">
                                 <button
-                                    className="flex-1 py-3 px-4 bg-[var(--color-primary)] text-white rounded-lg font-medium hover:bg-[var(--color-primary-dark)] transition-colors duration-200 button-hover-lift leading-1 flex items-center justify-center"
+                                    className="group flex-1 py-3 px-4 bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-primary-light)] text-white rounded-xl font-semibold hover:shadow-lg hover:shadow-[var(--color-primary)]/30 hover:scale-105 transition-all duration-300 ease-out flex items-center justify-center"
                                     onClick={(e) => {
                                         e.currentTarget.style.animation = 'buttonClick 0.2s ease-out';
                                         setTimeout(() => {
@@ -121,10 +150,10 @@ export default function MobileCatalogDrawer({ open, onClose, chapterList, curren
                                     }}
                                 >
                                     <Icon name="download" size={16} className="inline mr-2" />
-                                    {t('reader.downloadApp')}
+                                    <span>{t('reader.downloadApp')}</span>
                                 </button>
                                 <button
-                                    className="py-3 px-4 border border-gray-300 text-gray-700 rounded-lg font-medium hover:bg-gray-50 transition-colors duration-200 button-hover-lift leading-1 flex items-center justify-center"
+                                    className="group py-3 px-4 bg-white border-2 border-slate-200 text-slate-700 rounded-xl font-semibold hover:border-[var(--color-primary)]/40 hover:bg-[var(--color-primary)]/5 hover:text-[var(--color-primary-dark)] hover:scale-105 transition-all duration-300 ease-out flex items-center justify-center"
                                     onClick={(e) => {
                                         e.currentTarget.style.animation = 'buttonClick 0.2s ease-out';
                                         setTimeout(() => {

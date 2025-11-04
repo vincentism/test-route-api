@@ -39,46 +39,47 @@ export default function CompactShareButtons({ shareUrl, shareText }: CompactShar
     };
 
     return (
-        <div className="flex items-center gap-2">
-            <span className="text-sm text-gray-600">Share:</span>
-            <div className="flex gap-2">
+        <div className="flex items-center gap-3">
+            <span className="text-xs text-slate-500 font-medium">Share:</span>
+            <div className="flex gap-1.5">
                 <button
                     onClick={() => shareToSocial('facebook')}
-                    className="w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center hover:bg-blue-700 transition-colors"
+                    className="w-6 h-6 bg-blue-600 text-white rounded-lg flex items-center justify-center hover:bg-blue-700 hover:scale-110 transition-all duration-200 cursor-pointer"
                     title="Share on Facebook"
                 >
-                    <span className="text-sm font-bold">f</span>
+                   <Icon name="facebook" size={12} />
                 </button>
                 <button
                     onClick={() => shareToSocial('twitter')}
-                    className="w-8 h-8 bg-gray-900 text-white rounded-full flex items-center justify-center hover:bg-gray-800 transition-colors"
+                    className="w-6 h-6 bg-slate-900 text-white rounded-lg flex items-center justify-center hover:bg-slate-800 hover:scale-110 transition-all duration-200 cursor-pointer"
                     title="Share on X"
                 >
-                    <span className="text-sm font-bold">X</span>
+                    <span className="text-xs font-bold">X</span>
                 </button>
                 <button
                     onClick={() => shareToSocial('whatsapp')}
-                    className="w-8 h-8 bg-green-600 text-white rounded-full flex items-center justify-center hover:bg-green-700 transition-colors"
+                    className="w-6 h-6 bg-green-600 text-white rounded-lg flex items-center justify-center hover:bg-green-700 hover:scale-110 transition-all duration-200 cursor-pointer"
                     title="Share on WhatsApp"
                 >
-                    <Icon name="share" size={14} />
+                    <Icon name="share" size={12} />
                 </button>
                 <button
                     onClick={() => shareToSocial('reddit')}
-                    className="w-8 h-8 bg-orange-600 text-white rounded-full flex items-center justify-center hover:bg-orange-700 transition-colors"
+                    className="w-6 h-6 bg-orange-600 text-white rounded-lg flex items-center justify-center hover:bg-orange-700 hover:scale-110 transition-all duration-200 cursor-pointer"
                     title="Share on Reddit"
                 >
-                    <span className="text-sm font-bold">R</span>
+                    <span className="text-xs font-bold">R</span>
                 </button>
                 <button
                     onClick={() => shareToSocial('copy')}
-                    className="w-8 h-8 bg-gray-500 text-white rounded-full flex items-center justify-center hover:bg-gray-600 transition-colors"
+                    className="w-6 h-6 bg-slate-500 text-white rounded-lg flex items-center justify-center hover:bg-slate-600 hover:scale-110 transition-all duration-200 cursor-pointer"
                     title="Copy Link"
                 >
-                    <Icon name="link" size={14} />
+                    <Icon name="link" size={12} />
                 </button>
             </div>
-            <Link href="#" className="text-sm text-gray-500 hover:text-gray-700 transition-colors ml-2">
+            <div className="w-px h-4 bg-slate-300"></div>
+            <Link href="#" className="text-xs text-slate-500 hover:text-slate-700 transition-colors cursor-pointer font-medium">
                 Report
             </Link>
         </div>

@@ -1,8 +1,10 @@
 {
     "site": {
         "name": "NovelMax",
-        "tagline": "Töltse le a könyvet ingyen",
-        "download": "Letöltés"
+        "tagline": "Töltsd le a könyvet ingyen",
+        "download": "Letöltés",
+        "welcomeTitle": "Üdvözlünk a {siteName}-nál",
+        "welcomeSubtitle": "Fedezd fel a {siteName}-t és találd meg a következő kedvenc történeted"
     },
     "navigation": {
         "home": "Kezdőlap",
@@ -17,15 +19,33 @@
         "bookmark": "Könyvjelző",
         "chapters": "Fejezetek",
         "author": "Szerző",
-        "status": "Állapot",
         "genre": "Műfaj",
         "rating": "Értékelés",
-        "readNow": "Olvasás most",
-        "viewMoreChapters": "Több fejezet megtekintése",
-        "viewAllChapters": "Összes fejezet megtekintése az alkalmazásban",
-        "totalChapters": "Összes fejezet",
+        "readNow": "Olvasd Most",
+        "viewMoreChapters": "Több Fejezet Megtekintése",
+        "viewAllChapters": "Az Összes Fejezet Megtekintése az Alkalmazásban",
+        "totalChapters": "Összes Fejezet",
         "introduction": "Bevezetés",
-        "relatedNovels": "Kapcsolódó regények"
+        "relatedNovels": "Kapcsolódó Regények",
+        "lastUpdated": "Utolsó Frissítés",
+        "addToLibrary": "Hozzáadás a könyvtárhoz",
+        "words": "szavak",
+        "title": "Regény",
+        "overview": "Áttekintés",
+        "catalog": "Katalógus",
+        "synopsis": "Szinopszis",
+        "latestChapter": "Legújabb fejezet",
+        "showMore": "Több Mutatása",
+        "showLess": "Kevesebb Mutatása",
+        "moreChapters": "Több Fejezet",
+        "scanCodeToRead": "SZKENNELD BE A KÓDOT AZ OLVASÁSHOZ AZ ALKALMAZÁSBAN",
+        "shareTheBook": "Könyv megosztása",
+        "firstChapter": "Első Fejezet",
+        "readChapter": "Fejezet olvasása",
+        "status": {
+            "completed": "Befejezett",
+            "ongoing": "Folyamatban"
+        }
     },
     "common": {
         "loading": "Betöltés...",
@@ -33,11 +53,14 @@
         "retry": "Próbáld újra",
         "search": "Keresés",
         "filter": "Szűrő",
-        "sort": "Rendezés"
+        "sort": "Rendezés",
+        "linkCopied": "Link vágólapra másolva!",
+        "more": "Több",
+        "allNovels": "Összes Regény"
     },
     "language": {
-        "select": "Válasszon nyelvet",
-        "current": "Jelenlegi nyelv"
+        "select": "Nyelv Kiválasztása",
+        "current": "Jelenlegi Nyelv"
     },
     "header": {
         "stories": "Történetek",
@@ -45,20 +68,20 @@
         "language": "Nyelv"
     },
     "reader": {
-        "settings": "Olvasási beállítások",
+        "settings": "Olvasási Beállítások",
         "fontSize": "Betűméret",
         "theme": "Téma",
         "lineHeight": "Sormagasság",
         "fontWeight": "Betűvastagság",
-        "currentSize": "Jelenlegi méret",
+        "currentSize": "Jelenlegi Méret",
         "themes": {
             "light": "Alapértelmezett",
             "green": "Szemvédelem",
-            "brown": "Barna papír",
+            "brown": "Barna Papír",
             "dark": "Sötét"
         },
         "lineHeights": {
-            "tight": "Szoros",
+            "tight": "Szűk",
             "normal": "Normál",
             "relaxed": "Laza"
         },
@@ -67,66 +90,75 @@
             "medium": "Dőlt",
             "semibold": "Félkövér"
         },
-        "reset": "Alapértelmezett visszaállítása",
+        "reset": "Alapértelmezett Visszaállítása",
         "catalog": "Katalógus",
         "dayMode": "Nap",
         "nightMode": "Éjszaka",
-        "viewMoreChapters": "Több fejezet megtekintése",
-        "viewAllInApp": "Összes fejezet megtekintése az alkalmazásban",
-        "nextChapter": "Következő fejezet",
-        "prevChapter": "Előző fejezet",
+        "viewMoreChapters": "Több Fejezet Megtekintése",
+        "viewAllInApp": "Az Összes Fejezet Megtekintése az Alkalmazásban",
+        "nextChapter": "Következő Fejezet",
+        "prevChapter": "Előző Fejezet",
         "download": "Letöltés",
         "next": "Következő",
         "prev": "Előző",
-        "chapterList": "Fejezet lista",
-        "totalChaptersTitle": "Összes fejezet",
+        "chapterList": "Fejezetlista",
+        "totalChaptersTitle": "Összes Fejezet",
         "chaptersAvailable": "fejezet elérhető",
         "currentChapter": "Jelenlegi",
-        "downloadApp": "Alkalmazás letöltése",
-        "relatedNovels": "Kapcsolódó regények",
-        "youMayAlsoLike": "Ez is tetszhet",
-        "discoverMore": "Fedezz fel még több csodálatos történetet",
-        "views": "nézettség",
-        "readingProgress": "Olvasási előrehaladás"
+        "downloadApp": "Alkalmazás Letöltése",
+        "relatedNovels": "Kapcsolódó Regények",
+        "youMayAlsoLike": "Ez is Tetszhet Neked",
+        "discoverMore": "Fedezz fel több csodálatos történetet",
+        "discoverMoreContent": "Fedezz fel több csodálatos tartalmat",
+        "views": "megtekintés",
+        "readingProgress": "Olvasási Haladás",
+        "backToNovelDetail": "Vissza a regény részleteihez",
+        "share": "Megosztás",
+        "startReading": "Olvasás Kezdése"
     },
     "appDownload": {
-        "tooltip": "Alkalmazás letöltése",
-        "downloadNow": "Letöltés most",
-        "download": "Alkalmazás letöltése",
+        "tooltip": "Alkalmazás Letöltése",
+        "downloadNow": "Letöltés Most",
+        "download": "Alkalmazás Letöltése",
         "elegantDownload": "Letöltés",
         "titles": {
-            "modern": "Alkalmazás letöltési élmény",
-            "elegant": "Vigyél szép olvasást magaddal",
-            "minimal": "Fedezz fel jobb olvasási élményt"
+            "modern": "Alkalmazás Letöltése",
+            "elegant": "Vidd Magaddal a Gyönyörű Olvasást",
+            "minimal": "Fedezz Fel Jobb Olvasási Élményt"
         },
         "descriptions": {
             "modern": [
-                "🌸 Olvass könnyebben az alkalmazással, kövesd kedvenc regényeidet bármikor, bárhol~",
-                "💕 Nincs reklám megszakítás, összpontosíts az olvasási idődre, töltsd le most!",
-                "✨ Jelöld meg kedvenc regényeidet, olvass offline, tedd az olvasást szokássá!"
+                "🌸 Olvasd gördülékenyebben az alkalmazással, élvezd kedvenc regényeid bármikor, bárhol~",
+                "💕 Nincs reklámzavarás, koncentrálj az olvasási időre, töltsd le most!",
+                "✨ Jelöld meg kedvenc regényeidet, olvasd offline, tedd az olvasást szokássá!"
             ],
             "elegant": [
-                "📖 Elegáns olvasási élmény, hagyd a történetet lassan folyni a szívedben",
-                "🎀 Tiszta olvasási környezet, nincs felugró ablak, csak remek könyvek neked",
+                "📖 Elegáns olvasási élmény, hagyd, hogy a történet lassan áradjon szívedbe",
+                "🎀 Tiszta olvasási környezet, nincsenek felugró ablakok, csak nagyszerű könyvek neked",
                 "🌺 Személyre szabott könyvlista, őrizd meg listádat örökre"
             ],
             "minimal": [
-                "📚 Könnyebb olvasás, gyorsabb frissítések, minden az alkalmazásban neked",
-                "🦋 Tiszta felület, hagyd az olvasást visszatérni a tiszta állapothoz",
-                "⭐ Egy kattintásos könyvjelző, offline olvasás, élj meg minden jó könyvet"
+                "📚 Gördülékenyebb olvasás, gyorsabb frissítések, minden az alkalmazásban neked",
+                "🦋 Tiszta felület, hagyd, hogy az olvasás visszatérjen a tisztasághoz",
+                "⭐ Egy kattintásos könyvjelző, offline olvasás, ne okozz csalódást egyetlen jó könyvnek sem"
             ]
         }
     },
     "footer": {
         "siteName": "NovelMax",
-        "appDescription": "Olvasson több ezer regényt bármikor, bárhol. Fedezze fel a következő kedvenc történetét ma.",
-        "downloadApp": "Alkalmazás letöltése",
+        "appDescription": "Olvasd regények ezreit bármikor, bárhol. Fedezd fel következő kedvenc történeted ma.",
+        "downloadApp": "Alkalmazás Letöltése",
         "downloadIOS": "Letöltés iOS-re",
         "downloadAndroid": "Letöltés Androidra",
         "aboutUs": "Rólunk",
-        "contactUs": "Lépjen kapcsolatba velünk",
-        "privacyPolicy": "Adatvédelmi irányelvek",
-        "termsOfService": "Szolgáltatási feltételek",
-        "copyright": "© {{year}} NovelMax. Minden jog fenntartva."
+        "contactUs": "Kapcsolat",
+        "privacyPolicy": "Adatvédelmi Szabályzat",
+        "termsOfService": "Szolgáltatási Feltételek",
+        "copyright": "© {{year}} {{appName}}. Minden jog fenntartva."
+    },
+    "promoBanner": {
+        "message": "Nem találtad a könyved? Fedezd fel az összes könyvet ingyen",
+        "open": "Megnyitás",
+        "close": "Bezárás"
     }
 }

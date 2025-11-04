@@ -4,6 +4,7 @@ import Link from 'next/link';
 import Icon from '../common/Icon';
 import { useAppDownload } from '@/hooks/useAppDownload';
 import { useTranslation } from '@/hooks/useTranslation';
+import { Dictionary } from '@/lib/dictionaries';
 
 interface Props {
     open: boolean;
@@ -12,6 +13,7 @@ interface Props {
     currentChapterId: string;
     locale: string;
     novelId: string;
+    dictionary?: Dictionary;
 }
 
 const DISPLAY_CHAPTER_COUNT = 20; // 仅显示20条章节
@@ -20,8 +22,8 @@ const DISPLAY_CHAPTER_COUNT = 20; // 仅显示20条章节
  * 移动端章节目录抽屉 - 从右侧滑出
  * 优化版本：仅显示当前章节周围20条，添加"查看更多"引导按钮
  */
-export default function MobileCatalogDrawer({ open, onClose, chapterList, currentChapterId, locale, novelId }: Props) {
-    const { t } = useTranslation();
+export default function MobileCatalogDrawer({ open, onClose, chapterList, currentChapterId, locale, novelId, dictionary }: Props) {
+    const { t } = useTranslation({ dictionary });
     const { handleDownload } = useAppDownload();
 
     // 找到当前章节索引

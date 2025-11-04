@@ -120,7 +120,7 @@ function getTimezoneByCountry(country: string): string {
 class APIClient {
   private static instance: APIClient;
   private accessToken: string | null = null;
-  private tokenExpiry: number | null = null;
+  private tokenExpiry: boolean = false;
   private isLoggingIn: boolean = false;
   private loginPromise: Promise<string> | null = null;
   private loginQueue: Array<{
@@ -167,7 +167,7 @@ class APIClient {
       const headersList = await headers();
       const tokenFromHeader = headersList.get('x-device-token');
 
-      if (tokenFromHeader ) {
+      if (tokenFromHeader && !this.tokenExpiry) {
         this.accessToken = tokenFromHeader;
        return tokenFromHeader
       }
@@ -176,7 +176,7 @@ class APIClient {
     }
 
     // 如果已有有效 token，直接返回
-    if (this.accessToken) {
+    if (this.accessToken && !this.tokenExpiry) {
       return this.accessToken;
     }
 
@@ -218,7 +218,6 @@ class APIClient {
     } catch (error) {
       // 清除失败的 token 信息
       this.accessToken = null;
-      this.tokenExpiry = null;
 
       // 通知队列中等待的请求登录失败
       this.loginQueue.forEach(({ reject }) => reject(error as Error));
@@ -263,7 +262,7 @@ class APIClient {
 
       // Store token with 24 hour expiry (adjust as needed)
       this.accessToken = data.data.accessToken;
-      this.tokenExpiry = Date.now() + 24 * 60 * 60 * 1000;
+      this.tokenExpiry = false;
 
       // Save to persistent storage on server
       await tokenManager.saveToken(data.data.accessToken, data.data.userId);
@@ -317,7 +316,7 @@ class APIClient {
       case 'TOKEN_TIMEOUT':
       case 'BE_REPLACED':
         this.accessToken = null;
-        this.tokenExpiry = null;
+        this.tokenExpiry = true;
 
         const newHeaders = await this.getHeaders(locale);
         const retryResponse = await fetch(fullUrl, {
@@ -444,18 +443,6 @@ class APIClient {
     return serverCache.getStats();
   }
 
-  /**
-   * 获取当前 token（用于跨 Runtime 共享）
-   */
-  getCurrentToken(): { accessToken: string; expiresAt: number } | null {
-    if (this.accessToken && this.tokenExpiry && this.tokenExpiry > Date.now()) {
-      return {
-        accessToken: this.accessToken,
-        expiresAt: this.tokenExpiry,
-      };
-    }
-    return null;
-  }
 
   async getSEODetail({clientId, lang, sourcePath, type}: {clientId: string, lang: string, sourcePath: string, type: number}): Promise<SEODetailResponse> {
     const time = Date.now().toString();

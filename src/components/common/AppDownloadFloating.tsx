@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, forwardRef, useImperativeHandle } from 'react';
 import QRCode from './QRCode';
 import Icon from './Icon';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -15,6 +15,11 @@ interface AppDownloadFloatingProps {
   dictionary: Dictionary;
 }
 
+// 暴露给父组件的方法接口
+export interface AppDownloadFloatingRef {
+  triggerExpand: () => void;
+}
+
 /**
  * App下载引导浮动组件 - 女性向小说阅读网站
  * 
@@ -23,13 +28,13 @@ interface AppDownloadFloatingProps {
  * 2. elegant - 优雅精致风格，适合成熟用户
  * 3. minimal - 极简清新风格，低调不打扰
  */
-export default function AppDownloadFloating({ 
+const AppDownloadFloating = forwardRef<AppDownloadFloatingRef, AppDownloadFloatingProps>(({ 
   layout = 'modern', 
   locale: _locale, 
   currentUrl,
   platformConfig,
   dictionary
-}: AppDownloadFloatingProps) {
+}, ref) => {
   const { t } = useTranslation({ dictionary: dictionary });
   // 防止未使用警告
   void _locale;
@@ -37,6 +42,28 @@ export default function AppDownloadFloating({
   const [hasInteracted, setHasInteracted] = useState(false);
   const componentRef = useRef<HTMLDivElement>(null);
   const timerRef = useRef<NodeJS.Timeout | null>(null);
+
+  // 暴露给父组件的方法
+  useImperativeHandle(ref, () => ({
+    triggerExpand: () => {
+      setIsExpanded(true);
+      setHasInteracted(true);
+    }
+  }));
+
+  // 监听来自 DesktopHeader 的展开事件
+  useEffect(() => {
+    const handleTriggerExpand = () => {
+      setIsExpanded(true);
+      setHasInteracted(true);
+    };
+
+    window.addEventListener('triggerAppDownloadExpand', handleTriggerExpand);
+
+    return () => {
+      window.removeEventListener('triggerAppDownloadExpand', handleTriggerExpand);
+    };
+  }, []);
 
   // 获取当前页面URL
   const getCurrentUrl = () => {
@@ -353,4 +380,8 @@ export default function AppDownloadFloating({
       `}</style>
     </div>
   );
-}
+});
+
+AppDownloadFloating.displayName = 'AppDownloadFloating';
+
+export default AppDownloadFloating;

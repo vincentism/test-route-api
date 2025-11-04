@@ -2,12 +2,14 @@
     "site": {
         "name": "NovelMax",
         "tagline": "Scarica il libro gratuitamente",
-        "download": "Scarica"
+        "download": "Scarica",
+        "welcomeTitle": "Benvenuto su {siteName}",
+        "welcomeSubtitle": "Scopri {siteName} e trova la tua prossima storia preferita"
     },
     "navigation": {
         "home": "Home",
         "categories": "Categorie",
-        "trending": "Tendenze",
+        "trending": "Di Tendenza",
         "library": "La Mia Biblioteca"
     },
     "novel": {
@@ -17,15 +19,33 @@
         "bookmark": "Segnalibro",
         "chapters": "Capitoli",
         "author": "Autore",
-        "status": "Stato",
         "genre": "Genere",
         "rating": "Valutazione",
-        "readNow": "Leggi ora",
-        "viewMoreChapters": "Visualizza più capitoli",
-        "viewAllChapters": "Visualizza tutti i capitoli nell'app",
-        "totalChapters": "Totale capitoli",
+        "readNow": "Leggi Ora",
+        "viewMoreChapters": "Visualizza Altri Capitoli",
+        "viewAllChapters": "Visualizza Tutti i Capitoli nell'App",
+        "totalChapters": "Capitoli Totali",
         "introduction": "Introduzione",
-        "relatedNovels": "Romanzi correlati"
+        "relatedNovels": "Romanzi Correlati",
+        "lastUpdated": "Ultimo Aggiornamento",
+        "addToLibrary": "Aggiungi alla biblioteca",
+        "words": "parole",
+        "title": "Romanzo",
+        "overview": "Panoramica",
+        "catalog": "Catalogo",
+        "synopsis": "Sinossi",
+        "latestChapter": "Ultimo capitolo",
+        "showMore": "Mostra Di Più",
+        "showLess": "Mostra Meno",
+        "moreChapters": "Altri Capitoli",
+        "scanCodeToRead": "SCANSIONA IL CODICE PER LEGGERE SULL'APP",
+        "shareTheBook": "Condividi il libro",
+        "firstChapter": "Primo Capitolo",
+        "readChapter": "Leggi capitolo",
+        "status": {
+            "completed": "Completato",
+            "ongoing": "In Corso"
+        }
     },
     "common": {
         "loading": "Caricamento...",
@@ -33,11 +53,14 @@
         "retry": "Riprova",
         "search": "Cerca",
         "filter": "Filtra",
-        "sort": "Ordina"
+        "sort": "Ordina",
+        "linkCopied": "Link copiato negli appunti!",
+        "more": "Altro",
+        "allNovels": "Tutti i Romanzi"
     },
     "language": {
-        "select": "Seleziona lingua",
-        "current": "Lingua attuale"
+        "select": "Seleziona la Lingua",
+        "current": "Lingua Corrente"
     },
     "header": {
         "stories": "Storie",
@@ -45,16 +68,16 @@
         "language": "Lingua"
     },
     "reader": {
-        "settings": "Impostazioni di lettura",
-        "fontSize": "Dimensione carattere",
+        "settings": "Impostazioni di Lettura",
+        "fontSize": "Dimensione Carattere",
         "theme": "Tema",
-        "lineHeight": "Altezza riga",
-        "fontWeight": "Spessore carattere",
-        "currentSize": "Dimensione attuale",
+        "lineHeight": "Altezza Riga",
+        "fontWeight": "Spessore Carattere",
+        "currentSize": "Dimensione Corrente",
         "themes": {
             "light": "Predefinito",
-            "green": "Protezione occhi",
-            "brown": "Carta marrone",
+            "green": "Protezione Occhi",
+            "brown": "Carta Marrone",
             "dark": "Scuro"
         },
         "lineHeights": {
@@ -67,66 +90,75 @@
             "medium": "Corsivo",
             "semibold": "Grassetto"
         },
-        "reset": "Ripristina predefiniti",
+        "reset": "Ripristina Predefinito",
         "catalog": "Catalogo",
         "dayMode": "Giorno",
         "nightMode": "Notte",
-        "viewMoreChapters": "Visualizza più capitoli",
-        "viewAllInApp": "Visualizza tutti i capitoli nell'app",
-        "nextChapter": "Capitolo successivo",
-        "prevChapter": "Capitolo precedente",
+        "viewMoreChapters": "Visualizza Altri Capitoli",
+        "viewAllInApp": "Visualizza Tutti i Capitoli nell'App",
+        "nextChapter": "Capitolo Successivo",
+        "prevChapter": "Capitolo Precedente",
         "download": "Scarica",
-        "next": "Successivo",
-        "prev": "Precedente",
-        "chapterList": "Elenco capitoli",
-        "totalChaptersTitle": "Totale capitoli",
+        "next": "Avanti",
+        "prev": "Indietro",
+        "chapterList": "Elenco Capitoli",
+        "totalChaptersTitle": "Capitoli Totali",
         "chaptersAvailable": "capitoli disponibili",
-        "currentChapter": "Attuale",
+        "currentChapter": "Corrente",
         "downloadApp": "Scarica APP",
-        "relatedNovels": "Romanzi correlati",
-        "youMayAlsoLike": "Potrebbero piacerti anche",
-        "discoverMore": "Scopri altre storie fantastiche",
+        "relatedNovels": "Romanzi Correlati",
+        "youMayAlsoLike": "Potrebbe Piacerti Anche",
+        "discoverMore": "Scopri più storie straordinarie",
+        "discoverMoreContent": "Scopri più contenuti straordinari",
         "views": "visualizzazioni",
-        "readingProgress": "Progresso di lettura"
+        "readingProgress": "Progresso di Lettura",
+        "backToNovelDetail": "Torna ai dettagli del romanzo",
+        "share": "Condividi",
+        "startReading": "Inizia a Leggere"
     },
     "appDownload": {
-        "tooltip": "Scarica app",
-        "downloadNow": "Scarica ora",
-        "download": "Scarica app",
+        "tooltip": "Scarica App",
+        "downloadNow": "Scarica Ora",
+        "download": "Scarica App",
         "elegantDownload": "Scarica",
         "titles": {
-            "modern": "Esperienza di download dell'app",
-            "elegant": "Porta con te una bella lettura",
-            "minimal": "Scopri un'esperienza di lettura migliore"
+            "modern": "Esperienza App Scaricabile",
+            "elegant": "Porta Con Te La Bella Lettura",
+            "minimal": "Scopri Un'Esperienza di Lettura Migliore"
         },
         "descriptions": {
             "modern": [
-                "🌸 Leggi più scorrevolmente con l'app, segui i tuoi romanzi preferiti in qualsiasi momento, ovunque~",
+                "🌸 Leggi più fluidamente con l'app, raggiungi i tuoi romanzi preferiti sempre e ovunque~",
                 "💕 Nessuna interruzione pubblicitaria, concentrati sul tuo tempo di lettura, scarica ora!",
                 "✨ Segna i tuoi romanzi preferiti, leggi offline, fai della lettura un'abitudine!"
             ],
             "elegant": [
-                "📖 Un'esperienza di lettura elegante, lascia che la storia fluisca lentamente nel tuo cuore",
-                "🎀 Un ambiente di lettura puro, senza pop-up, solo grandi libri per te",
-                "🌺 Lista libri personalizzata, conserva la tua lista per sempre"
+                "📖 Un'esperienza di lettura elegante, lascia che la storia scorra lentamente nel tuo cuore",
+                "🎀 Un ambiente di lettura puro, nessun pop-up, solo grandi libri per te",
+                "🌺 Elenco libri personalizzato, custodisci la tua lista per sempre"
             ],
             "minimal": [
-                "📚 Lettura più scorrevole, aggiornamenti più rapidi, au nell'app per te",
-                "🦋 Interfaccia pulita, lascia che la lettura torni alla purezza",
-                "⭐ Segnalibro con un clic, lettura offline, vivi ogni buon libro"
+                "📚 Lettura più fluida, aggiornamenti più rapidi, tutto nell'app per te",
+                "🦋 Interfaccia pulita, lascia che la lettura ritorni pura",
+                "⭐ Segnalibro con un clic, lettura offline, non deludere nessun buon libro"
             ]
         }
     },
     "footer": {
         "siteName": "NovelMax",
-        "appDescription": "Leggi migliaia di romanzi in qualsiasi momento, ovunque. Scopri oggi la tua prossima storia preferita.",
-        "downloadApp": "Scarica app",
+        "appDescription": "Leggi migliaia di romanzi sempre e ovunque. Scopri oggi la tua prossima storia preferita.",
+        "downloadApp": "Scarica App",
         "downloadIOS": "Scarica per iOS",
         "downloadAndroid": "Scarica per Android",
-        "aboutUs": "Chi siamo",
+        "aboutUs": "Chi Siamo",
         "contactUs": "Contattaci",
-        "privacyPolicy": "Informativa sulla privacy",
-        "termsOfService": "Termini di servizio",
-        "copyright": "© {{year}} NovelMax. Tutti i diritti riservati."
+        "privacyPolicy": "Informativa sulla Privacy",
+        "termsOfService": "Termini di Servizio",
+        "copyright": "© {{year}} {{appName}}. Tutti i diritti riservati."
+    },
+    "promoBanner": {
+        "message": "Non hai trovato il tuo libro? Esplora tutti i libri gratuitamente",
+        "open": "Apri",
+        "close": "Chiudi"
     }
 }

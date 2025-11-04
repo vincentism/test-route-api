@@ -63,6 +63,7 @@ export default async function Home({ params }: HomePageProps) {
           deviceType={deviceInfo.type} 
           dictionary={dictionary} 
           locale={locale}
+          platformConfig={platformConfig}
         />
     </BaseLayout>
   );

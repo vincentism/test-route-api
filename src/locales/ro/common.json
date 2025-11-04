@@ -2,59 +2,82 @@
     "site": {
         "name": "NovelMax",
         "tagline": "Descărcați cartea gratuit",
-        "download": "Descărcare"
+        "download": "Descarcă",
+        "welcomeTitle": "Bun venit la {siteName}",
+        "welcomeSubtitle": "Descoperă {siteName} și găsește următoarea ta poveste preferată"
     },
     "navigation": {
         "home": "Acasă",
         "categories": "Categorii",
-        "trending": "În tendințe",
-        "library": "Biblioteca mea"
+        "trending": "Tendințe",
+        "library": "Biblioteca Mea"
     },
     "novel": {
         "read": "Citește",
-        "download": "Descărcare",
+        "download": "Descarcă",
         "share": "Distribuie",
-        "bookmark": "Semn de carte",
+        "bookmark": "Marcaj",
         "chapters": "Capitole",
         "author": "Autor",
-        "status": "Stare",
         "genre": "Gen",
         "rating": "Evaluare",
-        "readNow": "Citește acum",
-        "viewMoreChapters": "Vezi mai multe capitole",
-        "viewAllChapters": "Vezi toate capitulele în aplicație",
-        "totalChapters": "Total capitole",
+        "readNow": "Citește Acum",
+        "viewMoreChapters": "Vezi Mai Multe Capitole",
+        "viewAllChapters": "Vezi Toate Capitolele în Aplicație",
+        "totalChapters": "Total Capitole",
         "introduction": "Introducere",
-        "relatedNovels": "Romane conexe"
+        "relatedNovels": "Romane Asemănătoare",
+        "lastUpdated": "Ultima Actualizare",
+        "addToLibrary": "Adaugă la bibliotecă",
+        "words": "cuvinte",
+        "title": "Roman",
+        "overview": "Prezentare Generală",
+        "catalog": "Catalog",
+        "synopsis": "Sinopsis",
+        "latestChapter": "Ultimul capitol",
+        "showMore": "Arată Mai Mult",
+        "showLess": "Arată Mai Puțin",
+        "moreChapters": "Mai Multe Capitole",
+        "scanCodeToRead": "SCANAȚI CODUL PENTRU A CITI ÎN APLICAȚIE",
+        "shareTheBook": "Distribuie cartea",
+        "firstChapter": "Primul Capitol",
+        "readChapter": "Citește capitolul",
+        "status": {
+            "completed": "Completat",
+            "ongoing": "În Desfășurare"
+        }
     },
     "common": {
         "loading": "Se încarcă...",
-        "error": "Ceva nu a funcționat",
+        "error": "Ceva nu a mers bine",
         "retry": "Încearcă din nou",
-        "search": "Căutare",
-        "filter": "Filtru",
-        "sort": "Sortare"
+        "search": "Caută",
+        "filter": "Filtrează",
+        "sort": "Sortează",
+        "linkCopied": "Link copiat în clipboard!",
+        "more": "Mai Mult",
+        "allNovels": "Toate Romanele"
     },
     "language": {
-        "select": "Selectați limba",
-        "current": "Limba curentă"
+        "select": "Selectează Limba",
+        "current": "Limba Curentă"
     },
     "header": {
         "stories": "Povești",
         "categories": "Categorii",
-        "language": "Limba"
+        "language": "Limbă"
     },
     "reader": {
-        "settings": "Setări de lectură",
-        "fontSize": "Dimensiune font",
+        "settings": "Setări Citire",
+        "fontSize": "Dimensiune Font",
         "theme": "Temă",
-        "lineHeight": "Înălțime linie",
-        "fontWeight": "Grosime font",
-        "currentSize": "Dimensiune curentă",
+        "lineHeight": "Înălțime Linie",
+        "fontWeight": "Grosime Font",
+        "currentSize": "Dimensiune Curentă",
         "themes": {
             "light": "Implicit",
-            "green": "Protecție ochi",
-            "brown": "Hârtie maro",
+            "green": "Protecție Ochi",
+            "brown": "Hârtie Maro",
             "dark": "Întunecat"
         },
         "lineHeights": {
@@ -64,69 +87,78 @@
         },
         "fontWeights": {
             "normal": "Normal",
-            "medium": "Cursiv",
-            "semibold": "Îngroșat"
+            "medium": "Italic",
+            "semibold": "Bold"
         },
-        "reset": "Resetare la implicit",
+        "reset": "Resetează la Implicit",
         "catalog": "Catalog",
         "dayMode": "Zi",
         "nightMode": "Noapte",
-        "viewMoreChapters": "Vezi mai multe capitole",
-        "viewAllInApp": "Vezi toate capitulele în aplicație",
-        "nextChapter": "Capitolul următor",
-        "prevChapter": "Capitolul anterior",
-        "download": "Descărcare",
+        "viewMoreChapters": "Vezi Mai Multe Capitole",
+        "viewAllInApp": "Vezi Toate Capitolele în Aplicație",
+        "nextChapter": "Capitolul Următor",
+        "prevChapter": "Capitolul Anterior",
+        "download": "Descarcă",
         "next": "Următor",
         "prev": "Anterior",
-        "chapterList": "Listă capitole",
-        "totalChaptersTitle": "Total capitole",
+        "chapterList": "Lista Capitolelor",
+        "totalChaptersTitle": "Total Capitole",
         "chaptersAvailable": "capitole disponibile",
         "currentChapter": "Curent",
-        "downloadApp": "Descarcă aplicația",
-        "relatedNovels": "Romane conexe",
-        "youMayAlsoLike": "Ați putea dori și",
-        "discoverMore": "Descoperiți mai multe povești uimitoare",
+        "downloadApp": "Descarcă Aplicația",
+        "relatedNovels": "Romane Asemănătoare",
+        "youMayAlsoLike": "Ai Putea Aprecia Și",
+        "discoverMore": "Descoperă mai multe povești uimitoare",
+        "discoverMoreContent": "Descoperă mai mult conținut uimitor",
         "views": "vizualizări",
-        "readingProgress": "Progres lectură"
+        "readingProgress": "Progres Citire",
+        "backToNovelDetail": "Înapoi la detaliile romanului",
+        "share": "Distribuie",
+        "startReading": "Începe Citirea"
     },
     "appDownload": {
-        "tooltip": "Descarcă aplicația",
-        "downloadNow": "Descarcă acum",
-        "download": "Descarcă aplicația",
+        "tooltip": "Descarcă Aplicația",
+        "downloadNow": "Descarcă Acum",
+        "download": "Descarcă Aplicația",
         "elegantDownload": "Descarcă",
         "titles": {
-            "modern": "Experiența descărcării aplicației",
-            "elegant": "Poartă lectură frumoasă cu tine",
-            "minimal": "Descoperă o experiență de lectură mai bună"
+            "modern": "Descarcă Aplicația",
+            "elegant": "Ia Frumoasa Lectură Cu Tine",
+            "minimal": "Descoperă O Experiență de Citire Mai Bună"
         },
         "descriptions": {
             "modern": [
-                "🌸 Citește mai lin cu aplicația, urmează-ti romanele favorite oricând, oriunde~",
-                "💕 Fără întreruperi de reclamă, concentrează-te pe timpul tău de lectură, descarcă acum!",
-                "✨ Marchează romanele tale favorite, citește offline, fă din citit un obicei!"
+                "🌸 Citește mai fluid cu aplicația, bucură-te de romanele tale preferate oricând, oriunde~",
+                "💕 Fără întreruperi publicitare, concentrează-te pe timpul de citire, descarcă acum!",
+                "✨ Marchează-ți romanele preferate, citește offline, fă din citire un obicei!"
             ],
             "elegant": [
-                "📖 O experiență de lectură elegantă, lasă povestea să curgă lent în inima ta",
-                "🎀 Un mediu de lectură pur, fără ferestre pop-up, doar cărți grozave pentru tine",
-                "🌺 Lista de cărți personalizată, păstrează-ți lista pentru totdeauna"
+                "📖 O experiență de citire elegantă, lasă povestea să curgă încet în inima ta",
+                "🎀 Un mediu de citire pur, fără pop-up-uri, doar cărți grozave pentru tine",
+                "🌺 Listă de cărți personalizată, păstrează-ți lista pentru totdeauna"
             ],
             "minimal": [
-                "📚 Lectură mai lină, actualizări mai rapide, toate în aplicație pentru tine",
-                "🦋 Interfață curată, lasă cititul să revină la pur",
-                "⭐ Marcat una cu un clic, citire offline, trăiește fiecare carte bună"
+                "📚 Citire mai fluidă, actualizări mai rapide, totul în aplicație pentru tine",
+                "🦋 Interfață curată, lasă citirea să revină la puritate",
+                "⭐ Marcaj cu un click, citire offline, nu dezamăgi nicio carte bună"
             ]
         }
     },
     "footer": {
         "siteName": "NovelMax",
-        "appDescription": "Citiți mii de romane oricând, oriunde. Descoperiți următoarea voastră poveste preferată astăzi.",
-        "downloadApp": "Descarcă aplicația",
+        "appDescription": "Citește mii de romane oricând, oriunde. Descoperă următoarea ta poveste preferată astăzi.",
+        "downloadApp": "Descarcă Aplicația",
         "downloadIOS": "Descarcă pentru iOS",
         "downloadAndroid": "Descarcă pentru Android",
-        "aboutUs": "Despre noi",
+        "aboutUs": "Despre Noi",
         "contactUs": "Contactează-ne",
-        "privacyPolicy": "Politica de confidențialitate",
-        "termsOfService": "Termenii serviciului",
-        "copyright": "© {{year}} NovelMax. Toate drepturile rezervate."
+        "privacyPolicy": "Politica de Confidențialitate",
+        "termsOfService": "Termeni de Utilizare",
+        "copyright": "© {{year}} {{appName}}. Toate drepturile rezervate."
+    },
+    "promoBanner": {
+        "message": "Nu ți-ai găsit cartea? Explorează toate cărțile gratuit",
+        "open": "Deschide",
+        "close": "Închide"
     }
 }

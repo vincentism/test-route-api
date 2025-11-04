@@ -51,11 +51,11 @@ export function useReadingSettings() {
         };
         root.style.setProperty('--reader-font-weight', fontWeightMap[settings.fontWeight]);
 
-        // theme colors - 自适应文字颜色
+        // theme colors - 优化背景色搭配，更舒适的阅读体验
         const themeToColors: Record<ReaderTheme, { bg: string; fg: string; cardBg: string; border: string }> = {
             light: { bg: '#FFFFFF', fg: '#1a1a1a', cardBg: '#f8f8f8', border: '#e5e5e5' },
-            green: { bg: '#DEEDD6', fg: '#1a3a1a', cardBg: '#d0e0c8', border: '#c0d5b8' },
-            brown: { bg: '#D9B887', fg: '#2b1f15', cardBg: '#d0ab75', border: '#c69d65' },
+            green: { bg: '#F0F8E8', fg: '#2d4a2d', cardBg: '#e8f4e0', border: '#d0e8c8' },
+            brown: { bg: '#F5F1E8', fg: '#4a3728', cardBg: '#f0ebe0', border: '#e8ddd0' },
             dark: { bg: '#000000', fg: '#e5e5e5', cardBg: '#1a1a1a', border: '#333333' }
         };
         const { bg, fg, cardBg, border } = themeToColors[settings.theme];

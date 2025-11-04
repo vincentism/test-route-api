@@ -7,6 +7,7 @@ import Link from 'next/link';
 import { useState } from 'react';
 import MobileLanguageDrawer from './MobileLanguageModal';
 import { useAppDownload } from '@/hooks/useAppDownload';
+import { useTranslation } from '@/hooks/useTranslation';
 
 interface MobileHeaderProps {
     config?: ConfigData | null;
@@ -22,10 +23,11 @@ interface MobileHeaderProps {
 /**
  * 移动端头部组件
  */
-export default function MobileHeader({ config, locale, platformConfig, novelData }: MobileHeaderProps) {
+export default function MobileHeader({ config, locale, platformConfig, novelData, dictionary }: MobileHeaderProps) {
     // 使用小说的 code 作为 sourceCode，当前的 locale 作为 lang
     const { handleDownload } = useAppDownload(novelData?.code, locale);
     const [isLanguageDrawerOpen, setIsLanguageDrawerOpen] = useState(false);
+    const { t } = useTranslation({ dictionary });
 
     return (
         <>
@@ -38,11 +40,11 @@ export default function MobileHeader({ config, locale, platformConfig, novelData
 
                         <div className='flex flex-col leading-[1] ml-[1.2rem] '>
                             <h1 className='text-[1.5rem] font-bold text-white'>{platformConfig.appName}</h1>
-                            <span className='text-[1.3rem] text-white mt-[0.5rem] inline-block'>Download the book for free</span>
+                            <span className='text-[1.3rem] text-white mt-[0.5rem] inline-block'>{t('site.tagline')}</span>
                         </div>
                     </div>
                     <button onClick={handleDownload} className='h-[3.2rem] leading-[3.2rem] px-[1.4rem] bg-[var(--color-primary-hover)] rounded-[1.6rem] hover:bg-[var(--color-primary-dark)] transition-colors'>
-                        <span className='text-[1.4rem] font-bold text-white'>Download</span>
+                        <span className='text-[1.4rem] font-bold text-white'>{t('site.download')}</span>
                     </button>
                 </div>
 {/* 

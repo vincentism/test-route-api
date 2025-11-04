@@ -23,7 +23,7 @@ export interface NovelDetailPageProps {
  */
 export default function NovelDetailPage({ deviceType, novel, chapters, locale, novelId, firstChapter, platformConfig, dictionary }: NovelDetailPageProps) {
   if (deviceType === 'mobile') {
-    return <MobileNovelDetail novel={novel} chapters={chapters} locale={locale} novelId={novelId} firstChapter={firstChapter} dictionary={dictionary} />;
+    return <MobileNovelDetail novel={novel} chapters={chapters} locale={locale} novelId={novelId} firstChapter={firstChapter}  dictionary={dictionary} />;
   }
 
   return <DesktopNovelDetail novel={novel} chapters={chapters} locale={locale} novelId={novelId} firstChapter={firstChapter} platformConfig={platformConfig} dictionary={dictionary} />;

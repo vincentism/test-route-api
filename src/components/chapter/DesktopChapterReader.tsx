@@ -5,11 +5,12 @@ import Link from 'next/link';
 import { useState } from 'react';
 import Icon from '../common/Icon';
 import ImageWithFallback from '../common/ImageWithFallback';
-import QRCode from '../common/QRCode';
 import ChapterListDrawer from './drawers/ChapterListDrawer';
 import ReadingSettingsDrawer from './drawers/ReadingSettingsDrawer';
 import RelatedNovelsDrawer from './drawers/RelatedNovelsDrawer';
 import Footer from '../layout/Footer';
+import { formatDateTime } from '@/lib/date-formatter';
+import { useTranslation } from '@/hooks/useTranslation';
 
 interface DesktopChapterReaderProps {
     novel: NovelItem;
@@ -35,47 +36,79 @@ export default function DesktopChapterReader({
     dictionary,
 }: DesktopChapterReaderProps) {
     const [activeDrawer, setActiveDrawer] = useState<'chapterList' | 'settings' | 'related' | 'share' | null>(null);
+    const { t } = useTranslation({ dictionary });
 
     // 找到当前章节的索引
     const currentChapterIndex = chapterList?.list?.findIndex(c => c.id === chapter.id);
     const prevChapter = currentChapterIndex > 0 ? chapterList?.list?.[currentChapterIndex - 1] : null;
     const nextChapter = currentChapterIndex < (chapterList?.list?.length || 0) - 1 ? chapterList?.list?.[currentChapterIndex + 1] : null;
 
-    // 格式化时间
+    // 格式化时间 - 使用多语言格式化
     const formatTime = (timestamp: number) => {
-        const date = new Date(timestamp);
-        return date.toLocaleString('en-US', {
-            year: 'numeric',
-            month: '2-digit',
-            day: '2-digit',
-            hour: '2-digit',
-            minute: '2-digit',
-            second: '2-digit'
-        });
+        return formatDateTime(timestamp, locale);
     };
 
     return (
-        <div className="h-screen  pt-[64px]">
+        <div className="h-screen pt-[64px]">
             <div className="flex reader-surface">
                 {/* 左侧分享区域 */}
-                <div className="w-20 reader-surface border-r border-gray-200 flex flex-col items-center py-8 relative">
+                <div className="w-20 reader-surface border-r border-[var(--reader-border)] flex flex-col items-center py-8 relative">
                     <div className="space-y-6 sticky top-[71px] pt-6">
                         <div className="text-center">
-                            <div className="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center mb-2">
+                            <button
+                                onClick={() => {
+                                    const url = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}`;
+                                    window.open(url, '_blank', 'width=600,height=400');
+                                }}
+                                className="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center mb-2 cursor-pointer hover:bg-blue-700 transition-colors"
+                                title="Share on Facebook"
+                            >
                                 <Icon name="facebook" size={20} color="white" />
-                            </div>
-                            <div className="w-10 h-10 bg-black rounded-full flex items-center justify-center mb-2">
-                                <Icon name="twitter" size={20} color="white" />
-                            </div>
-                            <div className="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center mb-2">
+                            </button>
+                            <button
+                                onClick={() => {
+                                    const url = `https://twitter.com/intent/tweet?url=${encodeURIComponent(window.location.href)}&text=${encodeURIComponent(`${novel.title} - ${chapter.title}`)}`;
+                                    window.open(url, '_blank', 'width=600,height=400');
+                                }}
+                                className="w-10 h-10 bg-gray-900 text-white rounded-full flex items-center justify-center mb-2 cursor-pointer hover:bg-gray-800 transition-colors"
+                                title="Share on X (Twitter)"
+                            >
+                              <span className="text-sm font-bold">X</span>
+                            </button>
+                            <button
+                                onClick={() => {
+                                    const url = `https://wa.me/?text=${encodeURIComponent(`${novel.title} - ${chapter.title} ${window.location.href}`)}`;
+                                    window.open(url, '_blank');
+                                }}
+                                className="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center mb-2 cursor-pointer hover:bg-green-600 transition-colors"
+                                title="Share on WhatsApp"
+                            >
                                 <Icon name="whatsapp" size={20} color="white" />
-                            </div>
-                            <div className="w-10 h-10 bg-orange-500 rounded-full flex items-center justify-center mb-2">
+                            </button>
+                            <button
+                                onClick={() => {
+                                    const url = `https://reddit.com/submit?url=${encodeURIComponent(window.location.href)}&title=${encodeURIComponent(`${novel.title} - ${chapter.title}`)}`;
+                                    window.open(url, '_blank', 'width=600,height=400');
+                                }}
+                                className="w-10 h-10 bg-orange-500 rounded-full flex items-center justify-center mb-2 cursor-pointer hover:bg-orange-600 transition-colors"
+                                title="Share on Reddit"
+                            >
                                 <Icon name="reddit" size={20} color="white" />
-                            </div>
-                            <div className="w-10 h-10 bg-gray-500 rounded-full flex items-center justify-center">
+                            </button>
+                            <button
+                                onClick={async () => {
+                                    try {
+                                        await navigator.clipboard.writeText(window.location.href);
+                                        // 可以添加一个临时提示
+                                    } catch (err) {
+                                        console.error('Failed to copy: ', err);
+                                    }
+                                }}
+                                className="w-10 h-10 bg-gray-500 rounded-full flex items-center justify-center cursor-pointer hover:bg-gray-600 transition-colors"
+                                title="Copy Link"
+                            >
                                 <Icon name="copy" size={20} color="white" />
-                            </div>
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -84,22 +117,20 @@ export default function DesktopChapterReader({
                 <div className="flex-1 max-w-4xl mx-auto px-8 py-8">
                     {/* 面包屑导航 */}
                     <div className="mb-6">
-                        <nav className="text-sm text-gray-600">
-                            <Link href={`/${locale}`} className="hover:text-pink-600">Home</Link>
+                        <nav className="text-sm opacity-70">
+                            <Link href={`/${locale}`} className="hover:text-[var(--color-primary)] transition-colors">{t('navigation.home')}</Link>
                             <span className="mx-2">/</span>
-                            <span className="text-gray-400">Werewolf</span>
-                            <span className="mx-2">/</span>
-                            <Link href={`/${locale}/novel/${novelId}`} className="hover:text-pink-600">
+                            <Link href={`/${locale}/novel/${novelId}`} className="hover:text-[var(--color-primary)] transition-colors">
                                 {novel.title}
                             </Link>
                             <span className="mx-2">/</span>
-                            <span className="text-gray-900 font-medium">{chapter.title}</span>
+                            <span className="font-medium opacity-100">{chapter.title}</span>
                         </nav>
                     </div>
 
                     {/* 小说封面和基本信息 */}
                     <div className="flex gap-8 mb-8">
-                        <div className="w-48 h-64 bg-gray-200 rounded-lg flex-shrink-0">
+                        <div className="w-48 h-64 bg-[var(--reader-card-bg)] rounded-lg flex-shrink-0 border border-[var(--reader-border)]">
                             <ImageWithFallback
                                 width={192}
                                 height={256}
@@ -109,125 +140,224 @@ export default function DesktopChapterReader({
                             />
                         </div>
                         <div className="flex-1">
-                            <h1 className="text-3xl font-bold text-gray-900 mb-2">{novel.title}</h1>
-                            <p className="text-lg text-gray-600 mb-4">Author: {novel.author}</p>
-                            <div className="text-2xl font-bold text-gray-900 mb-4">{chapter.title}</div>
-                            <div className="text-sm text-gray-500">
-                                <div>Author: {novel.author}</div>
+                            <h1 className="text-3xl font-bold mb-2">{novel.title}</h1>
+                            <p className="text-lg opacity-80 mb-4">{t('novel.author')}: {novel.author}</p>
+                            <div className="text-2xl font-bold mb-4">{chapter.title}</div>
+                            <div className="text-sm opacity-60">
+                                <div>{t('novel.author')}: {novel.author}</div>
                                 <div>{formatTime(novel.lastChapterUpdateTime)}</div>
                             </div>
                         </div>
                     </div>
 
                     {/* 章节内容 */}
-                    <div className="prose prose-lg max-w-none mb-8">
-                        <div className="reader-content whitespace-pre-wrap">
-                            {chapter.content || '章节内容加载中...'}
+                    <article className="prose prose-lg max-w-none mb-8">
+                        <div className="reader-surface rounded-xl border border-[var(--reader-border)] p-8 shadow-sm hover:shadow-md transition-all duration-300">
+                            <div className="reader-content whitespace-pre-wrap leading-relaxed">
+                                {chapter.content || ''}
+                            </div>
                         </div>
-                    </div>
+                    </article>
 
                     {/* 章节导航按钮 */}
-                    <div className="flex justify-center gap-4 mb-8">
+                    <nav className="flex justify-center gap-4 mb-8" aria-label={t('reader.chapterNavigation')}>
                         {prevChapter ? (
                             <Link
                                 href={`/${locale}/novel/${novelId}/${prevChapter.title.replaceAll(' ', '-')}_${prevChapter.id}`}
-                                className="px-6 py-3 bg-pink-100 text-[var(--color-primary)] rounded-lg font-semibold hover:bg-[var(--color-primary-light)] transition-colors"
+                                className="group relative px-8 py-4 bg-gradient-to-r from-slate-50 to-white border-2 border-slate-200 text-slate-700 rounded-xl font-semibold hover:border-[var(--color-primary)]/40 hover:shadow-lg hover:shadow-[var(--color-primary)]/10 hover:-translate-y-0.5 transition-all duration-300 ease-out"
+                                aria-label={`${t('reader.prevChapter')}: ${prevChapter.title}`}
                             >
-                                ◄ Previous Chapter
+                                <div className="flex items-center gap-2">
+                                    <svg className="w-4 h-4 transition-transform group-hover:-translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+                                    </svg>
+                                    <span>{t('reader.prevChapter')}</span>
+                                </div>
                             </Link>
                         ) : (
-                            <div className="px-6 py-3 bg-gray-100 text-gray-400 rounded-lg font-semibold">
-                                ◄ Previous Chapter
+                            <div className="px-8 py-4 bg-slate-100 text-slate-400 rounded-xl font-semibold border-2 border-slate-200">
+                                <div className="flex items-center gap-2">
+                                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+                                    </svg>
+                                    <span>{t('reader.prevChapter')}</span>
+                                </div>
                             </div>
                         )}
 
                         {nextChapter ? (
                             <Link
                                 href={`/${locale}/novel/${novelId}/${nextChapter.title.replaceAll(' ', '-')}_${nextChapter.id}`}
-                                className="px-6 py-3 bg-[var(--color-primary)] text-white rounded-lg font-semibold hover:bg-[var(--color-primary-light)] transition-colors"
+                                className="group relative px-8 py-4 bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-primary-light)] text-white rounded-xl font-semibold hover:shadow-lg hover:shadow-[var(--color-primary)]/30 hover:-translate-y-0.5 transition-all duration-300 ease-out"
+                                aria-label={`${t('reader.nextChapter')}: ${nextChapter.title}`}
                             >
-                                Next Chapter ▸
+                                <div className="flex items-center gap-2">
+                                    <span>{t('reader.nextChapter')}</span>
+                                    <svg className="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                                    </svg>
+                                </div>
                             </Link>
                         ) : (
-                            <div className="px-6 py-3 bg-gray-100 text-gray-400 rounded-lg font-semibold">
-                                Next Chapter ▸
+                            <div className="px-8 py-4 bg-slate-100 text-slate-400 rounded-xl font-semibold border-2 border-slate-200">
+                                <div className="flex items-center gap-2">
+                                    <span>{t('reader.nextChapter')}</span>
+                                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                                    </svg>
+                                </div>
                             </div>
                         )}
-                    </div>
+                    </nav>
 
                     {/* 最新章节预览 */}
-                    <div className="reader-surface rounded-xl border border-gray-200 p-6 mb-8">
-                        <h2 className="text-2xl font-bold mb-6 text-gray-900 flex items-center gap-2">
-                            <div className="w-1 h-6 bg-[var(--color-primary)] rounded-full"></div>
-                            Latest chapter
-                        </h2>
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            {chapterList.list.slice(0, 6).map((chapterItem) => (
-                                <Link
-                                    key={chapterItem.id}
-                                    href={`/${locale}/novel/${novelId}/${chapterItem.title.replaceAll(' ', '-')}_${chapterItem.id}`}
-                                    className="group p-4 border border-gray-200 rounded-lg hover:border-pink-300 hover:bg-pink-50 transition-all duration-200"
-                                >
-                                    <div className="flex justify-between items-start mb-2">
-                                        <h3 className="text-[var(--color-primary)] font-semibold text-sm group-hover:text-[var(--color-primary-light)] transition-colors">
-                                            {novel.title}
-                                        </h3>
-                                        <span className="text-xs text-gray-500">
-                                            <Icon name="clock" size={12} className="inline mr-1" />
-                                            {formatTime(novel.lastChapterUpdateTime)}
-                                        </span>
-                                    </div>
-                                    <div className="text-gray-900 font-medium mb-2 group-hover:text-[var(--color-primary)] transition-colors">
-                                        Chapter {chapterItem.chapterNum}
-                                    </div>
-                                    <p className="text-sm text-gray-600 line-clamp-2">
-                                        {chapterItem.title}
-                                    </p>
-                                </Link>
+                    <section className="reader-surface rounded-xl border border-[var(--reader-border)] p-8 shadow-sm hover:shadow-md transition-shadow duration-300 mb-8">
+                        <header className="mb-6">
+                            <h2 className="text-2xl font-bold flex items-center gap-3">
+                                <div className="w-1 h-6 bg-gradient-to-b from-[var(--color-primary)] to-[var(--color-primary-light)] rounded-full"></div>
+                                <span>{t('novel.latestChapter')}</span>
+                            </h2>
+                            <p className="opacity-70 text-sm mt-2 ml-4">
+                                {t('novel.totalChaptersTitle')}: {chapterList.list.length}
+                            </p>
+                        </header>
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                            {chapterList.list.slice(0, 6).map((chapterItem, index) => (
+                                <article key={chapterItem.id} className="group">
+                                    <Link
+                                        href={`/${locale}/novel/${novelId}/${chapterItem.title.replaceAll(' ', '-')}_${chapterItem.id}`}
+                                        className="block relative reader-surface rounded-lg p-4 border border-[var(--reader-border)] hover:border-[var(--color-primary)]/40 transition-all duration-300 ease-out hover:shadow-md hover:shadow-[var(--color-primary)]/10 hover:-translate-y-0.5"
+                                        aria-label={`${t('novel.readChapter')} ${chapterItem.chapterNum}: ${chapterItem.title}`}
+                                        style={{
+                                            animationDelay: `${index * 100}ms`,
+                                            animation: 'fadeInUp 0.4s ease-out forwards'
+                                        }}
+                                    >
+                                        {/* 章节编号装饰 */}
+                                        <div className="absolute top-3 right-3 w-6 h-6 bg-[var(--color-primary)]/10 rounded-full flex items-center justify-center text-xs font-semibold text-[var(--color-primary)] group-hover:bg-[var(--color-primary)]/20 transition-all duration-300">
+                                            {chapterItem.chapterNum}
+                                        </div>
+                                        
+                                        <div className="pr-8">
+                                            {/* 小说标题 */}
+                                            <div className="mb-2">
+                                                <h3 className="text-[var(--color-primary)] font-medium text-xs group-hover:text-[var(--color-primary-dark)] transition-colors line-clamp-1">
+                                                    {novel.title}
+                                                </h3>
+                                            </div>
+                                            
+                                            {/* 章节标题 */}
+                                            <h4 className="font-semibold text-sm mb-2 group-hover:text-[var(--color-primary-dark)] transition-colors line-clamp-2 leading-tight">
+                                                {chapterItem.title}
+                                            </h4>
+                                            
+                                            {/* 更新时间 */}
+                                            <div className="flex items-center gap-1.5 text-xs opacity-60 group-hover:opacity-80 transition-all">
+                                                <Icon name="clock" size={10} className="opacity-60" />
+                                                <time dateTime={new Date(Number(novel.lastChapterUpdateTime)).toISOString()}>
+                                                    {formatTime(novel.lastChapterUpdateTime)}
+                                                </time>
+                                            </div>
+                                            
+                                            {/* 悬浮时显示的装饰线 */}
+                                            <div className="w-0 h-0.5 bg-[var(--color-primary)] rounded-full mt-3 transition-all duration-300 group-hover:w-12"></div>
+                                        </div>
+                                        
+                                        {/* 悬浮时的箭头图标 */}
+                                        <div className="absolute bottom-3 right-3 w-5 h-5 bg-white/90 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-x-1 group-hover:translate-x-0 shadow-sm">
+                                            <svg className="w-2.5 h-2.5 text-[var(--color-primary)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                                            </svg>
+                                        </div>
+                                    </Link>
+                                </article>
                             ))}
                         </div>
-                        <div className="text-center mt-6">
-                            <button className="bg-[var(--color-primary)] text-white px-6 py-3 rounded-lg font-semibold hover:bg-[var(--color-primary-light)] transition-colors">
-                                More Chapters
+                        <div className="text-center mt-8">
+                            <button className="group relative bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-primary-light)] text-white px-8 py-3 rounded-xl font-semibold hover:shadow-lg hover:shadow-[var(--color-primary)]/30 hover:scale-105 transition-all duration-300 ease-out">
+                                <div className="flex items-center gap-2">
+                                    <span>{t('novel.moreChapters')}</span>
+                                    <svg className="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                                    </svg>
+                                </div>
                             </button>
                         </div>
-                    </div>
+                    </section>
 
                     {/* 推荐小说 */}
-                    <div className="reader-surface rounded-xl border border-gray-200 p-6">
-                        <h2 className="text-2xl font-bold mb-6 text-gray-900 flex items-center gap-2">
-                            <div className="w-1 h-6 bg-[var(--color-primary)] rounded-full"></div>
-                            You may also like
-                        </h2>
+                    <section className="reader-surface rounded-xl border border-[var(--reader-border)] p-8 shadow-sm hover:shadow-md transition-shadow duration-300">
+                        <header className="mb-6">
+                            <h2 className="text-2xl font-bold flex items-center gap-3">
+                                <div className="w-1 h-6 bg-gradient-to-b from-[var(--color-primary)] to-[var(--color-primary-light)] rounded-full"></div>
+                                <span>{t('reader.youMayAlsoLike')}</span>
+                            </h2>
+                            <p className="opacity-70 text-sm mt-2 ml-4">
+                                {t('reader.discoverMore')}
+                            </p>
+                        </header>
                         <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-                            {novel.relatedNovelList?.slice(0, 8).map((relatedNovel) => (
-                                <Link
-                                    key={relatedNovel.id}
-                                    href={`/${locale}/novel/${relatedNovel.code}_${relatedNovel.id}`}
-                                    className="group"
-                                >
-                                    <div className="w-full h-48 bg-gray-200 rounded-lg mb-3 overflow-hidden">
-                                        <ImageWithFallback
-                                            width={192}
-                                            height={256}
-                                            src={relatedNovel.cover}
-                                            alt={relatedNovel.title}
-                                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                                        />
-                                    </div>
-                                    <h3 className="text-sm font-semibold text-gray-900 group-hover:text-[var(--color-primary)] transition-colors line-clamp-2 mb-1">
-                                        {relatedNovel.title}
-                                    </h3>
-                                    <p className="text-xs text-gray-500 mb-1">Author Name</p>
-                                    <p className="text-xs text-gray-400">603.8K views</p>
-                                </Link>
+                            {novel.relatedNovelList?.slice(0, 8).map((relatedNovel, index) => (
+                                <article key={relatedNovel.id} className="group">
+                                    <Link
+                                        href={`/${locale}/novel/${relatedNovel.code}_${relatedNovel.id}`}
+                                        className="block"
+                                        style={{
+                                            animationDelay: `${index * 150}ms`,
+                                            animation: 'fadeInUp 0.5s ease-out forwards'
+                                        }}
+                                    >
+                                        <div className="relative reader-surface rounded-xl p-4 border border-[var(--reader-border)] hover:border-[var(--color-primary)]/40 transition-all duration-300 ease-out hover:shadow-lg hover:shadow-[var(--color-primary)]/10 hover:-translate-y-1">
+                                            {/* 封面图片 */}
+                                            <div className="w-full h-40 bg-[var(--reader-card-bg)] rounded-lg mb-3 overflow-hidden border border-[var(--reader-border)]">
+                                                <ImageWithFallback
+                                                    width={160}
+                                                    height={200}
+                                                    src={relatedNovel.cover}
+                                                    alt={relatedNovel.title}
+                                                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                                                />
+                                            </div>
+                                            
+                                            {/* 内容信息 */}
+                                            <div className="space-y-2">
+                                                <h3 className="text-sm font-semibold group-hover:text-[var(--color-primary-dark)] transition-colors line-clamp-2 leading-tight">
+                                                    {relatedNovel.title}
+                                                </h3>
+                                                
+                                                <div className="flex items-center justify-between text-xs opacity-60">
+                                                    <span className="flex items-center gap-1">
+                                                        <Icon name="read" size={10} className="opacity-60" />
+                                                        <span>603.8K</span>
+                                                    </span>
+                                                    <div className="flex items-center gap-1">
+                                                        <Icon name="heart" size={10} className="text-[var(--color-primary)] opacity-60" />
+                                                        <span>4.9</span>
+                                                    </div>
+                                                </div>
+                                                
+                                                {/* 标签 */}
+                                                {relatedNovel.tagList && relatedNovel.tagList.length > 0 && (
+                                                    <div className="flex flex-wrap gap-1 mt-2">
+                                                        <span className="px-2 py-1 bg-[var(--color-primary)]/10 text-[var(--color-primary-dark)] rounded-full text-xs font-medium">
+                                                            {relatedNovel.tagList[0]?.name || 'Romance'}
+                                                        </span>
+                                                    </div>
+                                                )}
+                                            </div>
+                                            
+                                            {/* 悬浮时的装饰效果 */}
+                                            <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-primary)]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-xl pointer-events-none"></div>
+                                        </div>
+                                    </Link>
+                                </article>
                             ))}
                         </div>
-                    </div>
+                    </section>
                 </div>
 
                 {/* 右侧工具栏 */}
-                <div className="w-16 bg-gray-800 flex flex-col items-center relative">
+                <div className="w-16 bg-slate-800 flex flex-col items-center relative">
                     <div className="space-y-6 sticky top-[71px] pt-6">
                         {/* 目录列表按钮 */}
                         <button
@@ -300,6 +430,7 @@ export default function DesktopChapterReader({
                 deviceType="desktop" 
                 dictionary={dictionary!} 
                 locale={locale}
+                platformConfig={platformConfig!}
             />
         </div>
     );

@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "../styles/reader-animations.css";
 
 :root {
   --background: #ffffff;
@@ -9,6 +10,11 @@
   --color-primary-light: #8454FD;
   --color-primary-dark: #A637D9;
   --color-primary-hover: #B541E6;
+  
+  /* 渐变色系统 - 三色渐变（基于主题色） */
+  --color-gradient-start: #C74AFC;    /* 主题色紫 */
+  --color-gradient-mid: #8454FD;      /* 主题色浅紫 */
+  --color-gradient-end: #6366f1;      /* 靛蓝色补充 */
 }
 
 @theme inline {
@@ -22,7 +28,11 @@
   --color-primary-light: var(--color-primary-light);
   --color-primary-dark: var(--color-primary-dark);
   --color-primary-hover: var(--color-primary-hover);
+  --color-gradient-start: var(--color-gradient-start);
+  --color-gradient-mid: var(--color-gradient-mid);
+  --color-gradient-end: var(--color-gradient-end);
 }
+
 
 @media (prefers-color-scheme: dark) {
   :root {
@@ -252,6 +262,16 @@ html[dir="rtl"] body {
   background: transparent;
 }
 
+/* 隐藏滚动条但保持功能 */
+.scrollbar-hide {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;  /* Chrome, Safari, Opera */
+}
+
 /* 渐入动画 */
 @keyframes fadeInUp {
   from {
@@ -305,4 +325,113 @@ html[dir="rtl"] body {
   100% {
     transform: scale(1);
   }
+}
+
+/* 现代化首页动画 */
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease-out forwards;
+  opacity: 0;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s ease-out forwards;
+  opacity: 0;
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.5s ease-out forwards;
+}
+
+/* 交错动画延迟 */
+.animate-delay-100 { animation-delay: 100ms; }
+.animate-delay-200 { animation-delay: 200ms; }
+.animate-delay-300 { animation-delay: 300ms; }
+.animate-delay-400 { animation-delay: 400ms; }
+.animate-delay-500 { animation-delay: 500ms; }
+
+/* 现代化卡片悬停效果 */
+.modern-card-hover {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.modern-card-hover::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.modern-card-hover:hover::before {
+  opacity: 1;
+}
+
+.modern-card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+/* 毛玻璃效果 */
+.glass-effect {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* 渐变文字效果 */
+.gradient-text {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* 现代化按钮效果 */
+.modern-button {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.modern-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.6s ease;
+}
+
+.modern-button:hover::before {
+  left: 100%;
+}
+
+.modern-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* 页面加载动画 */
+@keyframes pageLoad {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-load {
+  animation: pageLoad 0.8s ease-out forwards;
 }
