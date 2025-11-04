@@ -58,22 +58,20 @@ export default function DesktopNovelDetail({
           <div className="relative bg-white/95 backdrop-blur-sm rounded-xl border border-slate-200/60 p-1 shadow-sm">
             <div className="flex relative">
               {/* 活动标签背景 */}
-              <div 
-                className={`absolute top-0.5 bottom-0.5 bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-primary-light)] rounded-lg shadow-sm transition-all duration-300 ease-out ${
-                  activeTab === 'overview' ? 'left-0.5 w-[calc(50%-0.125rem)]' : 'left-1/2 w-[calc(50%-0.125rem)]'
-                }`}
+              <div
+                className={`absolute top-0.5 bottom-0.5 bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-primary-light)] rounded-lg shadow-sm transition-all duration-300 ease-out ${activeTab === 'overview' ? 'left-0.5 w-[calc(50%-0.125rem)]' : 'left-1/2 w-[calc(50%-0.125rem)]'
+                  }`}
               />
-              
+
               <button
                 onClick={() => setActiveTab('overview')}
                 role="tab"
                 aria-selected={activeTab === 'overview'}
                 aria-controls="overview-panel"
-                className={`relative z-10 px-6 py-2.5 text-sm font-medium rounded-lg transition-all duration-300 ${
-                  activeTab === 'overview'
-                    ? 'text-white'
-                    : 'text-slate-600 hover:text-slate-900'
-                }`}
+                className={`relative z-10 px-6 py-2.5 text-sm font-medium rounded-lg transition-all duration-300 ${activeTab === 'overview'
+                  ? 'text-white'
+                  : 'text-slate-600 hover:text-slate-900'
+                  }`}
               >
                 {t('novel.overview')}
               </button>
@@ -82,21 +80,20 @@ export default function DesktopNovelDetail({
                 role="tab"
                 aria-selected={activeTab === 'catalog'}
                 aria-controls="catalog-panel"
-                className={`relative z-10 px-6 py-2.5 text-sm font-medium rounded-lg transition-all duration-300 ${
-                  activeTab === 'catalog'
-                    ? 'text-white'
-                    : 'text-slate-600 hover:text-slate-900'
-                }`}
+                className={`relative z-10 px-6 py-2.5 text-sm font-medium rounded-lg transition-all duration-300 ${activeTab === 'catalog'
+                  ? 'text-white'
+                  : 'text-slate-600 hover:text-slate-900'
+                  }`}
               >
                 {t('novel.catalog')}
               </button>
             </div>
           </div>
-          
+
           {/* 扫码阅读按钮 - 更紧凑的设计 */}
-          <button 
-            onClick={() => triggerAppDownloadExpand()} 
-            className="group relative bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-primary-light)] text-white px-5 py-2.5 rounded-xl text-sm font-medium shadow-md hover:shadow-lg hover:scale-105 transition-all duration-300 ease-out"
+          <button
+            onClick={() => triggerAppDownloadExpand()}
+            className="group cursor-pointer relative bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-primary-light)] text-white px-5 py-2.5 rounded-xl text-sm font-medium shadow-md hover:shadow-lg hover:scale-105 transition-all duration-300 ease-out"
             aria-label={t('novel.scanCodeToRead')}
           >
             <div className="flex items-center gap-2">
@@ -113,31 +110,37 @@ export default function DesktopNovelDetail({
           <div id="overview-panel" role="tabpanel" aria-labelledby="overview-tab" className="space-y-8">
             {/* 简介区域 - 更紧凑的现代化卡片设计 */}
             <section className="bg-white/95 backdrop-blur-sm rounded-xl border border-slate-200/60 p-6 shadow-sm hover:shadow-md transition-shadow duration-300">
-              <header className="mb-4">
-                <h2 className="text-xl font-semibold text-slate-900 flex items-center gap-2">
-                  <div className="w-1 h-5 bg-gradient-to-b from-[var(--color-primary)] to-[var(--color-primary-light)] rounded-full"></div>
-                  <span>{t('novel.synopsis')}</span>
+
+              <header className="mb-8">
+                <h2
+                  id="related-novels-heading"
+                  className="text-2xl font-bold text-gray-900 flex items-center gap-3 relative"
+                >
+                  <div className="flex items-center gap-2">
+                    <div className="w-1.5 h-6 bg-gradient-to-b from-[var(--color-primary)] to-[var(--color-primary-light)] rounded-full shadow-sm"></div>
+                    <div className="w-1 h-4 bg-gradient-to-b from-[var(--color-primary-light)] to-[var(--color-primary-dark)] rounded-full opacity-60"></div>
+                  </div>
+                  <span className="bg-gradient-to-r from-gray-900 to-gray-700 bg-clip-text text-transparent">
+                    {t('novel.synopsis')}
+                  </span>
+                  <div className="absolute -bottom-2 left-8 w-12 h-0.5 bg-gradient-to-r from-purple-600 to-pink-600 rounded-full opacity-60"></div>
                 </h2>
               </header>
-              
+
               <div className="relative">
-                <div className={`transition-all duration-500 ease-out ${
-                  isSummaryExpanded ? 'max-h-none' : 'max-h-20 overflow-hidden'
-                }`}>
-                  <p className="text-slate-700 leading-relaxed text-sm">
+                <div className={`transition-all duration-500 ease-out ${isSummaryExpanded ? '' : 'line-clamp-3'
+                  }`}>
+                  <p className="text-slate-700 leading-relaxed  whitespace-pre-wrap">
                     {novel.summary}
                   </p>
                 </div>
-                
-                {/* 渐变遮罩效果 */}
-                {!isSummaryExpanded && novel.summary.length > 200 && (
-                  <div className="absolute bottom-0 left-0 right-0 h-8 bg-gradient-to-t from-white to-transparent pointer-events-none"></div>
-                )}
-                
+
+
+
                 {novel.summary.length > 200 && (
                   <button
                     onClick={() => setIsSummaryExpanded(!isSummaryExpanded)}
-                    className="group mt-3 inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-50 hover:bg-slate-100 text-slate-600 hover:text-[var(--color-primary)] text-sm font-medium rounded-lg border border-slate-200 hover:border-[var(--color-primary)]/30 transition-all duration-300"
+                    className="group mt-6 inline-flex items-center gap-2 px-4 py-2 bg-[var(--color-primary)]/5 hover:bg-[var(--color-primary)]/10 text-[var(--color-primary)] hover:text-[var(--color-primary-dark)] font-semibold rounded-xl border border-[var(--color-primary)]/20 hover:border-[var(--color-primary)]/30 transition-all duration-300 hover:shadow-md hover:shadow-[var(--color-primary)]/10"
                     aria-expanded={isSummaryExpanded}
                     aria-controls="novel-summary"
                   >
@@ -171,16 +174,26 @@ export default function DesktopNovelDetail({
         ) : (
           /* 目录 - 更紧凑的现代化章节列表设计 */
           <div id="catalog-panel" role="tabpanel" aria-labelledby="catalog-tab" className="bg-white/95 backdrop-blur-sm rounded-xl border border-slate-200/60 p-6 shadow-sm">
-            <header className="mb-6">
-              <h2 className="text-xl font-semibold text-slate-900 flex items-center gap-2">
-                <div className="w-1 h-5 bg-gradient-to-b from-[var(--color-primary)] to-[var(--color-primary-light)] rounded-full"></div>
-                <span>{t('novel.latestChapter')}</span>
+            <header className="mb-8">
+              <h2
+                id="related-novels-heading"
+                className="text-2xl font-bold text-gray-900 flex items-center gap-3 relative"
+              >
+                <div className="flex items-center gap-2">
+                  <div className="w-1.5 h-6 bg-gradient-to-b from-[var(--color-primary)] to-[var(--color-primary-light)] rounded-full shadow-sm"></div>
+                  <div className="w-1 h-4 bg-gradient-to-b from-[var(--color-primary-light)] to-[var(--color-primary-dark)] rounded-full opacity-60"></div>
+                </div>
+                <span className="bg-gradient-to-r from-gray-900 to-gray-700 bg-clip-text text-transparent">
+                  {t('novel.latestChapter')}
+                </span>
+                <div className="absolute -bottom-2 left-8 w-12 h-0.5 bg-gradient-to-r from-purple-600 to-pink-600 rounded-full opacity-60"></div>
               </h2>
-              <p className="text-slate-600 text-sm mt-2 ml-3">
+              <p className="text-gray-600 text-sm mt-2 ml-8">
                 {t('novel.totalChaptersTitle')}: {chapters.length}
               </p>
             </header>
-            
+
+
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {(isChapterExpanded ? chapters : chapters.slice(0, 9)).map((chapter) => (
                 <article key={chapter.id} className="group">
@@ -193,7 +206,7 @@ export default function DesktopNovelDetail({
                     <div className="absolute top-3 right-3 w-6 h-6 bg-[var(--color-primary)]/10 rounded-full flex items-center justify-center text-xs font-semibold text-[var(--color-primary)] group-hover:bg-[var(--color-primary)]/20 transition-all duration-300">
                       {chapter.chapterNum}
                     </div>
-                    
+
                     <div className="pr-8">
                       {/* 小说标题 */}
                       <div className="mb-2">
@@ -201,12 +214,12 @@ export default function DesktopNovelDetail({
                           {novel.title}
                         </h3>
                       </div>
-                      
+
                       {/* 章节标题 */}
                       <h4 className="text-slate-900 font-semibold text-sm mb-2 group-hover:text-[var(--color-primary-dark)] transition-colors line-clamp-2 leading-tight">
                         {chapter.title}
                       </h4>
-                      
+
                       {/* 更新时间 */}
                       <div className="flex items-center gap-1.5 text-xs text-slate-500 group-hover:text-slate-600 transition-colors">
                         <Icon name="clock" size={10} className="opacity-60" />
@@ -214,11 +227,11 @@ export default function DesktopNovelDetail({
                           {formatUpdateTime(novel.lastChapterUpdateTime)}
                         </time>
                       </div>
-                      
+
                       {/* 悬浮时显示的装饰线 */}
                       <div className="w-0 h-0.5 bg-[var(--color-primary)] rounded-full mt-3 transition-all duration-300 group-hover:w-12"></div>
                     </div>
-                    
+
                     {/* 悬浮时的箭头图标 */}
                     <div className="absolute bottom-3 right-3 w-5 h-5 bg-white/90 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-x-1 group-hover:translate-x-0 shadow-sm">
                       <svg className="w-2.5 h-2.5 text-[var(--color-primary)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -229,7 +242,7 @@ export default function DesktopNovelDetail({
                 </article>
               ))}
             </div>
-            
+
             {/* 展开/收起按钮 */}
             {chapters.length > 9 && (
               <div className="text-center mt-6">

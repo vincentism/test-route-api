@@ -321,7 +321,7 @@ export default function DesktopChapterReader({
                                             
                                             {/* 内容信息 */}
                                             <div className="space-y-2">
-                                                <h3 className="text-sm font-semibold group-hover:text-[var(--color-primary-dark)] transition-colors line-clamp-2 leading-tight">
+                                                <h3 className="text-sm font-semibold group-hover:text-[var(--color-primary-dark)] transition-colors line-clamp-2 h-[2.4rem] leading-[1.3]">
                                                     {relatedNovel.title}
                                                 </h3>
                                                 

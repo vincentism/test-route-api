@@ -59,7 +59,7 @@ export function formatDate(
 
   try {
     return date.toLocaleDateString(standardLocale, defaultOptions);
-  } catch (error) {
+  } catch {
     // 如果格式化失败，回退到通用格式
     console.warn(`Failed to format date with locale ${standardLocale}, using fallback`);
     return date.toLocaleDateString('en-US', defaultOptions);
@@ -93,7 +93,7 @@ export function formatDateTime(
 
   try {
     return date.toLocaleString(standardLocale, defaultOptions);
-  } catch (error) {
+  } catch {
     // 如果格式化失败，回退到通用格式
     console.warn(`Failed to format datetime with locale ${standardLocale}, using fallback`);
     return date.toLocaleString('en-US', defaultOptions);
@@ -124,7 +124,7 @@ export function formatTime(
 
   try {
     return date.toLocaleTimeString(standardLocale, defaultOptions);
-  } catch (error) {
+  } catch {
     // 如果格式化失败，回退到通用格式
     console.warn(`Failed to format time with locale ${standardLocale}, using fallback`);
     return date.toLocaleTimeString('en-US', defaultOptions);

@@ -80,8 +80,6 @@ export default function MobileHomePage({ homeData, homeList, locale, homeId, dic
         }
       })}
 
-      <span className='hidden bg-[var(--color-primary)] bg-[#F4F5F6]'></span>
-
       <PromoBanner dictionary={dictionary} />
     </div>
   );

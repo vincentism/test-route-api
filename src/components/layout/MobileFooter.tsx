@@ -21,7 +21,6 @@ export default function MobileFooter({ dictionary, iosConfig, androidConfig, loc
   const { t } = useTranslation({ dictionary });
 
   // 获取翻译文本，提供默认值
-  const siteName = t('footer.siteName') !== 'footer.siteName' ? t('footer.siteName') : 'NovelMax';
   const downloadApp = t('footer.downloadApp') !== 'footer.downloadApp' ? t('footer.downloadApp') : 'Download App';
   const downloadIOS = t('footer.downloadIOS') !== 'footer.downloadIOS' ? t('footer.downloadIOS') : 'Download for iOS';
   const downloadAndroid = t('footer.downloadAndroid') !== 'footer.downloadAndroid' ? t('footer.downloadAndroid') : 'Download for Android';

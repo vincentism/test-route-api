@@ -5,7 +5,6 @@ import { ReactNode } from 'react';
 import AppDownloadFloating from '../common/AppDownloadFloating';
 import { AppPlatform } from '@/types/api';
 import { Dictionary } from '@/lib/dictionaries';
-import Footer from './Footer';
 
 
 interface BaseLayoutProps {
@@ -39,7 +38,7 @@ export default function BaseLayout({
       
       {/* PC端显示App下载引导浮窗 */}
       {!isMobile && (
-        <AppDownloadFloating layout="minimal" locale={locale} platformConfig={platformConfig} dictionary={dictionary} />
+        <AppDownloadFloating layout="elegant" locale={locale} platformConfig={platformConfig} dictionary={dictionary} />
       )}
     </> 
   );

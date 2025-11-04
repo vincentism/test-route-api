@@ -35,18 +35,13 @@ export default function ChapterPreview({ firstChapter, novelId, locale, dictiona
                 </h2>
             </header>
             <div className="relative">
-                <div className={`prose prose-gray max-w-none transition-all duration-500 ease-out ${
-                    isExpanded ? 'max-h-none' : 'max-h-48 overflow-hidden'
-                }`}>
+                <div className={`prose prose-gray max-w-none transition-all duration-500 ease-out ${isExpanded ? '' : 'line-clamp-3'
+                  }`}>
                     <div className="whitespace-pre-wrap text-gray-700 leading-relaxed text-base">
                         {firstChapter.content}
                     </div>
                 </div>
                 
-                {/* 渐变遮罩效果 */}
-                {!isExpanded && firstChapter.content && firstChapter.content.length > 500 && (
-                    <div className="absolute bottom-0 left-0 right-0 h-12 bg-gradient-to-t from-white to-transparent pointer-events-none"></div>
-                )}
                 
                 {/* 展开/收起按钮 */}
                 {firstChapter.content && firstChapter.content.length > 500 && (
@@ -71,7 +66,7 @@ export default function ChapterPreview({ firstChapter, novelId, locale, dictiona
             <div className="flex flex-col sm:flex-row gap-4 mt-8 pt-6 border-t border-gray-200/60">
                 <Link
                     href={`/${locale}/novel/${novelId}/${firstChapter.title.replaceAll(' ', '-')}_${firstChapter.id}`}
-                    className="group relative bg-[var(--color-primary)] text-white px-8 py-4 rounded-2xl font-semibold shadow-lg shadow-[var(--color-primary)]/20 hover:shadow-xl hover:shadow-[var(--color-primary)]/30 hover:-translate-y-1 transition-all duration-300 ease-out overflow-hidden text-center"
+                    className="group relative bg-[var(--color-primary)] text-white px-8 py-3 rounded-2xl font-semibold shadow-lg shadow-[var(--color-primary)]/20 hover:shadow-xl hover:shadow-[var(--color-primary)]/30 hover:-translate-y-1 transition-all duration-300 ease-out overflow-hidden text-center"
                 >
                     <div className="absolute inset-0 bg-[var(--color-primary-hover)] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                     <div className="relative flex items-center justify-center gap-2">
@@ -81,7 +76,7 @@ export default function ChapterPreview({ firstChapter, novelId, locale, dictiona
                         <span>{t('reader.startReading')}</span>
                     </div>
                 </Link>
-                <button className="group relative bg-white border-2 border-[var(--color-primary)] text-[var(--color-primary)] px-8 py-4 rounded-2xl font-semibold hover:bg-[var(--color-primary)] hover:text-white transition-all duration-300 ease-out text-center">
+                <button className="group relative bg-white border-2 border-[var(--color-primary)] text-[var(--color-primary)] px-8 py-3 rounded-2xl font-semibold hover:bg-[var(--color-primary)] hover:text-white transition-all duration-300 ease-out text-center">
                     <div className="flex items-center justify-center gap-2">
                         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />

@@ -24,10 +24,10 @@ export function NovelCard({
     showTags = false
 }: NovelCardProps) {
     return (
-        <article className={`group relative ${className}`}>
+        <article className={`group relative h-full flex flex-col ${className}`}>
             <Link
                 href={`/${locale}/novel/${novel.title.replaceAll(' ', '-')}_${novel.id}`}
-                className="block relative"
+                className="relative h-full flex flex-col"
                 aria-label={`Read ${novel.title}`}
             >
                 {/* 图片容器 - 现代化设计 */}
@@ -101,12 +101,12 @@ export function NovelCard({
                 </div>
 
                 {/* 默认状态下显示的标题 - 现代化设计 */}
-                <div className="mt-4 px-1 transition-all duration-500 ease-out group-hover:transform group-hover:-translate-y-2">
-                    <h3 className="text-slate-900 text-base font-semibold line-clamp-2 leading-tight mb-1 group-hover:text-[var(--color-primary)] transition-colors duration-300">
+                <div className="mt-4 px-1 transition-all duration-500 ease-out group-hover:transform group-hover:-translate-y-2 flex-1 flex flex-col">
+                    <h3 className="text-slate-900 text-base font-semibold line-clamp-2 leading-tight mb-1 group-hover:text-[var(--color-primary)] transition-colors duration-300 h-[2.5rem]">
                         {novel.title}
                     </h3>
                     {novel.author && (
-                        <p className="text-slate-500 text-sm line-clamp-1">
+                        <p className="text-slate-500 text-sm line-clamp-1 h-[1.25rem]">
                             {novel.author}
                         </p>
                     )}

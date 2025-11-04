@@ -8,6 +8,7 @@ import { useState } from 'react';
 import MobileLanguageDrawer from './MobileLanguageModal';
 import { useAppDownload } from '@/hooks/useAppDownload';
 import { useTranslation } from '@/hooks/useTranslation';
+import { appConfig } from '@/lib/app-config';
 
 interface MobileHeaderProps {
     config?: ConfigData | null;
@@ -23,11 +24,12 @@ interface MobileHeaderProps {
 /**
  * 移动端头部组件
  */
-export default function MobileHeader({ config, locale, platformConfig, novelData, dictionary }: MobileHeaderProps) {
+export default function MobileHeader({ config, locale, novelData, dictionary }: MobileHeaderProps) {
     // 使用小说的 code 作为 sourceCode，当前的 locale 作为 lang
     const { handleDownload } = useAppDownload(novelData?.code, locale);
     const [isLanguageDrawerOpen, setIsLanguageDrawerOpen] = useState(false);
     const { t } = useTranslation({ dictionary });
+    
 
     return (
         <>
@@ -35,11 +37,11 @@ export default function MobileHeader({ config, locale, platformConfig, novelData
                 <div className='h-[5.6rem] bg-gradient-to-b from-[#3B1F1E] to-[#371F1F] px-[1.6rem] flex items-center justify-between'>
                     <div className='flex flex-1 h-full items-center'>
                         <Link href="/">
-                            <Image src={`/${platformConfig.logo}`} alt="logo" width={192} height={192} className='w-[3.4rem] h-[3.4rem]' />
+                            <Image src="/logo.webp" alt="logo" width={192} height={192} className='w-[3.4rem] h-[3.4rem]' />
                         </Link>
 
                         <div className='flex flex-col leading-[1] ml-[1.2rem] '>
-                            <h1 className='text-[1.5rem] font-bold text-white'>{platformConfig.appName}</h1>
+                            <h1 className='text-[1.5rem] font-bold text-white'>{appConfig.appName}</h1>
                             <span className='text-[1.3rem] text-white mt-[0.5rem] inline-block'>{t('site.tagline')}</span>
                         </div>
                     </div>

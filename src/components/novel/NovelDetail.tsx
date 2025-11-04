@@ -105,11 +105,11 @@ export default function NovelDetail({ firstChapter, nextUrl, dictionary }: Novel
                     className="flex-1 flex items-center justify-center h-[5.2rem] bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-primary-light)] hover:from-[var(--color-primary-light)] hover:to-[var(--color-primary)] text-white rounded-[1.2rem] shadow-lg hover:shadow-xl active:scale-98 transition-all duration-200"
                 >
                     <Icon name="arrowRight" size={18} color="white" />
-                    <span className="ml-[0.8rem] text-[1.6rem] font-bold">{t('reader.nextChapter')}</span>
+                    <span className="ml-[0.4rem] text-[1.3rem] font-bold">{t('reader.nextChapter')}</span>
                 </Link>
                 <button className="flex-1 flex items-center justify-center h-[5.2rem] bg-gradient-to-r from-gray-100 to-gray-200 hover:from-gray-200 hover:to-gray-300 text-gray-700 rounded-[1.2rem] shadow-lg hover:shadow-xl active:scale-98 transition-all duration-200">
                     <Icon name="download" size={18} color="#374151" />
-                    <span className="ml-[0.8rem] text-[1.6rem] font-bold">{t('novel.download')}</span>
+                    <span className="ml-[0.4rem] text-[1.3rem] font-bold">{t('novel.download')}</span>
                 </button>
             </div>
         </div>

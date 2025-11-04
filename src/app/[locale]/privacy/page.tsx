@@ -84,7 +84,7 @@ export default async function PrivacyPage({ params }: PrivacyPageProps) {
             <div className="space-y-4">
               <h1 className="text-3xl font-bold mb-6 mt-4">Beletrystyka Privacy Policy</h1>
               <p className="mb-4 leading-relaxed">Last Updated: November 3rd, 2025</p>
-              <p className="mb-4 leading-relaxed">Welcome to Beletrystyka! Beletrystyka ("we," "our," or "us") operates the website located at <a href="http://beletrystyka.com/" target="_blank" rel="noopener noreferrer" className="text-blue-600 underline hover:text-blue-800">beletrystyka.com</a> (the "Service"). We are committed to protecting your privacy and providing a transparent and secure experience for our global community of readers.</p>
+              <p className="mb-4 leading-relaxed">Welcome to Beletrystyka! Beletrystyka (&quot;we,&quot; &quot;our,&quot; or &quot;us&quot;) operates the website located at <a href="http://beletrystyka.com/" target="_blank" rel="noopener noreferrer" className="text-blue-600 underline hover:text-blue-800">beletrystyka.com</a> (the &quot;Service&quot;). We are committed to protecting your privacy and providing a transparent and secure experience for our global community of readers.</p>
               <p className="mb-4 leading-relaxed">This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website and use our services.</p>
               <p className="mb-4 leading-relaxed">PLEASE READ THIS POLICY CAREFULLY. BY CREATING AN ACCOUNT OR USING THE SERVICE, YOU ACKNOWLEDGE THAT YOU HAVE READ, UNDERSTOOD, AND AGREE TO BE BOUND BY ALL THE TERMS OF THIS POLICY. IF YOU DO NOT AGREE, PLEASE DO NOT ACCESS OR USE THE SERVICE.</p>
               
@@ -149,7 +149,7 @@ export default async function PrivacyPage({ params }: PrivacyPageProps) {
               
               <h3 className="text-2xl font-bold mb-4 mt-8">5. International Data Transfers</h3>
               <p className="mb-4 leading-relaxed">Your personal information may be transferred to and processed in countries outside of your country of residence, including the United States. These countries may have data protection laws that differ from your jurisdiction.</p>
-              <p className="mb-4 leading-relaxed">When we transfer personal data from the EEA, UK, or Switzerland to countries not deemed to provide an adequate level of protection, we rely on approved legal mechanisms, such as the European Commission's Standard Contractual Clauses, to ensure your data is adequately protected.</p>
+              <p className="mb-4 leading-relaxed">When we transfer personal data from the EEA, UK, or Switzerland to countries not deemed to provide an adequate level of protection, we rely on approved legal mechanisms, such as the European Commission&apos;s Standard Contractual Clauses, to ensure your data is adequately protected.</p>
               
               <hr className="my-8 border-t border-gray-300" />
               
@@ -185,18 +185,18 @@ export default async function PrivacyPage({ params }: PrivacyPageProps) {
               
               <hr className="my-8 border-t border-gray-300" />
               
-              <h3 className="text-2xl font-bold mb-4 mt-8">9. Children's Privacy</h3>
+              <h3 className="text-2xl font-bold mb-4 mt-8">9. Children&apos;s Privacy</h3>
               <p className="mb-4 leading-relaxed">The Service is not intended for children under the age of 13 (or 16 in the European Economic Area). We do not knowingly collect personal data from children under this age threshold. If we learn that we have collected such data, we will take steps to delete it immediately. If you are a parent or guardian and believe your child has provided us with information, please contact us.</p>
               
               <hr className="my-8 border-t border-gray-300" />
               
               <h3 className="text-2xl font-bold mb-4 mt-8">10. Changes to This Privacy Policy</h3>
-              <p className="mb-4 leading-relaxed">We may update this Policy from time to time. The "Last Updated" date at the top will indicate when changes were made. If we make material changes, we will notify you by posting a notice on the website, via email, or by other means to provide you an opportunity to review the changes before they become effective. Your continued use of the Service after the effective date constitutes your acceptance of the updated Policy.</p>
+              <p className="mb-4 leading-relaxed">We may update this Policy from time to time. The &quot;Last Updated&quot; date at the top will indicate when changes were made. If we make material changes, we will notify you by posting a notice on the website, via email, or by other means to provide you an opportunity to review the changes before they become effective. Your continued use of the Service after the effective date constitutes your acceptance of the updated Policy.</p>
               
               <hr className="my-8 border-t border-gray-300" />
               
               <h3 className="text-2xl font-bold mb-4 mt-8">11. Contact Us</h3>
-              <p className="mb-4 leading-relaxed">If you have any questions, concerns, or complaints about this Privacy Policy or our data practices, please don't hesitate to contact us at:</p>
+              <p className="mb-4 leading-relaxed">If you have any questions, concerns, or complaints about this Privacy Policy or our data practices, please don&apos;t hesitate to contact us at:</p>
               <p className="mb-4 leading-relaxed">Email: beletrystyka@outlook.com</p>
             </div>
           </div>

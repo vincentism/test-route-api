@@ -44,7 +44,7 @@ export default function NovelIntroduction({ novel, dictionary }: NovelIntroducti
 
             <div className="relative">
                 <p
-                    className={`text-[1.6rem] leading-[2.4rem] text-gray-700 transition-all duration-300 ${
+                    className={`whitespace-pre-line text-[1.6rem] leading-[2.4rem] text-gray-700 transition-all duration-300 ${
                         isExpanded ? '' : 'line-clamp-3'
                     }`}
                 >

@@ -396,7 +396,7 @@ export function Style3({ title, columnData, locale, dictionary, animationDelay =
                 {novels.map((novel, index) => (
                     <div 
                         key={novel.id}
-                        className="animate-fade-in-up"
+                        className="animate-fade-in-up h-full"
                         style={{ animationDelay: `${index * 50}ms` }}
                     >
                         <NovelCard

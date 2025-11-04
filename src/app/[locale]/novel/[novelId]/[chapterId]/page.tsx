@@ -10,7 +10,6 @@ import { Locale } from "@/lib/i18n";
 import { headers } from "next/headers";
 import { generateMetadata as generateSEOMetadata, SeoPageType } from '@/lib/seo';
 import { Metadata } from "next";
-import Footer from "@/components/layout/Footer";
 
 // ISG revalidate time: 2 hours
 export const revalidate = 7200;
@@ -28,8 +27,10 @@ export async function generateMetadata(defaultParams: any): Promise<Metadata> {
 
 export default async function NovelChapter({ params }: NovelChapterPageProps) {
     const { locale, novelId, chapterId } = await params;
-    const nId = novelId.split('_')[1];
-    const cId = chapterId.split('_')[1];
+    const arrParams = novelId.split('_');
+    const nId = arrParams[arrParams.length - 1];
+    const arrChapterId = chapterId.split('_');
+    const cId = arrChapterId[arrChapterId.length - 1];
 
     try {
         // locale会自动从middleware设置的header中读取，无需显式传递
@@ -75,8 +76,8 @@ export default async function NovelChapter({ params }: NovelChapterPageProps) {
         return (
             <div className="min-h-screen bg-white flex items-center justify-center">
                 <div className="text-center">
-                    <h1 className="text-2xl font-bold text-gray-900 mb-4">章节加载失败</h1>
-                    <p className="text-gray-600">请稍后重试或返回上一页</p>
+                    <h1 className="text-2xl font-bold text-gray-900 mb-4">Error</h1>
+                    <p className="text-gray-600">Error loading chapter</p>
                 </div>
             </div>
         );

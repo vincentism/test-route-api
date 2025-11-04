@@ -29,8 +29,8 @@ export default function RelatedNovels({ relatedNovels, locale, dictionary }: Rel
                     className="text-2xl font-bold text-gray-900 flex items-center gap-3 relative"
                 >
                     <div className="flex items-center gap-2">
-                        <div className="w-1.5 h-6 bg-gradient-to-b from-purple-600 to-pink-600 rounded-full shadow-sm"></div>
-                        <div className="w-1 h-4 bg-gradient-to-b from-purple-400 to-pink-400 rounded-full opacity-60"></div>
+                        <div className="w-1.5 h-6 bg-gradient-to-b from-[var(--color-primary)] to-[var(--color-primary-light)] rounded-full shadow-sm"></div>
+                        <div className="w-1 h-4 bg-gradient-to-b from-[var(--color-primary-light)] to-[var(--color-primary-dark)] rounded-full opacity-60"></div>
                     </div>
                     <span className="bg-gradient-to-r from-gray-900 to-gray-700 bg-clip-text text-transparent">
                         {t('reader.youMayAlsoLike')}
@@ -45,14 +45,14 @@ export default function RelatedNovels({ relatedNovels, locale, dictionary }: Rel
             {/* 小说网格 - 改进响应式和视觉效果 */}
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6">
                 {relatedNovels.slice(0, 6).map((novel) => (
-                    <article key={novel.id} className="group">
+                    <article key={novel.id} className="group h-full">
                         <Link
-                            href={`/${locale}/novel/${novel.id}`}
-                            className="block relative"
+                            href={`/${locale}/novel/${novel.title.replaceAll(' ', '-')}_${novel.id}`}
+                            className="block relative h-full"
                             aria-label={`${t('novel.read')}: ${novel.title}`}
                         >
                             {/* 卡片容器 - 增强阴影和动画效果 */}
-                            <div className="relative bg-white rounded-xl p-4 transition-all duration-300 ease-out hover:shadow-xl hover:shadow-purple-100/50 hover:-translate-y-2 border border-gray-100 hover:border-purple-200/50 group-hover:bg-gradient-to-br group-hover:from-white group-hover:to-purple-50/30">
+                            <div className="relative bg-white rounded-xl p-4 transition-all duration-300 ease-out hover:shadow-xl hover:shadow-purple-100/50 hover:-translate-y-2 border border-gray-100 hover:border-purple-200/50 group-hover:bg-gradient-to-br group-hover:from-white group-hover:to-purple-50/30 h-full flex flex-col">
                                 
                                 {/* 封面图片容器 - 改进尺寸和效果 */}
                                 <div className="relative w-full aspect-[3/4] bg-gradient-to-br from-gray-100 to-gray-200 rounded-lg overflow-hidden shadow-md mb-4 group-hover:shadow-lg transition-shadow duration-300">
@@ -76,8 +76,8 @@ export default function RelatedNovels({ relatedNovels, locale, dictionary }: Rel
                                 </div>
 
                                 {/* 标题区域 - 改进排版和动画 */}
-                                <div className="text-center space-y-1">
-                                    <h3 className="text-sm font-semibold text-gray-900 line-clamp-2 leading-tight transition-colors duration-200 group-hover:text-purple-700 min-h-[2.5rem] flex items-center justify-center">
+                                <div className="text-center space-y-1 flex-1 flex flex-col justify-center">
+                                    <h3 className="text-sm font-semibold text-gray-900 line-clamp-2 transition-colors duration-200 group-hover:text-purple-700 h-[2.3rem] flex items-center justify-center leading-[1.2]">
                                         {novel.title}
                                     </h3>
                                     
