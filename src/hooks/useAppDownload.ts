@@ -106,11 +106,11 @@ export function useAppDownload(sourceCode?: string, lang?: string) {
       if (isIOS()) {
         // iOS: 先尝试唤起 app
         const platformConfig = getPlatformConfig({ type: 'mobile', platform: 'ios' });
-        
+
         if (platformConfig.openApp) {
           // 绑定监听器检测是否成功唤起 app
           bindAppLaunchListeners();
-          
+
           // 尝试唤起 app
           window.location.href = platformConfig.openApp;
         }
@@ -123,19 +123,16 @@ export function useAppDownload(sourceCode?: string, lang?: string) {
           }
 
           // 跳转到 iOS 应用商店
-          const storeUrl = platformConfig.storeUrl;
-          if (storeUrl) {
-            window.location.href = storeUrl;
-          }
+          window.location.href = platformConfig.marketUrl!;
         }, 2000);
       } else if (isAndroid()) {
         // Android: 直接跳转应用商店（延迟 300ms）
         setTimeout(() => {
           const platformConfig = getPlatformConfig({ type: 'mobile', platform: 'android' });
           const storeUrl = platformConfig.storeUrl;
-          
+
           if (storeUrl) {
-            window.location.href = `${storeUrl}&referrer=${encodeURIComponent(encodeURIComponent(btoaUrl))}`;
+            window.location.href = `${platformConfig.marketUrl}&referrer=${encodeURIComponent(encodeURIComponent(btoaUrl))}`;
           }
         }, 300);
       }

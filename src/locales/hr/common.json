@@ -1,6 +1,6 @@
 {
     "site": {
-        "name": "NovelMax",
+        "name": "FicSpire",
         "tagline": "Preuzmite knjigu besplatno",
         "download": "Preuzmi",
         "welcomeTitle": "Dobrodošli u {siteName}",
@@ -145,7 +145,7 @@
         }
     },
     "footer": {
-        "siteName": "NovelMax",
+        "siteName": "FicSpire",
         "appDescription": "Čitajte tisuće romana bilo kada, bilo gdje. Otkrijte svoju sljedeću omiljenu priču danas.",
         "downloadApp": "Preuzmi Aplikaciju",
         "downloadIOS": "Preuzmi za iOS",

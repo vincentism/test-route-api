@@ -1,6 +1,6 @@
 {
     "site": {
-        "name": "NovelMax",
+        "name": "FicSpire",
         "tagline": "Tải sách miễn phí",
         "download": "Tải xuống",
         "welcomeTitle": "Chào mừng đến với {siteName}",
@@ -145,7 +145,7 @@
         }
     },
     "footer": {
-        "siteName": "NovelMax",
+        "siteName": "FicSpire",
         "appDescription": "Đọc hàng ngàn tiểu thuyết mọi lúc, mọi nơi. Khám phá câu chuyện yêu thích tiếp theo của bạn ngay hôm nay.",
         "downloadApp": "Tải Ứng Dụng",
         "downloadIOS": "Tải cho iOS",

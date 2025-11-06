@@ -1,6 +1,6 @@
 {
     "site": {
-        "name": "NovelMax",
+        "name": "FicSpire",
         "tagline": "Kitabı ücretsiz indirin",
         "download": "İndir",
         "welcomeTitle": "{siteName}'e Hoş Geldiniz",
@@ -145,7 +145,7 @@
         }
     },
     "footer": {
-        "siteName": "NovelMax",
+        "siteName": "FicSpire",
         "appDescription": "Binlerce romanı her zaman, her yerde okuyun. Bir sonraki favori hikayenizi bugün keşfedin.",
         "downloadApp": "Uygulamayı İndir",
         "downloadIOS": "iOS için İndir",

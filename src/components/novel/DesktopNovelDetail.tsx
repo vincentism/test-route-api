@@ -105,9 +105,14 @@ export default function DesktopNovelDetail({
           </button>
         </nav>
 
-        {/* 内容区域 */}
-        {activeTab === 'overview' ? (
-          <div id="overview-panel" role="tabpanel" aria-labelledby="overview-tab" className="space-y-8">
+        {/* 内容区域 - 同时渲染两个标签页内容以优化SEO */}
+        {/* 概览标签页 */}
+        <div 
+          id="overview-panel" 
+          role="tabpanel" 
+          aria-labelledby="overview-tab" 
+          className={`space-y-8 ${activeTab === 'overview' ? 'block' : 'hidden'}`}
+        >
             {/* 简介区域 - 更紧凑的现代化卡片设计 */}
             <section className="bg-white/95 backdrop-blur-sm rounded-xl border border-slate-200/60 p-6 shadow-sm hover:shadow-md transition-shadow duration-300">
 
@@ -121,7 +126,7 @@ export default function DesktopNovelDetail({
                     <div className="w-1 h-4 bg-gradient-to-b from-[var(--color-primary-light)] to-[var(--color-primary-dark)] rounded-full opacity-60"></div>
                   </div>
                   <span className="bg-gradient-to-r from-gray-900 to-gray-700 bg-clip-text text-transparent">
-                    {t('novel.synopsis')}
+                    {t('novel.totalChapters')}
                   </span>
                   <div className="absolute -bottom-2 left-8 w-12 h-0.5 bg-gradient-to-r from-purple-600 to-pink-600 rounded-full opacity-60"></div>
                 </h2>
@@ -170,10 +175,15 @@ export default function DesktopNovelDetail({
               locale={locale}
               dictionary={dictionary}
             />
-          </div>
-        ) : (
-          /* 目录 - 更紧凑的现代化章节列表设计 */
-          <div id="catalog-panel" role="tabpanel" aria-labelledby="catalog-tab" className="bg-white/95 backdrop-blur-sm rounded-xl border border-slate-200/60 p-6 shadow-sm">
+        </div>
+
+        {/* 目录标签页 - 更紧凑的现代化章节列表设计 */}
+        <div 
+          id="catalog-panel" 
+          role="tabpanel" 
+          aria-labelledby="catalog-tab" 
+          className={`bg-white/95 backdrop-blur-sm rounded-xl border border-slate-200/60 p-6 shadow-sm ${activeTab === 'catalog' ? 'block' : 'hidden'}`}
+        >
             <header className="mb-8">
               <h2
                 id="related-novels-heading"
@@ -189,14 +199,17 @@ export default function DesktopNovelDetail({
                 <div className="absolute -bottom-2 left-8 w-12 h-0.5 bg-gradient-to-r from-purple-600 to-pink-600 rounded-full opacity-60"></div>
               </h2>
               <p className="text-gray-600 text-sm mt-2 ml-8">
-                {t('novel.totalChaptersTitle')}: {chapters.length}
+                {t('novel.totalChapters')}: {novel.lastChapterNum}
               </p>
             </header>
 
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {(isChapterExpanded ? chapters : chapters.slice(0, 9)).map((chapter) => (
-                <article key={chapter.id} className="group">
+              {chapters.map((chapter, index) => (
+                <article 
+                  key={chapter.id} 
+                  className={`group ${!isChapterExpanded && index >= 9 ? 'hidden' : ''}`}
+                >
                   <Link
                     href={`/${locale}/novel/${novelId}/${chapter.title.replaceAll(' ', '-')}_${chapter.id}`}
                     className="block relative bg-white rounded-lg p-4 border border-slate-200/60 hover:border-[var(--color-primary)]/40 transition-all duration-300 ease-out hover:shadow-md hover:shadow-[var(--color-primary)]/10 hover:-translate-y-0.5 group-hover:bg-gradient-to-br group-hover:from-white group-hover:to-[var(--color-primary)]/5"
@@ -223,9 +236,7 @@ export default function DesktopNovelDetail({
                       {/* 更新时间 */}
                       <div className="flex items-center gap-1.5 text-xs text-slate-500 group-hover:text-slate-600 transition-colors">
                         <Icon name="clock" size={10} className="opacity-60" />
-                        <time dateTime={new Date(Number(novel.lastChapterUpdateTime)).toISOString()}>
                           {formatUpdateTime(novel.lastChapterUpdateTime)}
-                        </time>
                       </div>
 
                       {/* 悬浮时显示的装饰线 */}
@@ -264,8 +275,7 @@ export default function DesktopNovelDetail({
                 </button>
               </div>
             )}
-          </div>
-        )}
+        </div>
       </main>
 
       {/* 固定在右下角的二维码 */}

@@ -1,6 +1,6 @@
 {
     "site": {
-        "name": "NovelMax",
+        "name": "FicSpire",
         "tagline": "Stáhněte si knihu zdarma",
         "download": "Stáhnout",
         "welcomeTitle": "Vítejte v {siteName}",
@@ -145,7 +145,7 @@
         }
     },
     "footer": {
-        "siteName": "NovelMax",
+        "siteName": "FicSpire",
         "appDescription": "Čtěte tisíce románů kdykoli a kdekoli. Objevte svůj další oblíbený příběh ještě dnes.",
         "downloadApp": "Stáhnout Aplikaci",
         "downloadIOS": "Stáhnout pro iOS",

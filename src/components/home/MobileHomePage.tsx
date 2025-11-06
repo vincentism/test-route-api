@@ -46,8 +46,6 @@ export default function MobileHomePage({ homeData, homeList, locale, homeId, dic
     return () => clearTimeout(timer);
   }, [firstHomeId]);
 
-  // 这个 console.log 会在服务端和客户端都执行
-  console.log('🟢 组件函数执行 - 服务端和客户端都会执行');
 
   return (
     <div className="min-h-screen bg-[#F8F9F9]">
@@ -59,7 +57,7 @@ export default function MobileHomePage({ homeData, homeList, locale, homeId, dic
             className={`rounded-[0.8rem] p-[1.2rem] inline-block mr-[1.2rem] ${firstHomeId === item.id ? 'bg-[var(--color-primary)] text-white' : 'bg-[#F4F5F6]'}`}
             key={item.id}
           >
-            <span className={`text-[var(--color-primary)] text-[1.2rem] font-bold ${firstHomeId === item.id ? 'text-white' : ''}`}> {item.title} </span>
+            <span className={`text-[var(--color-primary)] text-[1.5rem] font-bold ${firstHomeId === item.id ? 'text-white' : ''}`}> {item.title} </span>
           </Link>
         ))}
       </section>

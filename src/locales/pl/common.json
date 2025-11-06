@@ -1,6 +1,6 @@
 {
     "site": {
-        "name": "NovelMax",
+        "name": "FicSpire",
         "tagline": "Pobierz książkę za darmo",
         "download": "Pobierz",
         "welcomeTitle": "Witamy w {siteName}",
@@ -145,7 +145,7 @@
         }
     },
     "footer": {
-        "siteName": "NovelMax",
+        "siteName": "FicSpire",
         "appDescription": "Czytaj tysiące powieści zawsze i wszędzie. Odkryj swoją następną ulubioną historię już dziś.",
         "downloadApp": "Pobierz Aplikację",
         "downloadIOS": "Pobierz dla iOS",

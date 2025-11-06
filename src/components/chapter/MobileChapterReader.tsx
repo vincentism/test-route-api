@@ -223,7 +223,7 @@ export default function MobileChapterReader({
                     <div className="reader-content max-w-none">
                         {chapter?.content?.split('\n').map((paragraph, index) => (
                             paragraph.trim() && (
-                                <p key={index} className="mb-[2.4rem] last:mb-0 leading-[2] text-justify">
+                                <p key={index} className="mb-[2.4rem] last:mb-0 text-justify">
                                     {paragraph.trim()}
                                 </p>
                             )
@@ -362,7 +362,7 @@ export default function MobileChapterReader({
             <MobileSettingsDrawer
                 open={settingsOpen}
                 onClose={handleCloseSettings}
-                bottomBarHeight={openBars && settingsOpen ? 64 : 0}
+                bottomBarHeight={openBars && settingsOpen ? 6.3 : 0}
                 dictionary={dictionary}
             />
 
@@ -385,6 +385,7 @@ export default function MobileChapterReader({
                 locale={locale}
                 novelId={novelId}
                 dictionary={dictionary}
+                novel={novel}
             />
 
             {/* 分享抽屉 - 新增 */}

@@ -1,5 +1,5 @@
 "use client";
-import { NovelChapterListData, NovelChapterListItem } from '@/types/api';
+import { NovelChapterListData, NovelChapterListItem, NovelItem } from '@/types/api';
 import Link from 'next/link';
 import Icon from '../common/Icon';
 import { useAppDownload } from '@/hooks/useAppDownload';
@@ -14,15 +14,14 @@ interface Props {
     locale: string;
     novelId: string;
     dictionary?: Dictionary;
+    novel: NovelItem;
 }
-
-const DISPLAY_CHAPTER_COUNT = 20; // 仅显示20条章节
 
 /**
  * 移动端章节目录抽屉 - 从右侧滑出
  * 优化版本：仅显示当前章节周围20条，添加"查看更多"引导按钮
  */
-export default function MobileCatalogDrawer({ open, onClose, chapterList, currentChapterId, locale, novelId, dictionary }: Props) {
+export default function MobileCatalogDrawer({ open, onClose, chapterList, currentChapterId, locale, novelId, dictionary, novel }: Props) {
     const { t } = useTranslation({ dictionary });
     const { handleDownload } = useAppDownload();
 
@@ -34,11 +33,6 @@ export default function MobileCatalogDrawer({ open, onClose, chapterList, curren
     const endIndex = Math.min(chapterList.list.length, currentIndex + 10 + 1);
     const displayedChapters = chapterList.list.slice(startIndex, endIndex);
     
-    // 是否有更多章节需要滚动查看
-    const hasMoreChapters = chapterList.list.length > DISPLAY_CHAPTER_COUNT;
-    
-    // 剩余章节数量
-    const remainingChapters = Math.max(0, chapterList.list.length - displayedChapters.length);
 
     return (
         <>
@@ -55,7 +49,7 @@ export default function MobileCatalogDrawer({ open, onClose, chapterList, curren
                     <div className="flex items-center space-x-[0.8rem]">
                         <div className="text-[16px] font-semibold text-[#222]">{t('reader.catalog')}</div>
                         <span className="text-[1.2rem] text-[#999]">
-                            ({currentIndex + 1}/{chapterList.list.length})
+                            ({currentIndex + 1}/{novel.lastChapterNum})
                         </span>
                     </div>
                     <button
@@ -68,7 +62,7 @@ export default function MobileCatalogDrawer({ open, onClose, chapterList, curren
 
                 {/* 章节列表 - 可滚动 */}
                 <div className="h-[calc(100%-5.6rem)] overflow-y-auto custom-scrollbar px-[1.2rem] py-[1.6rem]">
-                    {displayedChapters.map((item: NovelChapterListItem, index: number) => {
+                    {chapterList.list.map((item: NovelChapterListItem, index: number) => {
                         const isActive = item.id === currentChapterId;
                         const itemIndex = startIndex + index;
                         return (
@@ -101,26 +95,23 @@ export default function MobileCatalogDrawer({ open, onClose, chapterList, curren
                         );
                     })}
 
-                    {/* 查看更多章节引导按钮 */}
-                    {hasMoreChapters && (
                         <div className="pt-[1.6rem] pb-[0.8rem]">
                             <button
                                 onClick={() => {
-                                    onClose();
+                                    // onClose();
                                     handleDownload();
                                 }}
                                 className="w-full h-[4.8rem] bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-primary-light)] rounded-[1.2rem] flex items-center justify-center space-x-[0.8rem] shadow-lg shadow-pink-200 active:shadow-md transition-all"
                             >
-                                <Icon name="arrowDown" size={16} color="white" className="rotate-180" />
+                                <Icon name="download" size={16} color="white" className="rotate-180" />
                                 <span className="text-white text-[1.4rem] font-bold">
-                                    {t('reader.viewMoreChapters')} ({remainingChapters}+)
+                                    {t('reader.viewMoreChapters')} ({novel.lastChapterNum - displayedChapters.length}+)
                                 </span>
                             </button>
                             <p className="text-center text-[1.2rem] text-[#999] mt-[0.8rem]">
                                 {t('reader.viewAllInApp')}
                             </p>
                         </div>
-                    )}
                 </div>
             </div>
         </>

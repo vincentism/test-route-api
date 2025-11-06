@@ -1,6 +1,6 @@
 {
     "site": {
-        "name": "NovelMax",
+        "name": "FicSpire",
         "tagline": "Baixe o livro gratuitamente",
         "download": "Baixar",
         "welcomeTitle": "Bem-vindo ao {siteName}",
@@ -145,7 +145,7 @@
         }
     },
     "footer": {
-        "siteName": "NovelMax",
+        "siteName": "FicSpire",
         "appDescription": "Leia milhares de romances a qualquer hora, em qualquer lugar. Descubra sua próxima história favorita hoje.",
         "downloadApp": "Baixar App",
         "downloadIOS": "Baixar para iOS",

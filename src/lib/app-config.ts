@@ -18,23 +18,25 @@ export const appConfig: AppConfig = {
   
   // 客户端标识信息
   clientId: process.env.NEXT_PUBLIC_CLIENT_ID || 'default-client-id',
-  appId: process.env.NEXT_PUBLIC_APP_ID || 'com.novelreader.app',
+  appId: process.env.NEXT_PUBLIC_APP_ID || 'com.novelstory.novefic',
   android: {
-    packageName: 'com.novelreader.app',
+    packageName: 'com.novelstory.novefic',
     scheme: 'novelreader',
     logo: 'icons/nf_logo.webp',
     appId: '4100000',
     appName: 'NoveFic',
-    storeUrl: 'https://play.google.com/store/apps/details?id=com.novelreader.app'
+    storeUrl: 'https://play.google.com/store/apps/details?id=com.novelstory.novefic',
+    marketUrl: 'market://details?id=com.novelstory.novefic'
   },
   ios: {
-    packageName: 'com.novelreader.app',
+    packageName: 'com.novelstory.ficspire',
     scheme: 'novelreader',
     logo: 'icons/fs_logo.webp',
-    openApp: 'novelmax://app/',
+    openApp: 'ficspire://app/',
     appId: '4100001',
     appName: 'FicSpire',
-    storeUrl: 'https://apps.apple.com/app/id4100001'
+    storeUrl: 'https://apps.apple.com/app/id6748422857',
+    marketUrl: 'itms-apps://itunes.apple.com/app/id6748422857'
   },
   // 环境配置
   environment: (process.env.NODE_ENV as 'development' | 'staging' | 'production') || 'development',

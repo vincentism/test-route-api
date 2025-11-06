@@ -28,7 +28,6 @@ export async function generateMetadata({ params }: HomePageProps): Promise<Metad
 }
 
 
-
 export default async function Home({ params }: HomePageProps) {
   const { locale } = await params;
 

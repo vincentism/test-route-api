@@ -9,7 +9,7 @@ import ChapterListDrawer from './drawers/ChapterListDrawer';
 import ReadingSettingsDrawer from './drawers/ReadingSettingsDrawer';
 import RelatedNovelsDrawer from './drawers/RelatedNovelsDrawer';
 import Footer from '../layout/Footer';
-import { formatDateTime } from '@/lib/date-formatter';
+import { formatDate, formatDateTime } from '@/lib/date-formatter';
 import { useTranslation } from '@/hooks/useTranslation';
 
 interface DesktopChapterReaderProps {
@@ -45,7 +45,7 @@ export default function DesktopChapterReader({
 
     // 格式化时间 - 使用多语言格式化
     const formatTime = (timestamp: number) => {
-        return formatDateTime(timestamp, locale);
+        return formatDate(timestamp, locale);
     };
 
     return (

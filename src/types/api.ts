@@ -323,6 +323,7 @@ export interface AppPlatform {
   openApp?: string;
   appName: string;
   storeUrl?: string;
+  marketUrl?: string;
 }
 
 // App Configuration Types

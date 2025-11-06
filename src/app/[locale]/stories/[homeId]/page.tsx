@@ -9,6 +9,7 @@ import { generateMetadata as generateSEOMetadata, SeoPageType } from '@/lib/seo'
 import { Metadata } from 'next';
 import { headers } from 'next/headers';
 import { getPlatformConfig } from '@/lib/app-config';
+import Footer from '@/components/layout/Footer';
 
 interface StoryPageProps {
     params: {
@@ -22,9 +23,8 @@ export const revalidate = 3600;
 
 // 生成页面元数据
 export async function generateMetadata(defaultParams: any): Promise<Metadata> {
-    return await generateSEOMetadata({ params: defaultParams.params, pageType: SeoPageType.HOME_COLUMN});
+    return await generateSEOMetadata({ params: defaultParams.params, pageType: SeoPageType.HOME_COLUMN });
 }
-
 
 
 export default async function Story({ params }: StoryPageProps) {
@@ -55,6 +55,12 @@ export default async function Story({ params }: StoryPageProps) {
         <BaseLayout deviceType={deviceInfo.type} dictionary={dictionary}>
             <Header deviceType={deviceInfo.type} locale={locale} homeId={homeId} homeData={homeData} homeList={homeList} config={config} platformConfig={platformConfig} dictionary={dictionary} />
             <HomePage deviceType={deviceInfo.type} config={config} homeData={homeData} locale={locale} homeList={homeList} homeId={homeId} dictionary={dictionary} />
+            <Footer
+                deviceType={deviceInfo.type}
+                dictionary={dictionary}
+                locale={locale}
+                platformConfig={platformConfig}
+            />
         </BaseLayout>
     );
 }

@@ -8,6 +8,7 @@ import { Metadata } from 'next';
 import { headers } from 'next/headers';
 import { getPlatformConfig } from '@/lib/app-config';
 import { apiClient } from '@/lib/api-client';
+import { generateMetadata as generateSEOMetadata, SeoPageType } from '@/lib/seo';
 
 interface PrivacyPageProps {
   params: Promise<{
@@ -18,35 +19,8 @@ interface PrivacyPageProps {
 // ISG revalidate time: 24 hours (static content)
 export const revalidate = 86400;
 
-// Generate page metadata
-export async function generateMetadata({ params }: PrivacyPageProps): Promise<Metadata> {
-  const { locale } = await params;
-
-  // Get device info and platform config for SEO
-  const headersList = await headers();
-  const deviceInfo = getDeviceFromHeaders(headersList);
-  const platformConfig = getPlatformConfig(deviceInfo);
-
-  return {
-    title: `Privacy Policy - ${platformConfig.appName}`,
-    description: `Privacy Policy for ${platformConfig.appName}. Learn how we collect, use, and protect your personal information.`,
-    keywords: 'privacy policy, data protection, personal information, user privacy',
-    openGraph: {
-      title: `Privacy Policy - ${platformConfig.appName}`,
-      description: `Privacy Policy for ${platformConfig.appName}. Learn how we collect, use, and protect your personal information.`,
-      url: `/${locale}/privacy`,
-      siteName: platformConfig.appName,
-      images: [
-        {
-          url: `${process.env.NEXT_PUBLIC_BASE_URL}/${platformConfig.logo}`,
-          width: 800,
-          height: 600,
-        },
-      ],
-      locale: locale,
-      type: 'website',
-    },
-  };
+export async function generateMetadata(defaultParams: any): Promise<Metadata> {
+  return await generateSEOMetadata({ params: defaultParams.params, pageType: SeoPageType.CUSTOM_PATH });
 }
 
 export default async function PrivacyPage({ params }: PrivacyPageProps) {
@@ -78,7 +52,7 @@ export default async function PrivacyPage({ params }: PrivacyPageProps) {
         dictionary={dictionary}
       />
 
-      <main className={`${deviceInfo.type === 'mobile' ? 'px-4 py-6' : 'max-w-4xl mx-auto px-6 py-12 pt-[100px]'}`}>
+      <main className={`${deviceInfo.type === 'mobile' ? 'px-4 py-6 text-[1.5rem]' : 'max-w-4xl mx-auto px-6 py-12 pt-[100px]'}`}>
         <div className="bg-white rounded-lg shadow-sm">
           <div className={`${deviceInfo.type === 'mobile' ? 'p-6' : 'p-8'} prose prose-lg max-w-none`}>
             <div className="space-y-4">

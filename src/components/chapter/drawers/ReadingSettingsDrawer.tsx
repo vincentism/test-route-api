@@ -57,7 +57,7 @@ export default function ReadingSettingsDrawer({ open, onClose,dictionary }: Read
                         </header>
                         <div className="flex items-center gap-4 bg-gradient-to-r from-slate-50 to-white rounded-xl p-6 border border-slate-200/60">
                             <button
-                                onClick={() => decreaseFont(2)}
+                                onClick={() => decreaseFont(1)}
                                 className="w-12 h-12 flex items-center justify-center bg-white border-2 border-slate-200 rounded-xl hover:border-[var(--color-primary)]/40 hover:bg-[var(--color-primary)]/5 hover:scale-105 transition-all duration-300 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed shadow-sm"
                                 disabled={settings.fontSizePx <= 12}
                             >
@@ -68,7 +68,7 @@ export default function ReadingSettingsDrawer({ open, onClose,dictionary }: Read
                                 <div className="text-xs text-slate-500 mt-1">{t('reader.currentSize')}</div>
                             </div>
                             <button
-                                onClick={() => increaseFont(2)}
+                                onClick={() => increaseFont(1)}
                                 className="w-12 h-12 flex items-center justify-center bg-white border-2 border-slate-200 rounded-xl hover:border-[var(--color-primary)]/40 hover:bg-[var(--color-primary)]/5 hover:scale-105 transition-all duration-300 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed shadow-sm"
                                 disabled={settings.fontSizePx >= 28}
                             >

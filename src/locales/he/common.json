@@ -1,6 +1,6 @@
 {
     "site": {
-        "name": "NovelMax",
+        "name": "FicSpire",
         "tagline": "הורד את הספר בחינם",
         "download": "הורד",
         "welcomeTitle": "ברוכים הבאים ל-{siteName}",
@@ -145,7 +145,7 @@
         }
     },
     "footer": {
-        "siteName": "NovelMax",
+        "siteName": "FicSpire",
         "appDescription": "קרא אלפי רומנים בכל זמן ומקום. גלה את הסיפור האהוב הבא שלך היום.",
         "downloadApp": "הורד אפליקציה",
         "downloadIOS": "הורד ל-iOS",

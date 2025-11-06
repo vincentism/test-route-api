@@ -1,6 +1,6 @@
 {
     "site": {
-        "name": "NovelMax",
+        "name": "FicSpire",
         "tagline": "Töltsd le a könyvet ingyen",
         "download": "Letöltés",
         "welcomeTitle": "Üdvözlünk a {siteName}-nál",
@@ -145,7 +145,7 @@
         }
     },
     "footer": {
-        "siteName": "NovelMax",
+        "siteName": "FicSpire",
         "appDescription": "Olvasd regények ezreit bármikor, bárhol. Fedezd fel következő kedvenc történeted ma.",
         "downloadApp": "Alkalmazás Letöltése",
         "downloadIOS": "Letöltés iOS-re",

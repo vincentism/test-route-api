@@ -16,7 +16,7 @@ interface Props {
  * 紧凑布局：主题色块 + 字体大小在一排，行高和字重选项
  * 使用多语言系统，支持拖动手势关闭（仅在拖动条区域）
  */
-export default function MobileSettingsDrawer({ open, onClose, bottomBarHeight = 64, dictionary }: Props) {
+export default function MobileSettingsDrawer({ open, onClose, bottomBarHeight = 6.4, dictionary }: Props) {
     const { settings, update, increaseFont, decreaseFont } = useReadingSettings();
     const { t } = useTranslation({ dictionary });
 
@@ -48,7 +48,7 @@ export default function MobileSettingsDrawer({ open, onClose, bottomBarHeight = 
                 className={`fixed left-0 right-0 z-50 bg-[#f8f8f8] rounded-t-[1.2rem] shadow-2xl transition-transform ${isDragging ? 'duration-50' : ' duration-300'
                     }`}
                 style={{
-                    bottom: `${bottomBarHeight}px`,
+                    bottom: `${bottomBarHeight}rem`,
                     transform: open
                         ? `translateY(${dragOffset}px)`
                         : 'translateY(100%)'

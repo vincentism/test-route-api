@@ -23,7 +23,7 @@ export default function MobileTopBar({ visible, novelTitle, locale, novelId, onS
                 className="flex items-center justify-center w-[4rem] h-[4rem] rounded-full hover:bg-[#f5f5f5] dark:hover:bg-[#2A2A2A] text-[#333] dark:text-white transition-all active:scale-95"
                 aria-label={t('reader.backToNovelDetail')}
             >
-                <Icon name="arrowDown" size={22} />
+                <Icon name="arrowLeft" size={22} />
             </Link>
 
             <h1 className="text-[1.6rem] font-semibold text-[#333] dark:text-white truncate flex-1 mx-[1.2rem] text-center">

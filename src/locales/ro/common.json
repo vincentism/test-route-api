@@ -1,6 +1,6 @@
 {
     "site": {
-        "name": "NovelMax",
+        "name": "FicSpire",
         "tagline": "Descărcați cartea gratuit",
         "download": "Descarcă",
         "welcomeTitle": "Bun venit la {siteName}",
@@ -145,7 +145,7 @@
         }
     },
     "footer": {
-        "siteName": "NovelMax",
+        "siteName": "FicSpire",
         "appDescription": "Citește mii de romane oricând, oriunde. Descoperă următoarea ta poveste preferată astăzi.",
         "downloadApp": "Descarcă Aplicația",
         "downloadIOS": "Descarcă pentru iOS",

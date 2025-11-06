@@ -10,6 +10,7 @@ export enum SeoPageType {
   HOME_COLUMN = 1, // 栏目详情
   NOVEL_DETAIL = 2, // 小说详情
   CHAPTER_DETAIL = 3, // 章节详情
+  CUSTOM_PATH = 5
 }
 
 

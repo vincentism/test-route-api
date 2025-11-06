@@ -26,33 +26,27 @@ export default function DesktopHomePage({ homeData, locale, dictionary }: Deskto
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-50 pt-16">
-      {/* 页面头部装饰 */}
-      <div className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-r from-[var(--color-primary)]/5 via-transparent to-[var(--color-primary-light)]/5"></div>
-        <div className="absolute top-0 left-1/4 w-96 h-96 bg-[var(--color-primary)]/3 rounded-full blur-3xl opacity-20 animate-pulse"></div>
-        <div className="absolute top-20 right-1/4 w-64 h-64 bg-[var(--color-primary-light)]/4 rounded-full blur-2xl opacity-30 animate-pulse delay-1000"></div>
-      </div>
+
+      {/* 页面标题区域 */}
+      <header className="flex items-center flex-col justify-center relative bg-[url('/images/home-banner.png')] bg-cover bg-center bg-no-repeat h-[15.83vw]">
+        <div className="relative inline-block">
+          <h1 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-[var(--color-primary)] via-[var(--color-primary-light)] to-[var(--color-primary-dark)] bg-clip-text text-transparent mb-4">
+            {welcomeTitle}
+          </h1>
+          <div className="absolute -bottom-2 left-1/2 transform -translate-x-1/2 w-24 h-1 bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-primary-light)] rounded-full"></div>
+        </div>
+        <p className="text-slate-600 text-lg mt-6 max-w-2xl mx-auto leading-relaxed">
+          {welcomeSubtitle}
+        </p>
+      </header>
 
       <main className="relative max-w-7xl mx-auto px-6 py-12" role="main">
-        {/* 页面标题区域 */}
-        <header className="text-center mb-16">
-          <div className="relative inline-block">
-            <h1 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-[var(--color-primary)] via-[var(--color-primary-light)] to-[var(--color-primary-dark)] bg-clip-text text-transparent mb-4">
-              {welcomeTitle}
-            </h1>
-            <div className="absolute -bottom-2 left-1/2 transform -translate-x-1/2 w-24 h-1 bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-primary-light)] rounded-full"></div>
-          </div>
-          <p className="text-slate-600 text-lg mt-6 max-w-2xl mx-auto leading-relaxed">
-            {welcomeSubtitle}
-          </p>
-        </header>
-
         {/* 小说分类区域 */}
         <section className="space-y-12" aria-label={t('home.novelSections')}>
           {homeData?.columnList.map((column, index) => {
             // 为每个区块添加渐入动画延迟
             const animationDelay = `${index * 200}ms`;
-            
+
             const commonProps = {
               key: column.columnId,
               title: column.name,
@@ -65,7 +59,7 @@ export default function DesktopHomePage({ homeData, locale, dictionary }: Deskto
 
             switch (column.style) {
               case 1:
-                return <Style1 {...commonProps} key={column.columnId}/>
+                return <Style1 {...commonProps} key={column.columnId} />
               case 2:
                 return <Style2 {...commonProps} key={column.columnId} />
               case 3:

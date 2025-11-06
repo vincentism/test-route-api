@@ -96,23 +96,12 @@ export default function MobileFooter({ dictionary, iosConfig, androidConfig, loc
             {/* 网站信息 */}
             <nav aria-label="Footer navigation">
               <h3 className="text-[1.2rem] font-medium text-slate-500 uppercase tracking-wider mb-[0.8rem]">
-                {aboutUs}
+                {contactUs}
               </h3>
               <ul className="space-y-[0.6rem]">
                 <li>
-                  <a
-                    href={`/${locale}/about`}
-                    className="block text-[1.4rem] text-slate-700 hover:text-slate-900 transition-colors duration-150"
-                  >
-                    {aboutUs}
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href={`/${locale}/contact`}
-                    className="block text-[1.4rem] text-slate-700 hover:text-slate-900 transition-colors duration-150"
-                  >
-                    {contactUs}
+                 <a href="mailto:beletrystyka@outlook.com" className="block text-[1.4rem] text-slate-700 hover:text-slate-900 transition-colors duration-150">
+                    beletrystyka@outlook.com
                   </a>
                 </li>
               </ul>

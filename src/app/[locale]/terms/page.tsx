@@ -8,6 +8,7 @@ import { Metadata } from 'next';
 import { headers } from 'next/headers';
 import { getPlatformConfig } from '@/lib/app-config';
 import { apiClient } from '@/lib/api-client';
+import { generateMetadata as generateSEOMetadata, SeoPageType } from '@/lib/seo';
 
 interface TermsPageProps {
   params: Promise<{
@@ -18,35 +19,11 @@ interface TermsPageProps {
 // ISG revalidate time: 24 hours (static content)
 export const revalidate = 86400;
 
+
+
 // Generate page metadata
-export async function generateMetadata({ params }: TermsPageProps): Promise<Metadata> {
-  const { locale } = await params;
-  
-  // Get device info and platform config for SEO
-  const headersList = await headers();
-  const deviceInfo = getDeviceFromHeaders(headersList);
-  const platformConfig = getPlatformConfig(deviceInfo);
-  
-  return {
-    title: `Terms of Service - ${platformConfig.appName}`,
-    description: `Terms of Service for ${platformConfig.appName}. Read our terms and conditions for using our novel reading platform.`,
-    keywords: 'terms of service, terms and conditions, user agreement, service terms',
-    openGraph: {
-      title: `Terms of Service - ${platformConfig.appName}`,
-      description: `Terms of Service for ${platformConfig.appName}. Read our terms and conditions for using our novel reading platform.`,
-      url: `/${locale}/terms`,
-      siteName: platformConfig.appName,
-      images: [
-        {
-          url: `${process.env.NEXT_PUBLIC_BASE_URL}/${platformConfig.logo}`,
-          width: 800,
-          height: 600,
-        },
-      ],
-      locale: locale,
-      type: 'website',
-    },
-  };
+export async function generateMetadata(defaultParams: any): Promise<Metadata> {
+  return await generateSEOMetadata({ params: defaultParams.params, pageType: SeoPageType.CUSTOM_PATH });
 }
 
 export default async function TermsPage({ params }: TermsPageProps) {

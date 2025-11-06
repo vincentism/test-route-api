@@ -315,6 +315,7 @@ class APIClient {
       case 'INVALID_TOKEN':
       case 'TOKEN_TIMEOUT':
       case 'BE_REPLACED':
+        debugger;
         this.accessToken = null;
         this.tokenExpiry = true;
 
@@ -394,9 +395,9 @@ class APIClient {
 
 
   async getNovelChapterList(id: string, locale?: string): Promise<NovelChapterListResponse> {
-    return this.request<NovelChapterListResponse>(`/api/novel/getChapterList?id=${id}&pageNum=1&pageSize=5000`, {
+    return this.request<NovelChapterListResponse>(`/api/novel/getChapterList?id=${id}&pageNum=1&pageSize=99`, {
       method: 'GET',
-      params: { id, pageNum: 1, pageSize: 5000 },
+      params: { id, pageNum: 1, pageSize: 99 },
       locale,
     });
   }

@@ -103,7 +103,7 @@ export default function NovelHeader({ novel, chapters, locale, novelId, dictiona
                             {/* 统计信息 */}
                             <div className="flex items-center gap-8 mb-4">
                                 <div className="text-sm text-gray-600">
-                                    <div className="font-semibold text-lg">{chapters.length} {t('novel.chapters')}</div>
+                                    <div className="font-semibold text-lg">{novel.lastChapterNum} {t('novel.chapters')}</div>
                                     {novel.wordCount && (
                                         <div>{novel.wordCount} {t('novel.words')}</div>
                                     )}

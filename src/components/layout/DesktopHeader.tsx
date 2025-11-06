@@ -41,8 +41,7 @@ export default function DesktopHeader({ locale, homeList, platformConfig, dictio
 
     return (
         <header className="bg-white shadow-sm fixed top-0 left-0 w-full z-40">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-                <div className="flex justify-between items-center">
+            <div className="w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
                     {/* Logo */}
                     <Link href="/" className="flex items-center space-x-3 hover:opacity-80 transition-opacity">
                         <Image
@@ -112,7 +111,6 @@ export default function DesktopHeader({ locale, homeList, platformConfig, dictio
                             {t('site.download')}
                         </button>
                     </nav>
-                </div>
             </div>
         </header>
     );
