@@ -107,33 +107,15 @@ export function useAppDownload({sourceCode, lang}: {sourceCode?: string, lang?: 
         // iOS: 先尝试唤起 app
         const platformConfig = getPlatformConfig({ type: 'mobile', platform: 'ios' });
 
-        if (platformConfig.openApp) {
-          // 绑定监听器检测是否成功唤起 app
-          bindAppLaunchListeners();
-
-          // 尝试唤起 app
-          window.location.href = platformConfig.openApp;
-        }
-
-        // 延迟后检查是否需要跳转应用商店
-        setTimeout(() => {
-          if (isAppLaunchedRef.current) {
-            return;
-          }
-
-          // 跳转到 iOS 应用商店
-          window.location.href = platformConfig.marketUrl!;
-        }, 2000);
+        window.location.href = platformConfig.marketUrl!;
       } else if (isAndroid()) {
         // Android: 直接跳转应用商店（延迟 300ms）
-        setTimeout(() => {
           const platformConfig = getPlatformConfig({ type: 'mobile', platform: 'android' });
           const storeUrl = platformConfig.storeUrl;
 
           if (storeUrl) {
             window.location.href = `${platformConfig.marketUrl}&referrer=${encodeURIComponent(encodeURIComponent(btoaUrl))}`;
           }
-        }, 300);
       }
     } catch (error) {
       console.error('Handle download failed:', error);

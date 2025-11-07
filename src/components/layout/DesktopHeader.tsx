@@ -36,7 +36,7 @@ export default function DesktopHeader({ locale, homeList, platformConfig, dictio
         id: item.id,
         label: item.title,
         value: item.id,
-        url: `/${locale}/stories/${item.title.replaceAll(' ', '-')}_${item.id}`
+        url: `/${locale}/stories/${item.title.replaceAll(' ', '-').replaceAll('?', '-').replaceAll('&', '-')}_${item.id}`
     })) || [];
 
     return (

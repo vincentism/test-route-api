@@ -26,7 +26,7 @@ export function NovelCard({
     return (
         <article className={`group relative h-full flex flex-col ${className}`}>
             <Link
-                href={`/${locale}/novel/${novel.title.replaceAll(' ', '-')}_${novel.id}`}
+                href={`/${locale}/novel/${novel.title.replaceAll(' ', '-').replaceAll('?', '-').replaceAll('&', '-')}_${novel.id}`}
                 className="relative h-full flex flex-col"
                 aria-label={`Read ${novel.title}`}
             >

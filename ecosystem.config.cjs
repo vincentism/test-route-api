@@ -2,12 +2,13 @@ module.exports = {
   apps: [
     {
       name: 'novel-seo',
-      script: './server.js',
-      instances: 'max', // 使用所有可用的 CPU 核心
-      exec_mode: 'cluster',
+      script: 'node_modules/next/dist/bin/next',
+      args: 'start -p 9000',
+      instances: 1, // Windows 下建议使用单实例，避免兼容性问题
+      exec_mode: 'fork',
       env: {
         NODE_ENV: 'production',
-        PORT: 3000,
+        PORT: 9000,
       },
       // 日志配置
       error_file: './logs/err.log',

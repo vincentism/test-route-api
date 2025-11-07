@@ -22,6 +22,11 @@ export default function Error({ error, reset }: ErrorPageProps) {
   const locale = (params?.locale as Locale) || 'en';
   const [dictionary, setDictionary] = useState<Dictionary | null>(null);
   const [isMobile, setIsMobile] = useState(false);
+  
+  // 仅在服务端记录错误
+  if(typeof window === 'undefined'){
+    console.error('Error details:', error);
+  }
 
   // 客户端加载字典
   useEffect(() => {
@@ -67,12 +72,6 @@ export default function Error({ error, reset }: ErrorPageProps) {
     backToHome: error500?.backToHome || 'Back to Home',
   };
 
-  // 记录错误信息（开发环境）
-  useEffect(() => {
-    if (process.env.NODE_ENV === 'development') {
-      console.error('Error details:', error);
-    }
-  }, [error]);
 
   return (
     <div className="min-h-screen flex items-center justify-center px-4 py-12 sm:px-6 lg:px-8 bg-gray-50 dark:bg-gray-900">

@@ -48,7 +48,6 @@ export default function QRCode({
         };
         
         img.onerror = () => {
-            console.warn('Failed to load logo image:', logoPath);
             setLogoImage(null);
         };
         

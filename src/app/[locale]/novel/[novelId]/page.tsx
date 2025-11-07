@@ -28,14 +28,14 @@ export async function generateMetadata(defaultParams: any): Promise<Metadata> {
   return await generateSEOMetadata({ params: defaultParams.params, pageType: SeoPageType.NOVEL_DETAIL});
 }
 
-export default async function Novel({ params, searchParams }: NovelPageProps) {
+export default async function Novel({ params }: NovelPageProps) {
   const { locale, novelId } = await params;
   const headersList = await headers();
 
   // 1. 确定缓存策略
-  const searchParamsObj = searchParams ? new URLSearchParams(Object.entries(searchParams).map(([k, v]) => [k, String(v)])) : undefined;
-  const cacheStrategy = await getCacheStrategyForRequest(headersList, searchParamsObj);
-  logCacheStrategy(cacheStrategy, `/novel/${novelId}`);
+  // const searchParamsObj = searchParams ? new URLSearchParams(Object.entries(searchParams).map(([k, v]) => [k, String(v)])) : undefined;
+  // const cacheStrategy = await getCacheStrategyForRequest(headersList, searchParamsObj);
+  // logCacheStrategy(cacheStrategy, `/novel/${novelId}`);
 
   // 2. 获取设备信息
   const deviceInfo = getDeviceFromHeaders(headersList);

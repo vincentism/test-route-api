@@ -127,7 +127,7 @@ export default function NovelHeader({ novel, chapters, locale, novelId, dictiona
                         <div className="flex items-center justify-between">
                             <div className="flex gap-4">
                                 <Link
-                                    href={`/${locale}/novel/${novelId}/${chapters[0]?.title.replaceAll(' ', '-')}_${chapters[0]?.id}`}
+                                    href={`/${locale}/novel/${novelId}/${chapters[0]?.title.replaceAll(' ', '-').replaceAll('?', '-').replaceAll('&', '-')}_${chapters[0]?.id}`}
                                     className="bg-[var(--color-primary)] text-white px-8 py-3 rounded-lg font-semibold hover:bg-[var(--color-primary-light)] transition-all duration-200 shadow-sm hover:shadow-md flex items-center gap-2"
                                 >
                                     <Icon name="book" size={18} />

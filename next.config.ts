@@ -5,7 +5,7 @@ const nextConfig: NextConfig = {
   output: 'standalone',
 
   images: {
-    domains: ['localhost', '127.0.0.1', 'novel.tentoostorage.com','cos.ficspire.com'],
+    domains: ['localhost', '127.0.0.1', 'novel.tentoostorage.com','cos.ficspire.com','static.novellairs.com'],
     // 确保本地静态资源可以正常加载
     unoptimized: false,
   },

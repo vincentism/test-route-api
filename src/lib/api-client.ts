@@ -18,8 +18,8 @@ const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
 
 // Static headers configuration (without locale-specific values)
 const BASE_HEADERS = {
-  'device-id': '932ca4e9e2ab48f69a4d5ee1ec1d6b6307459a5f821748dd926772dd06b8e12e',
-  'device-language': 'en',
+  'device-id':  process.env.NODE_ENV === 'development' ? '932ca4e9e2ab48f69a4d5ee1ec1d6b6307459a5f821748dd926772dd06b8e12e' : 'a3f8c7e2b5d491a6c8e3f7a2b4d6e8f1c9a2b5d8e3f6a7c8b9d2e5f8a1b4c7d6',
+  'device-language': process.env.NODE_ENV === 'development' ? 'en' : (global as any).deviceLanguage,
   'madId': 'd09ae31c-a41c-422c-9772-fd52c95b3029',
   'appId': appConfig.appId,
   'appVersion': '1.3.1',
@@ -119,7 +119,6 @@ function getTimezoneByCountry(country: string): string {
 
 class APIClient {
   private static instance: APIClient;
-  private accessToken: string | null = null;
   private tokenExpiry: boolean = false;
   private isLoggingIn: boolean = false;
   private loginPromise: Promise<string> | null = null;
@@ -148,10 +147,10 @@ class APIClient {
     return APIClient.instance;
   }
 
-  private async getHeaders(locale?: string): Promise<HeadersInit> {
-    const token = await this.getValidToken();
-    if(!this.accessToken){
-       this.accessToken = token;
+  private async getHeaders(locale?: string, isGetToken = true): Promise<HeadersInit> {
+    const token = isGetToken ? await this.getValidToken() : (global as any).accessToken;
+    if(!(global as any).accessToken){
+       (global as any).accessToken = token;
     }
     const dynamicHeaders = await getDynamicHeaders(locale);
     return {
@@ -168,7 +167,7 @@ class APIClient {
       const tokenFromHeader = headersList.get('x-device-token');
 
       if (tokenFromHeader && !this.tokenExpiry) {
-        this.accessToken = tokenFromHeader;
+        (global as any).accessToken = tokenFromHeader;
        return tokenFromHeader
       }
     } catch {
@@ -176,8 +175,8 @@ class APIClient {
     }
 
     // 如果已有有效 token，直接返回
-    if (this.accessToken && !this.tokenExpiry) {
-      return this.accessToken;
+    if ((global as any).accessToken && !this.tokenExpiry) {
+      return (global as any).accessToken;
     }
 
     // 如果已经在登录中，等待当前登录完成（重要：避免重复登录）
@@ -203,12 +202,12 @@ class APIClient {
 
     // 立即创建登录 Promise
     if (!this.loginPromise) {
+      console.log('开始登录');
       this.loginPromise = this.deviceLogin();
     }
 
     try {
       const token = await this.loginPromise;
-
       // 通知队列中等待的请求
       this.loginQueue.forEach(({ resolve }) => resolve(token));
       this.loginQueue = [];
@@ -216,7 +215,7 @@ class APIClient {
       return token;
     } catch (error) {
       // 清除失败的 token 信息
-      this.accessToken = null;
+      (global as any).accessToken = null;
 
       // 通知队列中等待的请求登录失败
       this.loginQueue.forEach(({ reject }) => reject(error as Error));
@@ -224,6 +223,7 @@ class APIClient {
 
       throw error;
     } finally {
+      console.log('登录完成');
       this.isLoggingIn = false;
       this.loginPromise = null;
     }
@@ -254,11 +254,13 @@ class APIClient {
       const data: LoginResponse = await response.json();
 
       if (!data.success || !data.data?.accessToken) {
+        console.log('登录失败', data);
         throw new Error(data.msg || 'Device login failed');
       }
 
       // Store token with 24 hour expiry (adjust as needed)
-      this.accessToken = data.data.accessToken;
+      (global as any).accessToken = data.data.accessToken;
+      console.log('登录成功', data.data.accessToken);
       this.tokenExpiry = false;
 
       // Save to persistent storage on server
@@ -275,6 +277,7 @@ class APIClient {
     const method = options.method || 'GET';
     const fullUrl = `${BASE_URL}${endpoint}`;
     const { locale, ...fetchOptions } = options;
+    const oldToken = (global as any).accessToken;
 
 
     // 检查是否应该使用缓存
@@ -286,8 +289,8 @@ class APIClient {
       }
     }
 
-
-    const headers = await this.getHeaders(locale);
+    debugLog([`fetch ${fullUrl}`]);
+    const headers = await this.getHeaders(locale, !fullUrl.includes('/api/config'));
     const response = await fetch(fullUrl, {
       ...fetchOptions,
       headers: {
@@ -304,15 +307,18 @@ class APIClient {
     }
 
     const jsonBody = await response.json();
-    debugLog([`${method} ${fullUrl}`, jsonBody]);
+    // debugLog([`${method} ${fullUrl}`, jsonBody]);
+    debugLog([`${method} ${fullUrl}`]);
 
     switch (jsonBody.code) {
       case 'INVALID_TOKEN':
       case 'TOKEN_TIMEOUT':
       case 'BE_REPLACED':
-        debugger;
-        this.accessToken = null;
-        this.tokenExpiry = true;
+        if((global as any).accessToken && oldToken === (global as any).accessToken) {
+          console.log('token过期，重新登录');
+          (global as any).accessToken = null;
+          this.tokenExpiry = true;
+        }
 
         const newHeaders = await this.getHeaders(locale);
         const retryResponse = await fetch(fullUrl, {

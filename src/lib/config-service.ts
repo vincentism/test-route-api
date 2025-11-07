@@ -23,10 +23,9 @@ class ConfigService {
   }
 
   async getConfig(forceRefresh = false): Promise<ConfigData> {
-    const now = Date.now();
 
     // Return cached config if still valid
-    if (!forceRefresh && this.config && (now - this.lastFetchTime) < this.CACHE_DURATION) {
+    if (this.config && !forceRefresh) {
       return this.config;
     }
 
@@ -41,7 +40,6 @@ class ConfigService {
     try {
       const config = await this.configLoadPromise;
       this.config = config;
-      this.lastFetchTime = now;
       return config;
     } finally {
       this.configLoadPromise = null;

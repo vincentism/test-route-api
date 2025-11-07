@@ -11,7 +11,7 @@ services:
       - NODE_ENV=production
       - PORT=3000
     volumes:
-      # 持久化日志
+      # PM2 和应用日志
       - ./logs:/app/logs
     networks:
       - novel-network

@@ -70,6 +70,9 @@ COPY --chown=nextjs:nodejs ecosystem.config.cjs ./
 # Copy package files for PM2 to work properly
 COPY --chown=nextjs:nodejs package.json ./
 
+# Create .next directory and set proper permissions
+RUN mkdir -p .next/cache && chown -R nextjs:nodejs .next
+
 # Switch to non-root user
 USER nextjs
 

@@ -22,7 +22,7 @@ export const appConfig: AppConfig = {
     packageName: 'com.novelstory.novefic',
     scheme: 'novefic',
     logo: 'icons/nf_logo.webp',
-    appId: '4100000',
+    appId: '4100002',
     appName: 'NoveFic',
     storeUrl: 'https://play.google.com/store/apps/details?id=com.novelstory.novefic',
     marketUrl: 'market://details?id=com.novelstory.novefic'

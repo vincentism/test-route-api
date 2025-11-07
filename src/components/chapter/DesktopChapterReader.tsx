@@ -213,7 +213,7 @@ export default function DesktopChapterReader({
                     <nav className="flex justify-center gap-4 mb-8" aria-label={t('reader.chapterNavigation')}>
                         {prevChapter ? (
                             <Link
-                                href={`/${locale}/novel/${novelId}/${prevChapter.title.replaceAll(' ', '-')}_${prevChapter.id}`}
+                                href={`/${locale}/novel/${novelId}/${prevChapter.title.replaceAll(' ', '-').replaceAll('?', '-').replaceAll('&', '-')}_${prevChapter.id}`}
                                 className="group relative px-8 py-4 bg-gradient-to-r from-slate-50 to-white border-2 border-slate-200 text-slate-700 rounded-xl font-semibold hover:border-[var(--color-primary)]/40 hover:shadow-lg hover:shadow-[var(--color-primary)]/10 hover:-translate-y-0.5 transition-all duration-300 ease-out"
                                 aria-label={`${t('reader.prevChapter')}: ${prevChapter.title}`}
                             >
@@ -237,7 +237,7 @@ export default function DesktopChapterReader({
 
                         {nextChapter ? (
                             <Link
-                                href={`/${locale}/novel/${novelId}/${nextChapter.title.replaceAll(' ', '-')}_${nextChapter.id}`}
+                                href={`/${locale}/novel/${novelId}/${nextChapter.title.replaceAll(' ', '-').replaceAll('?', '-').replaceAll('&', '-')}_${nextChapter.id}`}
                                 className="group relative px-8 py-4 bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-primary-light)] text-white rounded-xl font-semibold hover:shadow-lg hover:shadow-[var(--color-primary)]/30 hover:-translate-y-0.5 transition-all duration-300 ease-out"
                                 aria-label={`${t('reader.nextChapter')}: ${nextChapter.title}`}
                             >
@@ -275,7 +275,7 @@ export default function DesktopChapterReader({
                             {chapterList.list.slice(0, 6).map((chapterItem, index) => (
                                 <article key={chapterItem.id} className="group">
                                     <Link
-                                        href={`/${locale}/novel/${novelId}/${chapterItem.title.replaceAll(' ', '-')}_${chapterItem.id}`}
+                                        href={`/${locale}/novel/${novelId}/${chapterItem.title.replaceAll(' ', '-').replaceAll('?', '-').replaceAll('&', '-')}_${chapterItem.id}`}
                                         className="block relative reader-surface rounded-lg p-4 border border-[var(--reader-border)] hover:border-[var(--color-primary)]/40 transition-all duration-300 ease-out hover:shadow-md hover:shadow-[var(--color-primary)]/10 hover:-translate-y-0.5"
                                         aria-label={`${t('novel.readChapter')} ${chapterItem.chapterNum}: ${chapterItem.title}`}
                                         style={{

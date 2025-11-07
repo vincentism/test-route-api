@@ -35,7 +35,7 @@ export default function ChapterPreview({ firstChapter, novelId, locale, dictiona
                 </h2>
             </header>
             <div className="relative">
-                <div className={`prose prose-gray max-w-none transition-all duration-500 ease-out ${isExpanded ? '' : 'line-clamp-3'
+                <div className={`prose prose-gray max-w-none transition-all duration-500 ease-out ${isExpanded ? '' : 'line-clamp-6'
                   }`}>
                     <div className="whitespace-pre-wrap text-gray-700 leading-relaxed text-base">
                         {firstChapter.content}
@@ -65,7 +65,7 @@ export default function ChapterPreview({ firstChapter, novelId, locale, dictiona
             {/* 操作按钮区域 */}
             <div className="flex flex-col sm:flex-row gap-4 mt-8 pt-6 border-t border-gray-200/60">
                 <Link
-                    href={`/${locale}/novel/${novelId}/${firstChapter.title.replaceAll(' ', '-')}_${firstChapter.id}`}
+                    href={`/${locale}/novel/${novelId}/${firstChapter.title.replaceAll(' ', '-').replaceAll('?', '-').replaceAll('&', '-')}_${firstChapter.id}`}
                     className="group relative bg-[var(--color-primary)] text-white px-8 py-3 rounded-2xl font-semibold shadow-lg shadow-[var(--color-primary)]/20 hover:shadow-xl hover:shadow-[var(--color-primary)]/30 hover:-translate-y-1 transition-all duration-300 ease-out overflow-hidden text-center"
                 >
                     <div className="absolute inset-0 bg-[var(--color-primary-hover)] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>

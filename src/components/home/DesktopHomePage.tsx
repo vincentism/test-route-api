@@ -30,12 +30,12 @@ export default function DesktopHomePage({ homeData, locale, dictionary }: Deskto
       {/* 页面标题区域 */}
       <header className="flex items-center flex-col justify-center relative bg-[url('/images/home-banner.png')] bg-cover bg-center bg-no-repeat h-[15.83vw]">
         <div className="relative inline-block">
-          <h1 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-[var(--color-primary)] via-[var(--color-primary-light)] to-[var(--color-primary-dark)] bg-clip-text text-transparent mb-4">
+          <h1 className="text-5xl md:text-6xl font-bold bg-gradient-to-r from-[var(--color-primary)] via-[var(--color-primary-light)] to-[var(--color-primary-dark)] bg-clip-text text-transparent mb-4">
             {welcomeTitle}
           </h1>
           <div className="absolute -bottom-2 left-1/2 transform -translate-x-1/2 w-24 h-1 bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-primary-light)] rounded-full"></div>
         </div>
-        <p className="text-slate-600 text-lg mt-6 max-w-2xl mx-auto leading-relaxed">
+        <p className="text-slate-400 text-2xl mt-6 max-w-2xl mx-auto leading-relaxed">
           {welcomeSubtitle}
         </p>
       </header>

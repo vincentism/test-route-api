@@ -284,7 +284,7 @@ export function Style2({ title, columnData, locale, dictionary, animationDelay =
                                         style={{ animationDelay: `${novelIndex * 100}ms` }}
                                     >
                                         <Link 
-                                            href={`/${locale}/novel/${novel.title.replaceAll(' ', '-')}_${novel.id}`} 
+                                            href={`/${locale}/novel/${novel.title.replaceAll(' ', '-').replaceAll('?', '-').replaceAll('&', '-')}_${novel.id}`} 
                                             className="flex w-full p-4"
                                             aria-label={`Read ${novel.title}`}
                                         >

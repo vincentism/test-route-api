@@ -28,6 +28,8 @@ function replacePlaceholders(template: string, data: Record<string, any>): strin
   });
 }
 
+const domain = process.env.NEXT_PUBLIC_BASE_URL;
+
 /**
  * 使用占位符替换生成SEO数据
  */
@@ -94,7 +96,7 @@ export function generateSeoFromTemplate(
   }, };
 }
 
-const domain = 'https://beletrystyka.com';
+
 
 export async function generateMetadata({ params, pageType }: { params: any, pageType: SeoPageType }): Promise<Metadata> {
   let { locale, homeId, novelId, chapterId } = await params;

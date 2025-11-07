@@ -3,7 +3,6 @@ import { configService } from '@/lib/config-service';
 import { getDeviceFromHeaders } from '@/lib/device-detection';
 import { detectUserLocale, getCountryByLocale, getDefaultLocale, getSupportedLocales, isValidLocale, updateLocaleConfig } from '@/lib/i18n';
 import { NextRequest, NextResponse } from 'next/server';
-import { apiClient } from './lib/api-client';
 
 /**
  * 根据国家代码获取时区
@@ -44,7 +43,7 @@ export async function middleware(request: NextRequest) {
   // 获取内容语言配置
   let config;
   try {
-    config = await configService.getConfig();
+    config = await configService.getConfig(request.nextUrl.searchParams.get('forceRefresh') === 'true');
     // 更新语言配置
     updateLocaleConfig(config.langList);
   } catch (error) {
@@ -89,16 +88,17 @@ export async function middleware(request: NextRequest) {
   requestHeaders.set('x-timezone', getTimezoneByCountry(country));
 
   // 2. 🔑 如果 Edge Runtime 已经获取了 token，通过 header 传递
-  if (config) {
-    try {
-      const token = await apiClient.getValidToken();
-      if (token) {
-        requestHeaders.set('x-device-token', token);
-      }
-    } catch {
-      // 忽略错误，让 Node.js Runtime 自己登录
-    }
-  }
+  // if (config) {
+  //   try {
+  //     const token = await apiClient.getValidToken();
+  //     if (token) {
+  //       requestHeaders.set('x-device-token', token);
+  //     }
+  //   } catch {
+  //     console.warn('⚠️ Middleware获取token失败，将由Node.js Runtime处理登录');
+  //     // 忽略错误，让 Node.js Runtime 自己登录
+  //   }
+  // }
 
   const response = NextResponse.next({
     request: {
@@ -114,7 +114,7 @@ export async function middleware(request: NextRequest) {
   } else if (pathname.includes('/category/')) {
     pageType = 'category';
   }
-
+ 
   // 🎯 智能缓存策略：根据用户类型动态调整缓存头
   // 传入原始请求头，让缓存系统识别用户类型（爬虫/普通用户/登录用户/预览）
   addCacheHeaders(response, pageType, deviceInfo.type, locale, request.headers);
