@@ -33,7 +33,10 @@ export default function MobileNovelDetail({
   dictionary 
 }: MobileNovelDetailProps) {
   const { t } = useTranslation({ dictionary });
-  const { handleDownload } = useAppDownload(novel.code, locale);
+  const { handleDownload } = useAppDownload({
+    sourceCode: novel.code,
+    lang: locale,
+  });
   
   // 状态管理
   const [showBackToTop, setShowBackToTop] = useState(false);
@@ -168,6 +171,8 @@ export default function MobileNovelDetail({
             nextUrl={`/${locale}/novel/${novelId}/${chapters[1]?.title.replaceAll(' ', '-')}_${chapters[1]?.id}`} 
             firstChapter={firstChapter} 
             dictionary={dictionary} 
+            locale={locale}
+            novel={novel}
           />
         </section>
 
@@ -207,7 +212,7 @@ export default function MobileNovelDetail({
                           className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                         />
                       </div>
-                      <h3 className="text-[1.4rem] font-semibold text-gray-900 line-clamp-2 group-hover:text-pink-600 transition-colors mb-[0.4rem] leading-[1.8rem]">
+                      <h3 className="text-[1.4rem] font-semibold text-gray-900 line-clamp-2 group-hover:text-pink-600 transition-colors mb-[0.4rem] leading-[1.8rem] h-[3.7rem]">
                         {relatedNovel.title}
                       </h3>
                       <p className="text-[1.2rem] text-gray-500">{t('novel.title')}</p>

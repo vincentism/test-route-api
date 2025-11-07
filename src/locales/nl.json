@@ -1,0 +1,188 @@
+{
+    "site": {
+        "name": "FicSpire",
+        "tagline": "Download het boek gratis",
+        "download": "Downloaden",
+        "welcomeTitle": "Welkom bij {siteName}",
+        "welcomeSubtitle": "Ontdek {siteName} en vind je volgende favoriete verhaal"
+    },
+    "navigation": {
+        "home": "Home",
+        "categories": "Categorieën",
+        "trending": "Trending",
+        "library": "Mijn Bibliotheek"
+    },
+    "novel": {
+        "read": "Lezen",
+        "download": "Downloaden",
+        "share": "Delen",
+        "bookmark": "Bladwijzer",
+        "chapters": "Hoofdstukken",
+        "author": "Auteur",
+        "genre": "Genre",
+        "rating": "Beoordeling",
+        "readNow": "Nu Lezen",
+        "viewMoreChapters": "Meer Hoofdstukken Bekijken",
+        "viewAllChapters": "Alle Hoofdstukken in App Bekijken",
+        "totalChapters": "Totaal Hoofdstukken",
+        "introduction": "Introductie",
+        "relatedNovels": "Gerelateerde Romans",
+        "lastUpdated": "Laatst Bijgewerkt",
+        "addToLibrary": "Toevoegen aan bibliotheek",
+        "words": "woorden",
+        "title": "Roman",
+        "overview": "Overzicht",
+        "catalog": "Catalogus",
+        "synopsis": "Synopsis",
+        "latestChapter": "Laatste hoofdstuk",
+        "showMore": "Meer Tonen",
+        "showLess": "Minder Tonen",
+        "moreChapters": "Meer Hoofdstukken",
+        "scanCodeToRead": "SCAN CODE OM TE LEZEN IN APP",
+        "shareTheBook": "Het boek delen",
+        "firstChapter": "Eerste Hoofdstuk",
+        "readChapter": "Hoofdstuk lezen",
+        "status": {
+            "completed": "Voltooid",
+            "ongoing": "Bezig"
+        }
+    },
+    "common": {
+        "loading": "Laden...",
+        "error": "Er is iets misgegaan",
+        "retry": "Probeer opnieuw",
+        "search": "Zoeken",
+        "filter": "Filter",
+        "sort": "Sorteren",
+        "linkCopied": "Link gekopieerd naar klembord!",
+        "more": "Meer",
+        "allNovels": "Alle Romans",
+        "share": "Delen",
+        "copyLink": "Link kopiëren",
+        "close": "Sluiten"
+    },
+    "language": {
+        "select": "Selecteer Taal",
+        "current": "Huidige Taal"
+    },
+    "header": {
+        "stories": "Verhalen",
+        "categories": "Categorieën",
+        "language": "Taal"
+    },
+    "reader": {
+        "settings": "Leesinstellingen",
+        "fontSize": "Lettergrootte",
+        "theme": "Thema",
+        "lineHeight": "Regelhoogte",
+        "fontWeight": "Letterdikte",
+        "currentSize": "Huidige Grootte",
+        "themes": {
+            "light": "Standaard",
+            "green": "Oogbescherming",
+            "brown": "Bruin Papier",
+            "dark": "Donker"
+        },
+        "lineHeights": {
+            "tight": "Strak",
+            "normal": "Normaal",
+            "relaxed": "Ontspannen"
+        },
+        "fontWeights": {
+            "normal": "Normaal",
+            "medium": "Cursief",
+            "semibold": "Vet"
+        },
+        "reset": "Reset naar Standaard",
+        "catalog": "Catalogus",
+        "dayMode": "Dag",
+        "nightMode": "Nacht",
+        "viewMoreChapters": "Meer Hoofdstukken Bekijken",
+        "viewAllInApp": "Alle Hoofdstukken in App Bekijken",
+        "nextChapter": "Volgend Hoofdstuk",
+        "prevChapter": "Vorig Hoofdstuk",
+        "download": "Downloaden",
+        "next": "Volgende",
+        "prev": "Vorige",
+        "chapterList": "Hoofdstukkenlijst",
+        "totalChaptersTitle": "Totaal Hoofdstukken",
+        "chaptersAvailable": "hoofdstukken beschikbaar",
+        "currentChapter": "Huidig",
+        "downloadApp": "App Downloaden",
+        "relatedNovels": "Gerelateerde Romans",
+        "youMayAlsoLike": "Dit Vind Je Misschien Ook Leuk",
+        "discoverMore": "Ontdek meer geweldige verhalen",
+        "discoverMoreContent": "Ontdek meer geweldige inhoud",
+        "views": "weergaven",
+        "readingProgress": "Leesvoortgang",
+        "backToNovelDetail": "Terug naar romandetails",
+        "share": "Delen",
+        "startReading": "Begin met Lezen",
+        "unlockPrompt": {
+            "title": "Meer lezen?",
+            "description": "Dit hoofdstuk vereist ontgrendeling. Download onze app om door te lezen en al het premiumcontent te ontgrendelen!",
+            "downloadButton": "App downloaden om door te gaan",
+            "benefits": "Ontgrendel alle hoofdstukken, geniet van reclamevrij lezen en krijg toegang tot exclusieve content"
+        }
+    },
+    "appDownload": {
+        "tooltip": "App Downloaden",
+        "downloadNow": "Nu Downloaden",
+        "download": "App Downloaden",
+        "elegantDownload": "Downloaden",
+        "titles": {
+            "modern": "Download App Ervaring",
+            "elegant": "Draag Mooi Lezen Met Je Mee",
+            "minimal": "Ontdek Een Betere Leeservaring"
+        },
+        "descriptions": {
+            "modern": [
+                "🌸 Lees vloeiender met de app, geniet altijd en overal van je favoriete romans~",
+                "💕 Geen advertentie-onderbrekingen, focus op je leestijd, download nu!",
+                "✨ Markeer je favoriete romans, lees offline, maak van lezen een gewoonte!"
+            ],
+            "elegant": [
+                "📖 Een elegante leeservaring, laat het verhaal langzaam in je hart stromen",
+                "🎀 Een pure leesomgeving, geen pop-ups, alleen geweldige boeken voor jou",
+                "🌺 Gepersonaliseerde boekenlijst, bewaar je lijst voor altijd"
+            ],
+            "minimal": [
+                "📚 Vloeiender lezen, snellere updates, alles in de app voor jou",
+                "🦋 Schone interface, laat lezen terugkeren naar zuiverheid",
+                "⭐ Bladwijzer met één klik, offline lezen, laat geen goed boek in de steek"
+            ]
+        }
+    },
+    "footer": {
+        "siteName": "FicSpire",
+        "appDescription": "Lees duizenden romans altijd en overal. Ontdek vandaag je volgende favoriete verhaal.",
+        "downloadApp": "App Downloaden",
+        "downloadIOS": "Downloaden voor iOS",
+        "downloadAndroid": "Downloaden voor Android",
+        "aboutUs": "Over Ons",
+        "contactUs": "Contact Opnemen",
+        "privacyPolicy": "Privacybeleid",
+        "termsOfService": "Servicevoorwaarden",
+        "copyright": "© {{year}} {{appName}}. Alle rechten voorbehouden."
+    },
+    "promoBanner": {
+        "message": "Je boek niet gevonden? Ontdek alle boeken gratis",
+        "open": "Openen",
+        "close": "Sluiten"
+    },
+    "error": {
+        "404": {
+            "title": "Pagina niet gevonden",
+            "subtitle": "Oeps! De pagina die je zoekt, bestaat niet.",
+            "description": "De pagina die je probeert te openen is mogelijk verplaatst, verwijderd of heeft nooit bestaan.",
+            "backToHome": "Terug naar home"
+        },
+        "500": {
+            "title": "Serverfout",
+            "subtitle": "Er ging iets mis aan onze kant.",
+            "description": "We ondervinden technische problemen. Probeer het later opnieuw.",
+            "retry": "Probeer opnieuw",
+            "backToHome": "Terug naar home"
+        }
+    }
+}

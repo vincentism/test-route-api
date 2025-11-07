@@ -9,14 +9,17 @@ import { Dictionary } from "@/lib/dictionaries";
 
 interface PromoBannerProps {
   dictionary?: Dictionary;
+  lang?: string;
 }
 
 /**
  * 推广横幅组件
  * 移动端专用
  */
-export default function PromoBanner({ dictionary }: PromoBannerProps) {
-  const { handleDownload } = useAppDownload();
+export default function PromoBanner({ dictionary, lang }: PromoBannerProps) {
+  const { handleDownload } = useAppDownload({
+    lang: lang || '',
+  });
   const { t } = useTranslation({ dictionary });
   const [isVisible, setIsVisible] = useState(true);
 

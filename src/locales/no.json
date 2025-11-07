@@ -1,0 +1,188 @@
+{
+    "site": {
+        "name": "FicSpire",
+        "tagline": "Last ned boken gratis",
+        "download": "Last ned",
+        "welcomeTitle": "Velkommen til {siteName}",
+        "welcomeSubtitle": "Oppdag {siteName} og finn din neste favoritthistorie"
+    },
+    "navigation": {
+        "home": "Hjem",
+        "categories": "Kategorier",
+        "trending": "Populært",
+        "library": "Mitt Bibliotek"
+    },
+    "novel": {
+        "read": "Les",
+        "download": "Last ned",
+        "share": "Del",
+        "bookmark": "Bokmerke",
+        "chapters": "Kapitler",
+        "author": "Forfatter",
+        "genre": "Sjanger",
+        "rating": "Vurdering",
+        "readNow": "Les Nå",
+        "viewMoreChapters": "Se Flere Kapitler",
+        "viewAllChapters": "Se Alle Kapitler i Appen",
+        "totalChapters": "Totalt Kapitler",
+        "introduction": "Introduksjon",
+        "relatedNovels": "Relaterte Romaner",
+        "lastUpdated": "Sist Oppdatert",
+        "addToLibrary": "Legg til i bibliotek",
+        "words": "ord",
+        "title": "Roman",
+        "overview": "Oversikt",
+        "catalog": "Katalog",
+        "synopsis": "Synopsis",
+        "latestChapter": "Siste kapittel",
+        "showMore": "Vis Mer",
+        "showLess": "Vis Mindre",
+        "moreChapters": "Flere Kapitler",
+        "scanCodeToRead": "SKANN KODEN FOR Å LESE I APPEN",
+        "shareTheBook": "Del boken",
+        "firstChapter": "Første Kapittel",
+        "readChapter": "Les kapittel",
+        "status": {
+            "completed": "Fullført",
+            "ongoing": "Pågående"
+        }
+    },
+    "common": {
+        "loading": "Laster...",
+        "error": "Noe gikk galt",
+        "retry": "Prøv igjen",
+        "search": "Søk",
+        "filter": "Filtrer",
+        "sort": "Sorter",
+        "linkCopied": "Lenke kopiert til utklippstavle!",
+        "more": "Mer",
+        "allNovels": "Alle Romaner",
+        "share": "Del",
+        "copyLink": "Kopier lenke",
+        "close": "Lukk"
+    },
+    "language": {
+        "select": "Velg Språk",
+        "current": "Nåværende Språk"
+    },
+    "header": {
+        "stories": "Historier",
+        "categories": "Kategorier",
+        "language": "Språk"
+    },
+    "reader": {
+        "settings": "Leseinnstillinger",
+        "fontSize": "Skriftstørrelse",
+        "theme": "Tema",
+        "lineHeight": "Linjehøyde",
+        "fontWeight": "Skrifttykkelse",
+        "currentSize": "Nåværende Størrelse",
+        "themes": {
+            "light": "Standard",
+            "green": "Øyebeskyttelse",
+            "brown": "Brunt Papir",
+            "dark": "Mørk"
+        },
+        "lineHeights": {
+            "tight": "Tett",
+            "normal": "Normal",
+            "relaxed": "Avslappet"
+        },
+        "fontWeights": {
+            "normal": "Normal",
+            "medium": "Kursiv",
+            "semibold": "Fet"
+        },
+        "reset": "Tilbakestill til Standard",
+        "catalog": "Katalog",
+        "dayMode": "Dag",
+        "nightMode": "Natt",
+        "viewMoreChapters": "Se Flere Kapitler",
+        "viewAllInApp": "Se Alle Kapitler i Appen",
+        "nextChapter": "Neste Kapittel",
+        "prevChapter": "Forrige Kapittel",
+        "download": "Last ned",
+        "next": "Neste",
+        "prev": "Forrige",
+        "chapterList": "Kapittelliste",
+        "totalChaptersTitle": "Totalt Kapitler",
+        "chaptersAvailable": "kapitler tilgjengelig",
+        "currentChapter": "Nåværende",
+        "downloadApp": "Last ned App",
+        "relatedNovels": "Relaterte Romaner",
+        "youMayAlsoLike": "Du Liker Kanskje Også",
+        "discoverMore": "Oppdag flere fantastiske historier",
+        "discoverMoreContent": "Oppdag mer fantastisk innhold",
+        "views": "visninger",
+        "readingProgress": "Leseframgang",
+        "backToNovelDetail": "Tilbake til romandetaljer",
+        "share": "Del",
+        "startReading": "Begynn å Lese",
+        "unlockPrompt": {
+            "title": "Vil du lese mer?",
+            "description": "Dette kapittelet krever opplåsing. Last ned appen vår for å fortsette å lese og låse opp alt premiuminnhold!",
+            "downloadButton": "Last ned app for å fortsette",
+            "benefits": "Lås opp alle kapitler, nyt reklamefri lesing og få tilgang til eksklusivt innhold"
+        }
+    },
+    "appDownload": {
+        "tooltip": "Last ned App",
+        "downloadNow": "Last ned Nå",
+        "download": "Last ned App",
+        "elegantDownload": "Last ned",
+        "titles": {
+            "modern": "Last ned App-opplevelse",
+            "elegant": "Ta Med Deg Vakker Lesing",
+            "minimal": "Oppdag en Bedre Leseopplevelse"
+        },
+        "descriptions": {
+            "modern": [
+                "🌸 Les mer flytende med appen, nyt favorittromaner når som helst, hvor som helst~",
+                "💕 Ingen reklamepauser, fokuser på lesetiden din, last ned nå!",
+                "✨ Bokmerk favorittromaner, les offline, gjør lesing til en vane!"
+            ],
+            "elegant": [
+                "📖 En elegant leseopplevelse, la historien flyte sakte i hjertet ditt",
+                "🎀 Et rent lesemiljø, ingen pop-ups, bare flotte bøker for deg",
+                "🌺 Personlig bokliste, ta vare på listen din for alltid"
+            ],
+            "minimal": [
+                "📚 Mer flytende lesing, raskere oppdateringer, alt i appen for deg",
+                "🦋 Rent grensesnitt, la lesing returnere til renhet",
+                "⭐ Bokmerke med ett klikk, offline lesing, skuff ikke noen god bok"
+            ]
+        }
+    },
+    "footer": {
+        "siteName": "FicSpire",
+        "appDescription": "Les tusenvis av romaner når som helst, hvor som helst. Oppdag din neste favoritthistorie i dag.",
+        "downloadApp": "Last ned App",
+        "downloadIOS": "Last ned for iOS",
+        "downloadAndroid": "Last ned for Android",
+        "aboutUs": "Om Oss",
+        "contactUs": "Kontakt Oss",
+        "privacyPolicy": "Personvernregler",
+        "termsOfService": "Tjenestevilkår",
+        "copyright": "© {{year}} {{appName}}. Alle rettigheter reservert."
+    },
+    "promoBanner": {
+        "message": "Fant du ikke boken din? Utforsk alle bøker gratis",
+        "open": "Åpne",
+        "close": "Lukk"
+    },
+    "error": {
+        "404": {
+            "title": "Siden ble ikke funnet",
+            "subtitle": "Oops! Siden du leter etter finnes ikke.",
+            "description": "Siden du prøver å få tilgang til kan ha blitt flyttet, slettet, eller har aldri eksistert.",
+            "backToHome": "Tilbake til hjem"
+        },
+        "500": {
+            "title": "Serverfeil",
+            "subtitle": "Noe gikk galt hos oss.",
+            "description": "Vi opplever tekniske problemer. Prøv igjen senere.",
+            "retry": "Prøv igjen",
+            "backToHome": "Tilbake til hjem"
+        }
+    }
+}

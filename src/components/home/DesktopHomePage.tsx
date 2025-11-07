@@ -69,17 +69,6 @@ export default function DesktopHomePage({ homeData, locale, dictionary }: Deskto
             }
           })}
         </section>
-
-        {/* 底部装饰 */}
-        <footer className="mt-20 text-center">
-          <div className="inline-flex items-center gap-2 px-6 py-3 bg-white/80 backdrop-blur-sm rounded-full border border-slate-200/60 shadow-sm">
-            <div className="w-2 h-2 bg-[var(--color-primary)] rounded-full animate-pulse"></div>
-            <span className="text-slate-600 text-sm font-medium">
-              {t('home.exploreMore') || 'Explore more amazing stories'}
-            </span>
-            <div className="w-2 h-2 bg-[var(--color-primary-light)] rounded-full animate-pulse delay-500"></div>
-          </div>
-        </footer>
       </main>
     </div>
   );

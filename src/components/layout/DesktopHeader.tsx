@@ -43,7 +43,7 @@ export default function DesktopHeader({ locale, homeList, platformConfig, dictio
         <header className="bg-white shadow-sm fixed top-0 left-0 w-full z-40">
             <div className="w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
                     {/* Logo */}
-                    <Link href="/" className="flex items-center space-x-3 hover:opacity-80 transition-opacity">
+                    <Link href={`/${locale}`} className="flex items-center space-x-3 hover:opacity-80 transition-opacity">
                         <Image
                             src={`/${platformConfig.logo}`}
                             alt="logo"

@@ -1,0 +1,188 @@
+{
+    "site": {
+        "name": "FicSpire",
+        "tagline": "Stáhněte si knihu zdarma",
+        "download": "Stáhnout",
+        "welcomeTitle": "Vítejte v {siteName}",
+        "welcomeSubtitle": "Objevte {siteName} a najděte svůj další oblíbený příběh"
+    },
+    "navigation": {
+        "home": "Domů",
+        "categories": "Kategorie",
+        "trending": "Populární",
+        "library": "Moje Knihovna"
+    },
+    "novel": {
+        "read": "Číst",
+        "download": "Stáhnout",
+        "share": "Sdílet",
+        "bookmark": "Záložka",
+        "chapters": "Kapitoly",
+        "author": "Autor",
+        "genre": "Žánr",
+        "rating": "Hodnocení",
+        "readNow": "Číst Nyní",
+        "viewMoreChapters": "Zobrazit Více Kapitol",
+        "viewAllChapters": "Zobrazit Všechny Kapitoly v Aplikaci",
+        "totalChapters": "Celkem Kapitol",
+        "introduction": "Úvod",
+        "relatedNovels": "Související Romány",
+        "lastUpdated": "Poslední Aktualizace",
+        "addToLibrary": "Přidat do knihovny",
+        "words": "slova",
+        "title": "Román",
+        "overview": "Přehled",
+        "catalog": "Katalog",
+        "synopsis": "Synopse",
+        "latestChapter": "Nejnovější kapitola",
+        "showMore": "Zobrazit Více",
+        "showLess": "Zobrazit Méně",
+        "moreChapters": "Více Kapitol",
+        "scanCodeToRead": "NASKENUJTE KÓD PRO ČTENÍ V APLIKACI",
+        "shareTheBook": "Sdílet knihu",
+        "firstChapter": "První Kapitola",
+        "readChapter": "Číst kapitolu",
+        "status": {
+            "completed": "Dokončeno",
+            "ongoing": "Probíhá"
+        }
+    },
+    "common": {
+        "loading": "Načítání...",
+        "error": "Něco se pokazilo",
+        "retry": "Zkusit znovu",
+        "search": "Hledat",
+        "filter": "Filtrovat",
+        "sort": "Seřadit",
+        "linkCopied": "Odkaz zkopírován do schránky!",
+        "more": "Více",
+        "allNovels": "Všechny Romány",
+        "share": "Sdílet",
+        "copyLink": "Kopírovat odkaz",
+        "close": "Zavřít"
+    },
+    "language": {
+        "select": "Vyberte Jazyk",
+        "current": "Aktuální Jazyk"
+    },
+    "header": {
+        "stories": "Příběhy",
+        "categories": "Kategorie",
+        "language": "Jazyk"
+    },
+    "reader": {
+        "settings": "Nastavení Čtení",
+        "fontSize": "Velikost Písma",
+        "theme": "Téma",
+        "lineHeight": "Výška Řádku",
+        "fontWeight": "Tloušťka Písma",
+        "currentSize": "Aktuální Velikost",
+        "themes": {
+            "light": "Výchozí",
+            "green": "Ochrana Očí",
+            "brown": "Hnědý Papír",
+            "dark": "Tmavé"
+        },
+        "lineHeights": {
+            "tight": "Úzký",
+            "normal": "Normální",
+            "relaxed": "Uvolněný"
+        },
+        "fontWeights": {
+            "normal": "Normální",
+            "medium": "Kurzíva",
+            "semibold": "Tučné"
+        },
+        "reset": "Obnovit Výchozí",
+        "catalog": "Katalog",
+        "dayMode": "Den",
+        "nightMode": "Noc",
+        "viewMoreChapters": "Zobrazit Více Kapitol",
+        "viewAllInApp": "Zobrazit Všechny Kapitoly v Aplikaci",
+        "nextChapter": "Další Kapitola",
+        "prevChapter": "Předchozí Kapitola",
+        "download": "Stáhnout",
+        "next": "Další",
+        "prev": "Předchozí",
+        "chapterList": "Seznam Kapitol",
+        "totalChaptersTitle": "Celkem Kapitol",
+        "chaptersAvailable": "kapitol k dispozici",
+        "currentChapter": "Aktuální",
+        "downloadApp": "Stáhnout Aplikaci",
+        "relatedNovels": "Související Romány",
+        "youMayAlsoLike": "Mohlo By Se Vám Líbit",
+        "discoverMore": "Objevte více úžasných příběhů",
+        "discoverMoreContent": "Objevte více úžasného obsahu",
+        "views": "zobrazení",
+        "readingProgress": "Průběh Čtení",
+        "backToNovelDetail": "Zpět k detailům románu",
+        "share": "Sdílet",
+        "startReading": "Začít Číst",
+        "unlockPrompt": {
+            "title": "Chcete číst více?",
+            "description": "Tato kapitola vyžaduje odemknutí. Stáhněte si naši aplikaci, pokračujte ve čtení a odemkněte veškerý prémiový obsah!",
+            "downloadButton": "Stáhnout aplikaci pro pokračování",
+            "benefits": "Odemkněte všechny kapitoly, čtěte bez reklam a získejte přístup k exkluzivnímu obsahu"
+        }
+    },
+    "appDownload": {
+        "tooltip": "Stáhnout Aplikaci",
+        "downloadNow": "Stáhnout Nyní",
+        "download": "Stáhnout Aplikaci",
+        "elegantDownload": "Stáhnout",
+        "titles": {
+            "modern": "Stáhnout Aplikaci",
+            "elegant": "Noste Krásné Čtení S Sebou",
+            "minimal": "Objevte Lepší Zážitek ze Čtení"
+        },
+        "descriptions": {
+            "modern": [
+                "🌸 Čtěte plynuleji s aplikací, užívejte si své oblíbené romány kdykoli a kdekoli~",
+                "💕 Žádné reklamní přerušení, soustřeďte se na čtení, stáhněte si nyní!",
+                "✨ Označte si své oblíbené romány, čtěte offline, udělejte ze čtení návyk!"
+            ],
+            "elegant": [
+                "📖 Elegantní zážitek ze čtení, nechte příběh plynout pomalu ve vašem srdci",
+                "🎀 Čisté prostředí pro čtení, žádné vyskakovací okna, jen skvělé knihy pro vás",
+                "🌺 Personalizovaný seznam knih, uchovejte si svůj seznam navždy"
+            ],
+            "minimal": [
+                "📚 Plynulejší čtení, rychlejší aktualizace, vše v aplikaci pro vás",
+                "🦋 Čisté rozhraní, nechte čtení vrátit se k čistotě",
+                "⭐ Záložka jedním kliknutím, čtení offline, nezklameš žádnou dobrou knihu"
+            ]
+        }
+    },
+    "footer": {
+        "siteName": "FicSpire",
+        "appDescription": "Čtěte tisíce románů kdykoli a kdekoli. Objevte svůj další oblíbený příběh ještě dnes.",
+        "downloadApp": "Stáhnout Aplikaci",
+        "downloadIOS": "Stáhnout pro iOS",
+        "downloadAndroid": "Stáhnout pro Android",
+        "aboutUs": "O Nás",
+        "contactUs": "Kontaktujte Nás",
+        "privacyPolicy": "Zásady Ochrany Soukromí",
+        "termsOfService": "Podmínky Služby",
+        "copyright": "© {{year}} {{appName}}. Všechna práva vyhrazena."
+    },
+    "promoBanner": {
+        "message": "Nenašli jste svou knihu? Prozkoumejte všechny knihy zdarma",
+        "open": "Otevřít",
+        "close": "Zavřít"
+    },
+    "error": {
+        "404": {
+            "title": "Stránka nenalezena",
+            "subtitle": "Jejda! Stránka, kterou hledáte, neexistuje.",
+            "description": "Stránka, kterou se snažíte otevřít, mohla být přesunuta, smazána nebo nikdy neexistovala.",
+            "backToHome": "Zpět na domov"
+        },
+        "500": {
+            "title": "Chyba serveru",
+            "subtitle": "Něco se na naší straně pokazilo.",
+            "description": "Máme technické potíže. Zkuste to prosím později.",
+            "retry": "Zkusit znovu",
+            "backToHome": "Zpět na domov"
+        }
+    }
+}

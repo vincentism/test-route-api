@@ -1,0 +1,188 @@
+{
+    "site": {
+        "name": "FicSpire",
+        "tagline": "Kitabı ücretsiz indirin",
+        "download": "İndir",
+        "welcomeTitle": "{siteName}'e Hoş Geldiniz",
+        "welcomeSubtitle": "{siteName}'i keşfedin ve bir sonraki favori hikayenizi bulun"
+    },
+    "navigation": {
+        "home": "Ana Sayfa",
+        "categories": "Kategoriler",
+        "trending": "Trend Olanlar",
+        "library": "Kütüphanem"
+    },
+    "novel": {
+        "read": "Oku",
+        "download": "İndir",
+        "share": "Paylaş",
+        "bookmark": "Yer İmi",
+        "chapters": "Bölümler",
+        "author": "Yazar",
+        "genre": "Tür",
+        "rating": "Değerlendirme",
+        "readNow": "Şimdi Oku",
+        "viewMoreChapters": "Daha Fazla Bölüm Görüntüle",
+        "viewAllChapters": "Tüm Bölümleri Uygulamada Görüntüle",
+        "totalChapters": "Toplam Bölüm",
+        "introduction": "Giriş",
+        "relatedNovels": "İlgili Romanlar",
+        "lastUpdated": "Son Güncelleme",
+        "addToLibrary": "Kütüphaneye ekle",
+        "words": "kelime",
+        "title": "Roman",
+        "overview": "Genel Bakış",
+        "catalog": "Katalog",
+        "synopsis": "Özet",
+        "latestChapter": "En son bölüm",
+        "showMore": "Daha Fazla Göster",
+        "showLess": "Daha Az Göster",
+        "moreChapters": "Daha Fazla Bölüm",
+        "scanCodeToRead": "UYGULAMADA OKUMAK İÇİN KODU TARAYIN",
+        "shareTheBook": "Kitabı paylaş",
+        "firstChapter": "İlk Bölüm",
+        "readChapter": "Bölümü oku",
+        "status": {
+            "completed": "Tamamlandı",
+            "ongoing": "Devam Ediyor"
+        }
+    },
+    "common": {
+        "loading": "Yükleniyor...",
+        "error": "Bir şeyler yanlış gitti",
+        "retry": "Tekrar dene",
+        "search": "Ara",
+        "filter": "Filtrele",
+        "sort": "Sırala",
+        "linkCopied": "Bağlantı panoya kopyalandı!",
+        "more": "Daha Fazla",
+        "allNovels": "Tüm Romanlar",
+        "share": "Paylaş",
+        "copyLink": "Bağlantıyı kopyala",
+        "close": "Kapat"
+    },
+    "language": {
+        "select": "Dil Seçin",
+        "current": "Mevcut Dil"
+    },
+    "header": {
+        "stories": "Hikayeler",
+        "categories": "Kategoriler",
+        "language": "Dil"
+    },
+    "reader": {
+        "settings": "Okuma Ayarları",
+        "fontSize": "Yazı Boyutu",
+        "theme": "Tema",
+        "lineHeight": "Satır Yüksekliği",
+        "fontWeight": "Yazı Kalınlığı",
+        "currentSize": "Mevcut Boyut",
+        "themes": {
+            "light": "Varsayılan",
+            "green": "Göz Koruma",
+            "brown": "Kahverengi Kağıt",
+            "dark": "Karanlık"
+        },
+        "lineHeights": {
+            "tight": "Dar",
+            "normal": "Normal",
+            "relaxed": "Rahat"
+        },
+        "fontWeights": {
+            "normal": "Normal",
+            "medium": "İtalik",
+            "semibold": "Kalın"
+        },
+        "reset": "Varsayılana Sıfırla",
+        "catalog": "Katalog",
+        "dayMode": "Gündüz",
+        "nightMode": "Gece",
+        "viewMoreChapters": "Daha Fazla Bölüm Görüntüle",
+        "viewAllInApp": "Tüm Bölümleri Uygulamada Görüntüle",
+        "nextChapter": "Sonraki Bölüm",
+        "prevChapter": "Önceki Bölüm",
+        "download": "İndir",
+        "next": "Sonraki",
+        "prev": "Önceki",
+        "chapterList": "Bölüm Listesi",
+        "totalChaptersTitle": "Toplam Bölüm",
+        "chaptersAvailable": "bölüm mevcut",
+        "currentChapter": "Mevcut",
+        "downloadApp": "Uygulamayı İndir",
+        "relatedNovels": "İlgili Romanlar",
+        "youMayAlsoLike": "Bunları Da Beğenebilirsiniz",
+        "discoverMore": "Daha fazla harika hikaye keşfedin",
+        "discoverMoreContent": "Daha fazla harika içerik keşfedin",
+        "views": "görüntüleme",
+        "readingProgress": "Okuma İlerlemesi",
+        "backToNovelDetail": "Roman detaylarına dön",
+        "share": "Paylaş",
+        "startReading": "Okumaya Başla",
+        "unlockPrompt": {
+            "title": "Daha fazla okumak ister misiniz?",
+            "description": "Bu bölümün kilidi açılmalıdır. Okumaya devam etmek ve tüm premium içeriğin kilidini açmak için uygulamamızı indirin!",
+            "downloadButton": "Devam etmek için uygulamayı indirin",
+            "benefits": "Tüm bölümlerin kilidini açın, reklamsız okumadan keyif alın ve özel içeriğe erişin"
+        }
+    },
+    "appDownload": {
+        "tooltip": "Uygulamayı İndir",
+        "downloadNow": "Şimdi İndir",
+        "download": "Uygulamayı İndir",
+        "elegantDownload": "İndir",
+        "titles": {
+            "modern": "Uygulama Deneyimini İndirin",
+            "elegant": "Güzel Okumayı Yanınızda Taşıyın",
+            "minimal": "Daha İyi Bir Okuma Deneyimi Keşfedin"
+        },
+        "descriptions": {
+            "modern": [
+                "🌸 Uygulama ile daha akıcı okuyun, favori romanlarınıza her zaman, her yerde ulaşın~",
+                "💕 Reklam kesintisi yok, okuma zamanınıza odaklanın, şimdi indirin!",
+                "✨ Favori romanlarınızı işaretleyin, çevrimdışı okuyun, okumayı bir alışkanlık haline getirin!"
+            ],
+            "elegant": [
+                "📖 Zarif bir okuma deneyimi, hikayenin kalbinizde yavaşça akmasına izin verin",
+                "🎀 Saf bir okuma ortamı, açılır pencere yok, sadece sizin için harika kitaplar",
+                "🌺 Kişiselleştirilmiş kitap listesi, listenizi sonsuza kadar saklayın"
+            ],
+            "minimal": [
+                "📚 Daha akıcı okuma, daha hızlı güncellemeler, hepsi sizin için uygulamada",
+                "🦋 Temiz arayüz, okumanın saflığa dönmesine izin verin",
+                "⭐ Tek tıkla yer imi, çevrimdışı okuma, hiçbir iyi kitabı hayal kırıklığına uğratmayın"
+            ]
+        }
+    },
+    "footer": {
+        "siteName": "FicSpire",
+        "appDescription": "Binlerce romanı her zaman, her yerde okuyun. Bir sonraki favori hikayenizi bugün keşfedin.",
+        "downloadApp": "Uygulamayı İndir",
+        "downloadIOS": "iOS için İndir",
+        "downloadAndroid": "Android için İndir",
+        "aboutUs": "Hakkımızda",
+        "contactUs": "Bize Ulaşın",
+        "privacyPolicy": "Gizlilik Politikası",
+        "termsOfService": "Hizmet Şartları",
+        "copyright": "© {{year}} {{appName}}. Tüm hakları saklıdır."
+    },
+    "promoBanner": {
+        "message": "Kitabınızı bulamadınız mı? Tüm kitapları ücretsiz keşfedin",
+        "open": "Aç",
+        "close": "Kapat"
+    },
+    "error": {
+        "404": {
+            "title": "Sayfa bulunamadı",
+            "subtitle": "Hata! Aradığınız sayfa mevcut değil.",
+            "description": "Erişmeye çalıştığınız sayfa taşınmış, silinmiş veya hiç var olmamış olabilir.",
+            "backToHome": "Ana sayfaya dön"
+        },
+        "500": {
+            "title": "Sunucu hatası",
+            "subtitle": "Bizim tarafımızda bir şeyler ters gitti.",
+            "description": "Bazı teknik zorluklar yaşıyoruz. Lütfen daha sonra tekrar deneyin.",
+            "retry": "Tekrar dene",
+            "backToHome": "Ana sayfaya dön"
+        }
+    }
+}

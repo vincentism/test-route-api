@@ -47,7 +47,10 @@ export default function MobileChapterReader({
     const [shareOpen, setShareOpen] = useState(false); // 新增：分享抽屉状态
 
     // App下载处理
-    const { handleDownload } = useAppDownload(novel.code, locale);
+    const { handleDownload } = useAppDownload({
+        sourceCode: novel.code,
+        lang: locale,
+    });
 
     // 自动隐藏定时器
     const autoHideTimerRef = useRef<NodeJS.Timeout | null>(null);
@@ -231,6 +234,47 @@ export default function MobileChapterReader({
                     </div>
                 </article>
 
+                {/* 解锁提示 - 当章节需要解锁时显示 */}
+                {chapter.unlockStatus === 0 && (
+                    <section className="reader-surface px-[1.6rem] pb-[3.2rem]">
+                        <div className="reader-surface rounded-[1.6rem] border-2 border-[var(--color-primary)]/20 bg-gradient-to-br from-[var(--color-primary)]/5 to-[var(--color-primary-light)]/5 p-[2rem] shadow-lg">
+                            <div className="flex items-start gap-[1.6rem]">
+                               
+                                {/* 内容区域 */}
+                                <div className="flex-1">
+                                    <h3 className="text-[1.8rem] font-bold mb-[0.8rem] text-[var(--color-primary-dark)] dark:text-[var(--color-primary-light)]">
+                                        {t('reader.unlockPrompt.title')}
+                                    </h3>
+                                    <p className="text-[1.4rem] opacity-80 mb-[1.2rem] leading-relaxed text-[#333] dark:text-[#CCC]">
+                                        {t('reader.unlockPrompt.description')}
+                                    </p>
+                                    <p className="text-[1.2rem] opacity-70 mb-[1.6rem] flex items-center gap-[0.8rem] text-[#666] dark:text-[#999]">
+                                        <Icon name="check" size="1.4rem" className="text-[var(--color-primary)]" />
+                                        <span>{t('reader.unlockPrompt.benefits')}</span>
+                                    </p>
+                                    
+                                    {/* 下载按钮 */}
+                                    <button
+                                        onClick={(e) => {
+                                            e.stopPropagation();
+                                            handleDownload();
+                                            resetAutoHide();
+                                        }}
+                                        className="w-full group flex items-center justify-center gap-[0.8rem] px-[2rem] py-[1.4rem] bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-primary-light)] text-white rounded-[1.2rem] shadow-lg shadow-[var(--color-primary)]/30 hover:shadow-xl hover:shadow-[var(--color-primary)]/40 hover:-translate-y-[0.2rem] transition-all duration-300 active:scale-95 font-semibold"
+                                        aria-label={t('reader.unlockPrompt.downloadButton')}
+                                    >
+                                        <Icon name="download" size="2rem" />
+                                        <span className="text-[1.6rem]">{t('reader.unlockPrompt.downloadButton')}</span>
+                                        <svg className="w-[1.6rem] h-[1.6rem] transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                )}
+
                 {/* 猜你喜欢区块 - 新增 */}
                 {novel.relatedNovelList && novel.relatedNovelList.length > 0 && (
                     <section className="reader-surface py-[3.2rem] border-t border-[#eee] dark:border-[#333]">
@@ -270,7 +314,7 @@ export default function MobileChapterReader({
                                             </div>
                                             {/* 信息 */}
                                             <div className="p-[1.2rem]">
-                                                <h3 className="text-[1.4rem] font-semibold text-[#1A1A1A] dark:text-white line-clamp-2 leading-[2rem] mb-[0.8rem] group-hover:text-[var(--color-primary)] transition-colors">
+                                                <h3 className="text-[1.4rem] font-semibold text-[#1A1A1A] dark:text-white line-clamp-2 leading-[2rem] h-[4rem] mb-[0.8rem] group-hover:text-[var(--color-primary)] transition-colors">
                                                     {relatedNovel.title}
                                                 </h3>
                                                 <div className="flex items-center justify-between text-[1.2rem] text-[#999] dark:text-[#666]">

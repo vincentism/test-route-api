@@ -23,7 +23,6 @@ function replacePlaceholders(template: string, data: Record<string, any>): strin
   const regex = /\$\{([^}]+)\}/g;
 
   return (template || '').replace(regex, (match, key) => {
-    console.log(match, key, data);
     // key 就是括号中捕获的内容
     return data[key] || ''; // 如果找不到对应的值，保持原占位符不变
   });
@@ -95,8 +94,15 @@ export function generateSeoFromTemplate(
   }, };
 }
 
+const domain = 'https://beletrystyka.com';
+
 export async function generateMetadata({ params, pageType }: { params: any, pageType: SeoPageType }): Promise<Metadata> {
-  const { locale, homeId, novelId, chapterId } = await params;
+  let { locale, homeId, novelId, chapterId } = await params;
+  locale = locale || 'pl';
+  homeId = decodeURIComponent(homeId  || '');
+  novelId = decodeURIComponent(novelId || '');
+  chapterId = decodeURIComponent(chapterId || '');
+  chapterId = decodeURIComponent(chapterId ||'');
   
   // 检测设备信息并获取对应平台配置
   const headersList = await headers();
@@ -122,11 +128,11 @@ export async function generateMetadata({ params, pageType }: { params: any, page
   switch (pageType) {
     case SeoPageType.HOME:
       const homeSeoDetail = (await apiClient.getSEODetail({ clientId: appConfig.clientId, lang: locale, sourcePath: `/${locale}`, type: SeoPageType.HOME }))?.data || {};
-      return { ...generateSeoFromTemplate(homeSeoDetail, {}, `/${locale}`, locale, platformConfig) };
+      return { ...generateSeoFromTemplate(homeSeoDetail, {}, `${domain}/${locale}`, locale, platformConfig) };
     case SeoPageType.HOME_COLUMN:
       const homeColumnSeoDetail = (await apiClient.getSEODetail({ clientId: appConfig.clientId, lang: locale, sourcePath: `/${locale}/stories/${homeId}`, type: SeoPageType.HOME_COLUMN }))?.data || {};
       const homeTitle = homeId.split('_')[0];
-      return { ...generateSeoFromTemplate(homeColumnSeoDetail, { homeTitle }, `/${locale}/stories/${homeId}`, locale, platformConfig) };
+      return { ...generateSeoFromTemplate(homeColumnSeoDetail, { homeTitle }, `${domain}/${locale}/stories/${homeId}`, locale, platformConfig) };
     case SeoPageType.NOVEL_DETAIL:
       const novelSeoDetail = (await apiClient.getSEODetail({ clientId: appConfig.clientId, lang: locale, sourcePath: `/${locale}/novel/${novelId}`, type: SeoPageType.NOVEL_DETAIL }))?.data || {};
 
@@ -138,7 +144,7 @@ export async function generateMetadata({ params, pageType }: { params: any, page
           novelTags: novelData.tagList.map((tag: TagList) => tag.name).join(','),
           novelChapterCount: novelData.chapterCount,
           novelChapterStatus: novelData.chapterStatus,
-        }, `/${locale}/novel/${novelId}`, locale, platformConfig)
+        }, `${domain}/${locale}/novel/${novelId}`, locale, platformConfig)
       };
     case SeoPageType.CHAPTER_DETAIL:
       const chapterSeoDetail = (await apiClient.getSEODetail({ clientId: appConfig.clientId, lang: locale, sourcePath: `/${locale}`, type: SeoPageType.CHAPTER_DETAIL }))?.data || {};
@@ -153,7 +159,7 @@ export async function generateMetadata({ params, pageType }: { params: any, page
           novelChapterStatus: novelData.chapterStatus,
           chapterTitle: chapterData.title,
           chapterNum: chapterData.chapterNum,
-        }, `/${locale}/novel/${novelId}/chapter/${chapterId}`, locale, platformConfig)
+        }, `${domain}/${locale}/novel/${novelId}/chapter/${chapterId}`, locale, platformConfig)
       };
     default:
       return { title: '', description: '', keywords: '' };

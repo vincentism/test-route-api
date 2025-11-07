@@ -1,26 +1,33 @@
 'use client';
 
-import { NovelChapterListItem } from '@/types/api';
+import { NovelChapterListItem, NovelItem } from '@/types/api';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import Icon from '../common/Icon';
 import { useTranslation } from '@/hooks/useTranslation';
 import { Dictionary } from '@/lib/dictionaries';
+import { useAppDownload } from '@/hooks/useAppDownload';
 
 interface NovelDetailProps {
     firstChapter: NovelChapterListItem;
     nextUrl: string
     dictionary?: Dictionary;
+    locale: string;
+    novel: NovelItem;
 }
 
 /**
  * 小说详情组件 - 支持一屏高度限制和渐变背景展开
  */
-export default function NovelDetail({ firstChapter, nextUrl, dictionary }: NovelDetailProps) {
+export default function NovelDetail({ firstChapter, nextUrl, dictionary, locale, novel }: NovelDetailProps) {
     const [isExpanded, setIsExpanded] = useState(false);
     const [showGradient, setShowGradient] = useState(false);
     const { t } = useTranslation({ dictionary });
     const contentRef = useRef<HTMLDivElement>(null);
+    const { handleDownload } = useAppDownload({
+        sourceCode: novel?.code,
+        lang: locale,
+    });
 
     useEffect(() => {
         const checkContentHeight = () => {
@@ -107,7 +114,7 @@ export default function NovelDetail({ firstChapter, nextUrl, dictionary }: Novel
                     <Icon name="arrowRight" size={18} color="white" />
                     <span className="ml-[0.4rem] text-[1.3rem] font-bold">{t('reader.nextChapter')}</span>
                 </Link>
-                <button className="flex-1 flex items-center justify-center h-[5.2rem] bg-gradient-to-r from-gray-100 to-gray-200 hover:from-gray-200 hover:to-gray-300 text-gray-700 rounded-[1.2rem] shadow-lg hover:shadow-xl active:scale-98 transition-all duration-200">
+                <button onClick={handleDownload} className="flex-1 flex items-center justify-center h-[5.2rem] bg-gradient-to-r from-gray-100 to-gray-200 hover:from-gray-200 hover:to-gray-300 text-gray-700 rounded-[1.2rem] shadow-lg hover:shadow-xl active:scale-98 transition-all duration-200">
                     <Icon name="download" size={18} color="#374151" />
                     <span className="ml-[0.4rem] text-[1.3rem] font-bold">{t('novel.download')}</span>
                 </button>

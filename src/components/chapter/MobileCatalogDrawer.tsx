@@ -23,7 +23,10 @@ interface Props {
  */
 export default function MobileCatalogDrawer({ open, onClose, chapterList, currentChapterId, locale, novelId, dictionary, novel }: Props) {
     const { t } = useTranslation({ dictionary });
-    const { handleDownload } = useAppDownload();
+    const { handleDownload } = useAppDownload({
+        lang: locale,
+        sourceCode: novel.code,
+    });
 
     // 找到当前章节索引
     const currentIndex = chapterList.list.findIndex(item => item.id === currentChapterId);

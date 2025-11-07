@@ -25,7 +25,6 @@ export default function MobileHomePage({ homeData, homeList, locale, homeId, dic
 
   // 客户端滚动逻辑 - 在同一个组件中使用 React 钩子
   useEffect(() => {
-    console.log('🔵 客户端 useEffect 执行 - 只在浏览器中执行');
 
     if (!firstHomeId) return;
 
@@ -78,7 +77,7 @@ export default function MobileHomePage({ homeData, homeList, locale, homeId, dic
         }
       })}
 
-      <PromoBanner dictionary={dictionary} />
+      <PromoBanner dictionary={dictionary} lang={locale} />
     </div>
   );
 }

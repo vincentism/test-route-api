@@ -1,0 +1,188 @@
+{
+    "site": {
+        "name": "FicSpire",
+        "tagline": "Scarica il libro gratuitamente",
+        "download": "Scarica",
+        "welcomeTitle": "Benvenuto su {siteName}",
+        "welcomeSubtitle": "Scopri {siteName} e trova la tua prossima storia preferita"
+    },
+    "navigation": {
+        "home": "Home",
+        "categories": "Categorie",
+        "trending": "Di Tendenza",
+        "library": "La Mia Biblioteca"
+    },
+    "novel": {
+        "read": "Leggi",
+        "download": "Scarica",
+        "share": "Condividi",
+        "bookmark": "Segnalibro",
+        "chapters": "Capitoli",
+        "author": "Autore",
+        "genre": "Genere",
+        "rating": "Valutazione",
+        "readNow": "Leggi Ora",
+        "viewMoreChapters": "Visualizza Altri Capitoli",
+        "viewAllChapters": "Visualizza Tutti i Capitoli nell'App",
+        "totalChapters": "Capitoli Totali",
+        "introduction": "Introduzione",
+        "relatedNovels": "Romanzi Correlati",
+        "lastUpdated": "Ultimo Aggiornamento",
+        "addToLibrary": "Aggiungi alla biblioteca",
+        "words": "parole",
+        "title": "Romanzo",
+        "overview": "Panoramica",
+        "catalog": "Catalogo",
+        "synopsis": "Sinossi",
+        "latestChapter": "Ultimo capitolo",
+        "showMore": "Mostra Di Più",
+        "showLess": "Mostra Meno",
+        "moreChapters": "Altri Capitoli",
+        "scanCodeToRead": "SCANSIONA IL CODICE PER LEGGERE SULL'APP",
+        "shareTheBook": "Condividi il libro",
+        "firstChapter": "Primo Capitolo",
+        "readChapter": "Leggi capitolo",
+        "status": {
+            "completed": "Completato",
+            "ongoing": "In Corso"
+        }
+    },
+    "common": {
+        "loading": "Caricamento...",
+        "error": "Qualcosa è andato storto",
+        "retry": "Riprova",
+        "search": "Cerca",
+        "filter": "Filtra",
+        "sort": "Ordina",
+        "linkCopied": "Link copiato negli appunti!",
+        "more": "Altro",
+        "allNovels": "Tutti i Romanzi",
+        "share": "Condividi",
+        "copyLink": "Copia link",
+        "close": "Chiudi"
+    },
+    "language": {
+        "select": "Seleziona la Lingua",
+        "current": "Lingua Corrente"
+    },
+    "header": {
+        "stories": "Storie",
+        "categories": "Categorie",
+        "language": "Lingua"
+    },
+    "reader": {
+        "settings": "Impostazioni di Lettura",
+        "fontSize": "Dimensione Carattere",
+        "theme": "Tema",
+        "lineHeight": "Altezza Riga",
+        "fontWeight": "Spessore Carattere",
+        "currentSize": "Dimensione Corrente",
+        "themes": {
+            "light": "Predefinito",
+            "green": "Protezione Occhi",
+            "brown": "Carta Marrone",
+            "dark": "Scuro"
+        },
+        "lineHeights": {
+            "tight": "Stretto",
+            "normal": "Normale",
+            "relaxed": "Rilassato"
+        },
+        "fontWeights": {
+            "normal": "Normale",
+            "medium": "Corsivo",
+            "semibold": "Grassetto"
+        },
+        "reset": "Ripristina Predefinito",
+        "catalog": "Catalogo",
+        "dayMode": "Giorno",
+        "nightMode": "Notte",
+        "viewMoreChapters": "Visualizza Altri Capitoli",
+        "viewAllInApp": "Visualizza Tutti i Capitoli nell'App",
+        "nextChapter": "Capitolo Successivo",
+        "prevChapter": "Capitolo Precedente",
+        "download": "Scarica",
+        "next": "Avanti",
+        "prev": "Indietro",
+        "chapterList": "Elenco Capitoli",
+        "totalChaptersTitle": "Capitoli Totali",
+        "chaptersAvailable": "capitoli disponibili",
+        "currentChapter": "Corrente",
+        "downloadApp": "Scarica APP",
+        "relatedNovels": "Romanzi Correlati",
+        "youMayAlsoLike": "Potrebbe Piacerti Anche",
+        "discoverMore": "Scopri più storie straordinarie",
+        "discoverMoreContent": "Scopri più contenuti straordinari",
+        "views": "visualizzazioni",
+        "readingProgress": "Progresso di Lettura",
+        "backToNovelDetail": "Torna ai dettagli del romanzo",
+        "share": "Condividi",
+        "startReading": "Inizia a Leggere",
+        "unlockPrompt": {
+            "title": "Vuoi leggere di più?",
+            "description": "Questo capitolo richiede lo sblocco. Scarica la nostra app per continuare a leggere e sbloccare tutti i contenuti premium!",
+            "downloadButton": "Scarica l'app per continuare",
+            "benefits": "Sblocca tutti i capitoli, goditi la lettura senza pubblicità e accedi a contenuti esclusivi"
+        }
+    },
+    "appDownload": {
+        "tooltip": "Scarica App",
+        "downloadNow": "Scarica Ora",
+        "download": "Scarica App",
+        "elegantDownload": "Scarica",
+        "titles": {
+            "modern": "Esperienza App Scaricabile",
+            "elegant": "Porta Con Te La Bella Lettura",
+            "minimal": "Scopri Un'Esperienza di Lettura Migliore"
+        },
+        "descriptions": {
+            "modern": [
+                "🌸 Leggi più fluidamente con l'app, raggiungi i tuoi romanzi preferiti sempre e ovunque~",
+                "💕 Nessuna interruzione pubblicitaria, concentrati sul tuo tempo di lettura, scarica ora!",
+                "✨ Segna i tuoi romanzi preferiti, leggi offline, fai della lettura un'abitudine!"
+            ],
+            "elegant": [
+                "📖 Un'esperienza di lettura elegante, lascia che la storia scorra lentamente nel tuo cuore",
+                "🎀 Un ambiente di lettura puro, nessun pop-up, solo grandi libri per te",
+                "🌺 Elenco libri personalizzato, custodisci la tua lista per sempre"
+            ],
+            "minimal": [
+                "📚 Lettura più fluida, aggiornamenti più rapidi, tutto nell'app per te",
+                "🦋 Interfaccia pulita, lascia che la lettura ritorni pura",
+                "⭐ Segnalibro con un clic, lettura offline, non deludere nessun buon libro"
+            ]
+        }
+    },
+    "footer": {
+        "siteName": "FicSpire",
+        "appDescription": "Leggi migliaia di romanzi sempre e ovunque. Scopri oggi la tua prossima storia preferita.",
+        "downloadApp": "Scarica App",
+        "downloadIOS": "Scarica per iOS",
+        "downloadAndroid": "Scarica per Android",
+        "aboutUs": "Chi Siamo",
+        "contactUs": "Contattaci",
+        "privacyPolicy": "Informativa sulla Privacy",
+        "termsOfService": "Termini di Servizio",
+        "copyright": "© {{year}} {{appName}}. Tutti i diritti riservati."
+    },
+    "promoBanner": {
+        "message": "Non hai trovato il tuo libro? Esplora tutti i libri gratuitamente",
+        "open": "Apri",
+        "close": "Chiudi"
+    },
+    "error": {
+        "404": {
+            "title": "Pagina non trovata",
+            "subtitle": "Ops! La pagina che stai cercando non esiste.",
+            "description": "La pagina a cui stai cercando di accedere potrebbe essere stata spostata, eliminata o non è mai esistita.",
+            "backToHome": "Torna alla home"
+        },
+        "500": {
+            "title": "Errore del server",
+            "subtitle": "Qualcosa è andato storto da parte nostra.",
+            "description": "Stiamo riscontrando alcune difficoltà tecniche. Per favore, riprova più tardi.",
+            "retry": "Riprova",
+            "backToHome": "Torna alla home"
+        }
+    }
+}

@@ -96,7 +96,6 @@ export function addCacheHeaders(
     // 帮助调试
     if (process.env.NODE_ENV === 'development') {
       const strategy = getCacheStrategy(userType);
-      console.log(strategy.description);
       
       response.headers.set('X-Cache-TTL', strategy.ttl.toString());
       // 将中文描述编码为 Base64 以避免 HTTP 头字符限制

@@ -51,13 +51,11 @@ class TokenManager {
     
     // 注意：在 Edge Runtime 中，token 不会持久化存储
     // 如果需要持久化，建议使用外部存储服务（如 Redis、数据库等）
-    console.log('Token saved to memory (not persistent in Edge Runtime)');
   }
 
   async clearToken(): Promise<void> {
     // 只清除内存中的 token（Edge Runtime 不支持文件系统）
     this.tokenData = null;
-    console.log('Token cleared from memory');
   }
 }
 

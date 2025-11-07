@@ -1,33 +1,33 @@
 import 'server-only';
 import { Locale } from './i18n';
 
-export type Dictionary = typeof import('@/locales/en/common.json');
+export type Dictionary = typeof import('@/locales/en.json');
 
 // 翻译缓存
 const dictionaries: Record<string, () => Promise<Dictionary>> = {
-  en: () => import('@/locales/en/common.json').then((module) => module.default as Dictionary),
-  pl: () => import('@/locales/pl/common.json').then((module) => module.default as Dictionary),
-  de: () => import('@/locales/de/common.json').then((module) => module.default as Dictionary),
-  fr: () => import('@/locales/fr/common.json').then((module) => module.default as Dictionary),
-  es: () => import('@/locales/es/common.json').then((module) => module.default as Dictionary),
-  it: () => import('@/locales/it/common.json').then((module) => module.default as Dictionary),
-  pt: () => import('@/locales/pt/common.json').then((module) => module.default as Dictionary),
-  ru: () => import('@/locales/ru/common.json').then((module) => module.default as Dictionary),
-  ar: () => import('@/locales/ar/common.json').then((module) => module.default as Dictionary),
-  bg: () => import('@/locales/bg/common.json').then((module) => module.default as Dictionary),
-  cs: () => import('@/locales/cs/common.json').then((module) => module.default as Dictionary),
-  da: () => import('@/locales/da/common.json').then((module) => module.default as Dictionary),
-  el: () => import('@/locales/el/common.json').then((module) => module.default as Dictionary),
-  he: () => import('@/locales/he/common.json').then((module) => module.default as Dictionary),
-  hr: () => import('@/locales/hr/common.json').then((module) => module.default as Dictionary),
-  hu: () => import('@/locales/hu/common.json').then((module) => module.default as Dictionary),
-  nl: () => import('@/locales/nl/common.json').then((module) => module.default as Dictionary),
-  no: () => import('@/locales/no/common.json').then((module) => module.default as Dictionary),
-  ro: () => import('@/locales/ro/common.json').then((module) => module.default as Dictionary),
-  th: () => import('@/locales/th/common.json').then((module) => module.default as Dictionary),
-  tr: () => import('@/locales/tr/common.json').then((module) => module.default as Dictionary),
-  uk: () => import('@/locales/uk/common.json').then((module) => module.default as Dictionary),
-  vi: () => import('@/locales/vi/common.json').then((module) => module.default as Dictionary),
+  en: () => import('@/locales/en.json').then((module) => module.default as Dictionary),
+  pl: () => import('@/locales/pl.json').then((module) => module.default as Dictionary),
+  de: () => import('@/locales/de.json').then((module) => module.default as Dictionary),
+  fr: () => import('@/locales/fr.json').then((module) => module.default as Dictionary),
+  es: () => import('@/locales/es.json').then((module) => module.default as Dictionary),
+  it: () => import('@/locales/it.json').then((module) => module.default as Dictionary),
+  pt: () => import('@/locales/pt.json').then((module) => module.default as Dictionary),
+  ru: () => import('@/locales/ru.json').then((module) => module.default as Dictionary),
+  ar: () => import('@/locales/ar.json').then((module) => module.default as Dictionary),
+  bg: () => import('@/locales/bg.json').then((module) => module.default as Dictionary),
+  cs: () => import('@/locales/cs.json').then((module) => module.default as Dictionary),
+  da: () => import('@/locales/da.json').then((module) => module.default as Dictionary),
+  el: () => import('@/locales/el.json').then((module) => module.default as Dictionary),
+  he: () => import('@/locales/he.json').then((module) => module.default as Dictionary),
+  hr: () => import('@/locales/hr.json').then((module) => module.default as Dictionary),
+  hu: () => import('@/locales/hu.json').then((module) => module.default as Dictionary),
+  nl: () => import('@/locales/nl.json').then((module) => module.default as Dictionary),
+  no: () => import('@/locales/no.json').then((module) => module.default as Dictionary),
+  ro: () => import('@/locales/ro.json').then((module) => module.default as Dictionary),
+  th: () => import('@/locales/th.json').then((module) => module.default as Dictionary),
+  tr: () => import('@/locales/tr.json').then((module) => module.default as Dictionary),
+  uk: () => import('@/locales/uk.json').then((module) => module.default as Dictionary),
+  vi: () => import('@/locales/vi.json').then((module) => module.default as Dictionary),
 };
 
 // 服务器端同步缓存

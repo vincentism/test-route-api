@@ -1,0 +1,188 @@
+{
+    "site": {
+        "name": "FicSpire",
+        "tagline": "Töltsd le a könyvet ingyen",
+        "download": "Letöltés",
+        "welcomeTitle": "Üdvözlünk a {siteName}-nál",
+        "welcomeSubtitle": "Fedezd fel a {siteName}-t és találd meg a következő kedvenc történeted"
+    },
+    "navigation": {
+        "home": "Kezdőlap",
+        "categories": "Kategóriák",
+        "trending": "Népszerű",
+        "library": "Könyvtáram"
+    },
+    "novel": {
+        "read": "Olvasás",
+        "download": "Letöltés",
+        "share": "Megosztás",
+        "bookmark": "Könyvjelző",
+        "chapters": "Fejezetek",
+        "author": "Szerző",
+        "genre": "Műfaj",
+        "rating": "Értékelés",
+        "readNow": "Olvasd Most",
+        "viewMoreChapters": "Több Fejezet Megtekintése",
+        "viewAllChapters": "Az Összes Fejezet Megtekintése az Alkalmazásban",
+        "totalChapters": "Összes Fejezet",
+        "introduction": "Bevezetés",
+        "relatedNovels": "Kapcsolódó Regények",
+        "lastUpdated": "Utolsó Frissítés",
+        "addToLibrary": "Hozzáadás a könyvtárhoz",
+        "words": "szavak",
+        "title": "Regény",
+        "overview": "Áttekintés",
+        "catalog": "Katalógus",
+        "synopsis": "Szinopszis",
+        "latestChapter": "Legújabb fejezet",
+        "showMore": "Több Mutatása",
+        "showLess": "Kevesebb Mutatása",
+        "moreChapters": "Több Fejezet",
+        "scanCodeToRead": "SZKENNELD BE A KÓDOT AZ OLVASÁSHOZ AZ ALKALMAZÁSBAN",
+        "shareTheBook": "Könyv megosztása",
+        "firstChapter": "Első Fejezet",
+        "readChapter": "Fejezet olvasása",
+        "status": {
+            "completed": "Befejezett",
+            "ongoing": "Folyamatban"
+        }
+    },
+    "common": {
+        "loading": "Betöltés...",
+        "error": "Valami hiba történt",
+        "retry": "Próbáld újra",
+        "search": "Keresés",
+        "filter": "Szűrő",
+        "sort": "Rendezés",
+        "linkCopied": "Link vágólapra másolva!",
+        "more": "Több",
+        "allNovels": "Összes Regény",
+        "share": "Megosztás",
+        "copyLink": "Link másolása",
+        "close": "Bezárás"
+    },
+    "language": {
+        "select": "Nyelv Kiválasztása",
+        "current": "Jelenlegi Nyelv"
+    },
+    "header": {
+        "stories": "Történetek",
+        "categories": "Kategóriák",
+        "language": "Nyelv"
+    },
+    "reader": {
+        "settings": "Olvasási Beállítások",
+        "fontSize": "Betűméret",
+        "theme": "Téma",
+        "lineHeight": "Sormagasság",
+        "fontWeight": "Betűvastagság",
+        "currentSize": "Jelenlegi Méret",
+        "themes": {
+            "light": "Alapértelmezett",
+            "green": "Szemvédelem",
+            "brown": "Barna Papír",
+            "dark": "Sötét"
+        },
+        "lineHeights": {
+            "tight": "Szűk",
+            "normal": "Normál",
+            "relaxed": "Laza"
+        },
+        "fontWeights": {
+            "normal": "Normál",
+            "medium": "Dőlt",
+            "semibold": "Félkövér"
+        },
+        "reset": "Alapértelmezett Visszaállítása",
+        "catalog": "Katalógus",
+        "dayMode": "Nap",
+        "nightMode": "Éjszaka",
+        "viewMoreChapters": "Több Fejezet Megtekintése",
+        "viewAllInApp": "Az Összes Fejezet Megtekintése az Alkalmazásban",
+        "nextChapter": "Következő Fejezet",
+        "prevChapter": "Előző Fejezet",
+        "download": "Letöltés",
+        "next": "Következő",
+        "prev": "Előző",
+        "chapterList": "Fejezetlista",
+        "totalChaptersTitle": "Összes Fejezet",
+        "chaptersAvailable": "fejezet elérhető",
+        "currentChapter": "Jelenlegi",
+        "downloadApp": "Alkalmazás Letöltése",
+        "relatedNovels": "Kapcsolódó Regények",
+        "youMayAlsoLike": "Ez is Tetszhet Neked",
+        "discoverMore": "Fedezz fel több csodálatos történetet",
+        "discoverMoreContent": "Fedezz fel több csodálatos tartalmat",
+        "views": "megtekintés",
+        "readingProgress": "Olvasási Haladás",
+        "backToNovelDetail": "Vissza a regény részleteihez",
+        "share": "Megosztás",
+        "startReading": "Olvasás Kezdése",
+        "unlockPrompt": {
+            "title": "Szeretnél többet olvasni?",
+            "description": "Ez a fejezet feloldást igényel. Töltsd le az alkalmazásunkat a folytatáshoz és oldj fel minden prémium tartalmat!",
+            "downloadButton": "Töltsd le az alkalmazást a folytatáshoz",
+            "benefits": "Oldj fel minden fejezetet, élvezd a reklámmentes olvasást és érj el exkluzív tartalmakat"
+        }
+    },
+    "appDownload": {
+        "tooltip": "Alkalmazás Letöltése",
+        "downloadNow": "Letöltés Most",
+        "download": "Alkalmazás Letöltése",
+        "elegantDownload": "Letöltés",
+        "titles": {
+            "modern": "Alkalmazás Letöltése",
+            "elegant": "Vidd Magaddal a Gyönyörű Olvasást",
+            "minimal": "Fedezz Fel Jobb Olvasási Élményt"
+        },
+        "descriptions": {
+            "modern": [
+                "🌸 Olvasd gördülékenyebben az alkalmazással, élvezd kedvenc regényeid bármikor, bárhol~",
+                "💕 Nincs reklámzavarás, koncentrálj az olvasási időre, töltsd le most!",
+                "✨ Jelöld meg kedvenc regényeidet, olvasd offline, tedd az olvasást szokássá!"
+            ],
+            "elegant": [
+                "📖 Elegáns olvasási élmény, hagyd, hogy a történet lassan áradjon szívedbe",
+                "🎀 Tiszta olvasási környezet, nincsenek felugró ablakok, csak nagyszerű könyvek neked",
+                "🌺 Személyre szabott könyvlista, őrizd meg listádat örökre"
+            ],
+            "minimal": [
+                "📚 Gördülékenyebb olvasás, gyorsabb frissítések, minden az alkalmazásban neked",
+                "🦋 Tiszta felület, hagyd, hogy az olvasás visszatérjen a tisztasághoz",
+                "⭐ Egy kattintásos könyvjelző, offline olvasás, ne okozz csalódást egyetlen jó könyvnek sem"
+            ]
+        }
+    },
+    "footer": {
+        "siteName": "FicSpire",
+        "appDescription": "Olvasd regények ezreit bármikor, bárhol. Fedezd fel következő kedvenc történeted ma.",
+        "downloadApp": "Alkalmazás Letöltése",
+        "downloadIOS": "Letöltés iOS-re",
+        "downloadAndroid": "Letöltés Androidra",
+        "aboutUs": "Rólunk",
+        "contactUs": "Kapcsolat",
+        "privacyPolicy": "Adatvédelmi Szabályzat",
+        "termsOfService": "Szolgáltatási Feltételek",
+        "copyright": "© {{year}} {{appName}}. Minden jog fenntartva."
+    },
+    "promoBanner": {
+        "message": "Nem találtad a könyved? Fedezd fel az összes könyvet ingyen",
+        "open": "Megnyitás",
+        "close": "Bezárás"
+    },
+    "error": {
+        "404": {
+            "title": "Az oldal nem található",
+            "subtitle": "Hoppá! A keresett oldal nem létezik.",
+            "description": "Az oldal, amelyet el szeretnél érni, lehet hogy áthelyezték, törölték, vagy soha nem is létezett.",
+            "backToHome": "Vissza a kezdőlapra"
+        },
+        "500": {
+            "title": "Szerverhiba",
+            "subtitle": "Valami hiba történt a mi oldalunkon.",
+            "description": "Technikai nehézségekkel küzdünk. Kérjük, próbáld újra később.",
+            "retry": "Próbáld újra",
+            "backToHome": "Vissza a kezdőlapra"
+        }
+    }
+}

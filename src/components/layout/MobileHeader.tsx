@@ -26,7 +26,10 @@ interface MobileHeaderProps {
  */
 export default function MobileHeader({ config, locale, novelData, dictionary }: MobileHeaderProps) {
     // 使用小说的 code 作为 sourceCode，当前的 locale 作为 lang
-    const { handleDownload } = useAppDownload(novelData?.code, locale);
+    const { handleDownload } = useAppDownload({
+        sourceCode: novelData?.code,
+        lang: locale,
+    });
     const [isLanguageDrawerOpen, setIsLanguageDrawerOpen] = useState(false);
     const { t } = useTranslation({ dictionary });
     
@@ -36,7 +39,7 @@ export default function MobileHeader({ config, locale, novelData, dictionary }: 
             <header className="shadow-sm sticky top-0 z-50">
                 <div className='h-[5.6rem] bg-gradient-to-b from-[#3B1F1E] to-[#371F1F] px-[1.6rem] flex items-center justify-between'>
                     <div className='flex flex-1 h-full items-center'>
-                        <Link href="/">
+                        <Link href={`/${locale}`}>
                             <Image src="/logo.webp" alt="logo" width={192} height={192} className='w-[3.4rem] h-[3.4rem]' />
                         </Link>
 

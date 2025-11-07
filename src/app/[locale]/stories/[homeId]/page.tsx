@@ -45,11 +45,9 @@ export default async function Story({ params }: StoryPageProps) {
 
     const config = configResponse.data;
     const homeList = homeListResponse.data;
-    console.log(homeList);
     const firstHomeId = homeId.split('_')[1];
     const homeDetailResponse = await apiClient.getHomeDetail(firstHomeId);
     const homeData = homeDetailResponse.data;
-    console.log(homeData);
 
     return (
         <BaseLayout deviceType={deviceInfo.type} dictionary={dictionary}>

@@ -35,7 +35,6 @@ export default async function Home({ params }: HomePageProps) {
   const headersList = await headers();
   const deviceInfo = getDeviceFromHeaders(headersList);
   const platformConfig = getPlatformConfig(deviceInfo);
-  console.log('platformConfig', platformConfig)
   // 并发获取配置数据、主页数据和翻译字典
   const [configResponse, homeListResponse, dictionary] = await Promise.all([
     apiClient.getConfig(),

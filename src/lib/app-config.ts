@@ -15,13 +15,12 @@ export const appConfig: AppConfig = {
   logo: 'icons/fs_logo.webp',
   appVersion: '1.0.0',
   appDescription: 'A modern novel reading platform with SEO optimization',
-  
   // 客户端标识信息
   clientId: process.env.NEXT_PUBLIC_CLIENT_ID || 'default-client-id',
   appId: process.env.NEXT_PUBLIC_APP_ID || 'com.novelstory.novefic',
   android: {
     packageName: 'com.novelstory.novefic',
-    scheme: 'novelreader',
+    scheme: 'novefic',
     logo: 'icons/nf_logo.webp',
     appId: '4100000',
     appName: 'NoveFic',
@@ -30,7 +29,7 @@ export const appConfig: AppConfig = {
   },
   ios: {
     packageName: 'com.novelstory.ficspire',
-    scheme: 'novelreader',
+    scheme: 'ficspire',
     logo: 'icons/fs_logo.webp',
     openApp: 'ficspire://app/',
     appId: '4100001',

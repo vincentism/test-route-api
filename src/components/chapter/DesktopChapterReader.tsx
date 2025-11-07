@@ -9,8 +9,9 @@ import ChapterListDrawer from './drawers/ChapterListDrawer';
 import ReadingSettingsDrawer from './drawers/ReadingSettingsDrawer';
 import RelatedNovelsDrawer from './drawers/RelatedNovelsDrawer';
 import Footer from '../layout/Footer';
-import { formatDate, formatDateTime } from '@/lib/date-formatter';
+import { formatDate } from '@/lib/date-formatter';
 import { useTranslation } from '@/hooks/useTranslation';
+import { useAppDownload } from '@/hooks/useAppDownload';
 
 interface DesktopChapterReaderProps {
     novel: NovelItem;
@@ -37,6 +38,12 @@ export default function DesktopChapterReader({
 }: DesktopChapterReaderProps) {
     const [activeDrawer, setActiveDrawer] = useState<'chapterList' | 'settings' | 'related' | 'share' | null>(null);
     const { t } = useTranslation({ dictionary });
+    
+    // App下载处理
+    const { handleDownload } = useAppDownload({
+        sourceCode: novel.code,
+        lang: locale,
+    });
 
     // 找到当前章节的索引
     const currentChapterIndex = chapterList?.list?.findIndex(c => c.id === chapter.id);
@@ -158,6 +165,49 @@ export default function DesktopChapterReader({
                             </div>
                         </div>
                     </article>
+
+                    {/* 解锁提示 - 当章节需要解锁时显示 */}
+                    {chapter.unlockStatus === 0 && (
+                        <section className="mb-8">
+                            <div className="reader-surface rounded-xl border-2 border-[var(--color-primary)]/20 bg-gradient-to-br from-[var(--color-primary)]/5 to-[var(--color-primary-light)]/5 p-8 shadow-lg hover:shadow-xl transition-all duration-300">
+                                <div className="flex items-center  gap-6">
+                                    {/* 图标区域 */}
+                                    <div className="flex-shrink-0 w-16 h-16 bg-gradient-to-br from-[var(--color-primary)] to-[var(--color-primary-light)] rounded-xl flex items-center justify-center shadow-md">
+                                        <Icon name="download" size={32} color="white" />
+                                    </div>
+                                    
+                                    {/* 内容区域 */}
+                                    <div className="flex-1">
+                                        <h3 className="text-2xl font-bold mb-3 text-[var(--color-primary-dark)]">
+                                            {t('reader.unlockPrompt.title')}
+                                        </h3>
+                                        <p className="text-base opacity-80 mb-4 leading-relaxed">
+                                            {t('reader.unlockPrompt.description')}
+                                        </p>
+                                        <p className="text-sm opacity-70 mb-6 flex items-center gap-2">
+                                            <Icon name="check" size={16} className="text-[var(--color-primary)]" />
+                                            <span>{t('reader.unlockPrompt.benefits')}</span>
+                                        </p>
+                                        
+                                        {/* 下载按钮 */}
+                                        <button
+                                            onClick={handleDownload}
+                                            className="group relative px-8 py-4 bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-primary-light)] text-white rounded-xl font-semibold hover:shadow-lg hover:shadow-[var(--color-primary)]/30 hover:-translate-y-0.5 transition-all duration-300 ease-out"
+                                            aria-label={t('reader.unlockPrompt.downloadButton')}
+                                        >
+                                            <div className="flex items-center gap-2">
+                                                <Icon name="download" size={20} color="white" />
+                                                <span>{t('reader.unlockPrompt.downloadButton')}</span>
+                                                <svg className="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                                                </svg>
+                                            </div>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                    )}
 
                     {/* 章节导航按钮 */}
                     <nav className="flex justify-center gap-4 mb-8" aria-label={t('reader.chapterNavigation')}>

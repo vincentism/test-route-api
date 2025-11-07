@@ -2,6 +2,7 @@ import { useCallback, useRef } from 'react';
 import { isIOS, isAndroid, getClientPlatform } from '@/lib/device-detection';
 import { getPlatformConfig } from '@/lib/app-config';
 import { getBtoaUrl } from '@/lib/util';
+import { useParams } from 'next/navigation';
 
 /**
  * 应用下载处理 Hook
@@ -13,7 +14,7 @@ import { getBtoaUrl } from '@/lib/util';
  * @param sourceCode - 小说的 code（用于小说详情页和章节页）
  * @param lang - 语言代码（通常是 locale）
  */
-export function useAppDownload(sourceCode?: string, lang?: string) {
+export function useAppDownload({sourceCode, lang}: {sourceCode?: string, lang?: string}) {
   const isAppLaunchedRef = useRef(false);
 
   /**
@@ -81,13 +82,12 @@ export function useAppDownload(sourceCode?: string, lang?: string) {
       platform: platform
     });
 
-    return getBtoaUrl(
-      platformConfig.scheme,
-      sourceCode || '', // sourceCode，小说详情页和章节页会传入小说的 code
-      lang || '', // lang，通常是当前页面的 locale
-      '', // adType，根据实际需求传值
-      platformConfig.appId
-    );
+    return getBtoaUrl({
+      scheme: platformConfig.scheme,
+      sourceCode: sourceCode || '', // sourceCode，小说详情页和章节页会传入小说的 code
+      lang: lang || '', // lang，通常是当前页面的 locale
+      appId: platformConfig.appId
+    });
   }, [sourceCode, lang]);
 
   /**
@@ -118,7 +118,6 @@ export function useAppDownload(sourceCode?: string, lang?: string) {
         // 延迟后检查是否需要跳转应用商店
         setTimeout(() => {
           if (isAppLaunchedRef.current) {
-            console.log('App 已成功唤起，跳过应用商店跳转');
             return;
           }
 

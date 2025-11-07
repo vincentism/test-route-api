@@ -49,7 +49,6 @@ export default async function NovelChapter({ params }: NovelChapterPageProps) {
         const deviceInfo = getDeviceFromHeaders(headersList);
         const platformConfig = getPlatformConfig(deviceInfo);
         const chapterList = chapterListRes.data;
-        console.log('chapterData', chapterData)
 
         const config = configResponse.data;
         const homeList = homeListResponse.data;

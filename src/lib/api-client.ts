@@ -4,6 +4,8 @@ import { getCountryByLocale } from './i18n';
 import { serverCache } from './server-cache';
 import { tokenManager } from './token-manager';
 import md5 from "md5";
+import { debugLog } from './util';
+import { appConfig } from './app-config';
 
 
 // 扩展RequestInit类型以支持params和locale
@@ -19,11 +21,11 @@ const BASE_HEADERS = {
   'device-id': '932ca4e9e2ab48f69a4d5ee1ec1d6b6307459a5f821748dd926772dd06b8e12e',
   'device-language': 'en',
   'madId': 'd09ae31c-a41c-422c-9772-fd52c95b3029',
-  'appId': '1100001',
-  'appVersion': '1.4.2',
-  'version-build': '25040314',
+  'appId': appConfig.appId,
+  'appVersion': '1.3.1',
+  'version-build': '2025102902',
   'os-type': 'ios',
-  'client-id': '1887485487821746178',
+  'client-id':  appConfig.clientId,
 };
 
 /**
@@ -55,7 +57,6 @@ async function getDynamicHeaders(explicitLocale?: string): Promise<Record<string
     const timezoneFromHeader = headersList.get('x-timezone');
 
     if (localeFromHeader && countryFromHeader && timezoneFromHeader) {
-      console.log('getDynamicHeaders from middleware', localeFromHeader, countryFromHeader);
       return {
         ...BASE_HEADERS,
         'content-language': localeFromHeader,
@@ -71,7 +72,6 @@ async function getDynamicHeaders(explicitLocale?: string): Promise<Record<string
   // 🔄 兜底逻辑：自己计算（用于没有经过 middleware 的场景，如构建时）
   const locale = explicitLocale || await getCurrentLocaleFromHeaders();
   const country = getCountryByLocale(locale);
-  console.log('getDynamicHeaders fallback', locale, country);
 
   return {
     ...BASE_HEADERS,
@@ -198,7 +198,6 @@ class APIClient {
   private async performDeviceLogin(): Promise<string> {
     // 双重检查锁（DCL）：再次检查是否已经在登录中
     if (this.isLoggingIn && this.loginPromise) {
-      console.log('Device login already in progress, waiting...');
       return this.loginPromise;
     }
 
@@ -232,10 +231,8 @@ class APIClient {
 
   private async deviceLogin(): Promise<string> {
     try {
-      console.log('Starting device login...');
       // 登录时使用默认语言
       const dynamicHeaders = await getDynamicHeaders('en');
-      console.log(`${BASE_URL}/api/v1/auth/deviceLogin`)
 
       const response = await fetch(`${BASE_URL}/api/v1/auth/deviceLogin`, {
         method: 'POST',
@@ -267,7 +264,6 @@ class APIClient {
       // Save to persistent storage on server
       await tokenManager.saveToken(data.data.accessToken, data.data.userId);
 
-      console.log('Device login successful');
       return data.data.accessToken;
     } catch (error) {
       console.error('Device login error:', error);
@@ -286,7 +282,6 @@ class APIClient {
       // 尝试从缓存获取
       const cachedData = serverCache.get<T>(method, fullUrl, options.params);
       if (cachedData) {
-        console.log(`Cache hit for ${method} ${endpoint}`);
         return cachedData;
       }
     }
@@ -309,7 +304,7 @@ class APIClient {
     }
 
     const jsonBody = await response.json();
-    console.log(fullUrl,jsonBody);
+    debugLog([`${method} ${fullUrl}`, jsonBody]);
 
     switch (jsonBody.code) {
       case 'INVALID_TOKEN':
@@ -368,6 +363,10 @@ class APIClient {
   }
 
   async getNovelDetail(novelId: string, locale?: string): Promise<NovelDetailResponse> {
+    if(!novelId || novelId==='undefined') {
+     throw new Error('Novel ID is required');
+    }
+
     return this.request<NovelDetailResponse>(`/api/novel/getDetail?id=${novelId}`, {
       method: 'GET',
       params: { id: novelId },
@@ -376,6 +375,9 @@ class APIClient {
   }
 
   async getHomeDetail(id: string, locale?: string): Promise<HomeDetailResponse> {
+    if(!id || id==='undefined') {
+      throw new Error('Home ID is required');
+    }
     return this.request<HomeDetailResponse>(`/api/home/detail?id=${id}`, {
       method: 'GET',
       params: { id },
@@ -386,7 +388,6 @@ class APIClient {
   async getHomeList(locale?: string): Promise<HomeListResponse> {
     // 如果没有传入locale，从headers自动获取
     const lang = locale || await getCurrentLocaleFromHeaders();
-    console.log(`/api/home/list?lang=${lang}`)
     return this.request<HomeListResponse>(`/api/home/list?lang=${lang}`, {
       method: 'GET',
       locale,
@@ -395,6 +396,9 @@ class APIClient {
 
 
   async getNovelChapterList(id: string, locale?: string): Promise<NovelChapterListResponse> {
+    if(!id || id==='undefined') {
+      throw new Error('Novel ID is required');
+    }
     return this.request<NovelChapterListResponse>(`/api/novel/getChapterList?id=${id}&pageNum=1&pageSize=99`, {
       method: 'GET',
       params: { id, pageNum: 1, pageSize: 99 },
@@ -403,7 +407,12 @@ class APIClient {
   }
 
   async getNovelChapterDetail(novelId: string, chapterId: string, locale?: string): Promise<NovelChapterDetailResponse> {
-    console.log(`/api/novel/getChapterDetail?id=${novelId}&chapterId=${chapterId}`)
+    if(!novelId || novelId==='undefined') {
+      throw new Error('Novel ID is required');
+    }
+    if(!chapterId || chapterId==='undefined') {
+      throw new Error('Chapter ID is required');
+    }
     return this.request<NovelChapterDetailResponse>(`/api/novel/getChapterDetail?id=${novelId}&chapterId=${chapterId}`, {
       method: 'GET',
       params: { id: novelId, chapterId },

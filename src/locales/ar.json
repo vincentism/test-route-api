@@ -1,0 +1,188 @@
+{
+    "site": {
+        "name": "FicSpire",
+        "tagline": "تنزيل الكتاب مجاناً",
+        "download": "تنزيل",
+        "welcomeTitle": "مرحباً بك في {siteName}",
+        "welcomeSubtitle": "اكتشف {siteName} وابحث عن قصتك المفضلة التالية"
+    },
+    "navigation": {
+        "home": "الرئيسية",
+        "categories": "الفئات",
+        "trending": "الأكثر رواجاً",
+        "library": "مكتبتي"
+    },
+    "novel": {
+        "read": "اقرأ",
+        "download": "تنزيل",
+        "share": "مشاركة",
+        "bookmark": "إشارة مرجعية",
+        "chapters": "الفصول",
+        "author": "المؤلف",
+        "genre": "النوع",
+        "rating": "التقييم",
+        "readNow": "اقرأ الآن",
+        "viewMoreChapters": "عرض المزيد من الفصول",
+        "viewAllChapters": "عرض جميع الفصول في التطبيق",
+        "totalChapters": "إجمالي الفصول",
+        "introduction": "المقدمة",
+        "relatedNovels": "الروايات ذات الصلة",
+        "lastUpdated": "آخر تحديث",
+        "addToLibrary": "أضف إلى المكتبة",
+        "words": "كلمات",
+        "title": "رواية",
+        "overview": "نظرة عامة",
+        "catalog": "الفهرس",
+        "synopsis": "الملخص",
+        "latestChapter": "أحدث فصل",
+        "showMore": "عرض المزيد",
+        "showLess": "عرض أقل",
+        "moreChapters": "المزيد من الفصول",
+        "scanCodeToRead": "امسح الرمز للقراءة في التطبيق",
+        "shareTheBook": "مشاركة الكتاب",
+        "firstChapter": "الفصل الأول",
+        "readChapter": "قراءة الفصل",
+        "status": {
+            "completed": "مكتمل",
+            "ongoing": "مستمر"
+        }
+    },
+    "common": {
+        "loading": "جاري التحميل...",
+        "error": "حدث خطأ ما",
+        "retry": "حاول مرة أخرى",
+        "search": "بحث",
+        "filter": "تصفية",
+        "sort": "ترتيب",
+        "linkCopied": "تم نسخ الرابط إلى الحافظة!",
+        "more": "المزيد",
+        "allNovels": "جميع الروايات",
+        "share": "مشاركة",
+        "copyLink": "نسخ الرابط",
+        "close": "إغلاق"
+    },
+    "language": {
+        "select": "اختر اللغة",
+        "current": "اللغة الحالية"
+    },
+    "header": {
+        "stories": "القصص",
+        "categories": "الفئات",
+        "language": "اللغة"
+    },
+    "reader": {
+        "settings": "إعدادات القراءة",
+        "fontSize": "حجم الخط",
+        "theme": "المظهر",
+        "lineHeight": "ارتفاع السطر",
+        "fontWeight": "سمك الخط",
+        "currentSize": "الحجم الحالي",
+        "themes": {
+            "light": "افتراضي",
+            "green": "حماية العين",
+            "brown": "ورق بني",
+            "dark": "داكن"
+        },
+        "lineHeights": {
+            "tight": "ضيق",
+            "normal": "عادي",
+            "relaxed": "واسع"
+        },
+        "fontWeights": {
+            "normal": "عادي",
+            "medium": "مائل",
+            "semibold": "عريض"
+        },
+        "reset": "إعادة تعيين إلى الافتراضي",
+        "catalog": "الفهرس",
+        "dayMode": "نهار",
+        "nightMode": "ليل",
+        "viewMoreChapters": "عرض المزيد من الفصول",
+        "viewAllInApp": "عرض جميع الفصول في التطبيق",
+        "nextChapter": "الفصل التالي",
+        "prevChapter": "الفصل السابق",
+        "download": "تنزيل",
+        "next": "التالي",
+        "prev": "السابق",
+        "chapterList": "قائمة الفصول",
+        "totalChaptersTitle": "إجمالي الفصول",
+        "chaptersAvailable": "فصول متاحة",
+        "currentChapter": "الحالي",
+        "downloadApp": "تنزيل التطبيق",
+        "relatedNovels": "الروايات ذات الصلة",
+        "youMayAlsoLike": "قد يعجبك أيضاً",
+        "discoverMore": "اكتشف المزيد من القصص المذهلة",
+        "discoverMoreContent": "اكتشف المزيد من المحتوى المذهل",
+        "views": "مشاهدات",
+        "readingProgress": "تقدم القراءة",
+        "backToNovelDetail": "العودة إلى تفاصيل الرواية",
+        "share": "مشاركة",
+        "startReading": "ابدأ القراءة",
+        "unlockPrompt": {
+            "title": "هل تريد قراءة المزيد؟",
+            "description": "هذا الفصل يتطلب فتحه. قم بتنزيل تطبيقنا لمتابعة القراءة وفتح جميع المحتوى المميز!",
+            "downloadButton": "تنزيل التطبيق للمتابعة",
+            "benefits": "افتح جميع الفصول، واستمتع بالقراءة بدون إعلانات، واحصل على محتوى حصري"
+        }
+    },
+    "appDownload": {
+        "tooltip": "تنزيل التطبيق",
+        "downloadNow": "تنزيل الآن",
+        "download": "تنزيل التطبيق",
+        "elegantDownload": "تنزيل",
+        "titles": {
+            "modern": "تجربة تنزيل التطبيق",
+            "elegant": "احمل القراءة الجميلة معك",
+            "minimal": "اكتشف تجربة قراءة أفضل"
+        },
+        "descriptions": {
+            "modern": [
+                "🌸 اقرأ بسلاسة أكبر مع التطبيق، واستمتع برواياتك المفضلة في أي وقت وفي أي مكان~",
+                "💕 بدون إعلانات مزعجة، ركز على وقت قراءتك، حمّل الآن!",
+                "✨ ضع إشارة مرجعية لرواياتك المفضلة، اقرأ دون اتصال، اجعل القراءة عادة!"
+            ],
+            "elegant": [
+                "📖 تجربة قراءة أنيقة، دع القصة تتدفق ببطء في قلبك",
+                "🎀 بيئة قراءة نقية، لا نوافذ منبثقة، فقط كتب رائعة لك",
+                "🌺 قائمة كتب مخصصة، احفظ قائمتك للأبد"
+            ],
+            "minimal": [
+                "📚 قراءة أكثر سلاسة، تحديثات أسرع، كل شيء في التطبيق من أجلك",
+                "🦋 واجهة نظيفة، دع القراءة تعود إلى النقاء",
+                "⭐ إشارة مرجعية بنقرة واحدة، قراءة دون اتصال، لا تخيب أمل أي كتاب جيد"
+            ]
+        }
+    },
+    "footer": {
+        "siteName": "FicSpire",
+        "appDescription": "اقرأ آلاف الروايات في أي وقت وفي أي مكان. اكتشف قصتك المفضلة التالية اليوم.",
+        "downloadApp": "تنزيل التطبيق",
+        "downloadIOS": "تنزيل لنظام iOS",
+        "downloadAndroid": "تنزيل لنظام Android",
+        "aboutUs": "من نحن",
+        "contactUs": "اتصل بنا",
+        "privacyPolicy": "سياسة الخصوصية",
+        "termsOfService": "شروط الخدمة",
+        "copyright": "© {{year}} {{appName}}. جميع الحقوق محفوظة."
+    },
+    "promoBanner": {
+        "message": "لم تجد كتابك؟ استكشف جميع الكتب مجاناً",
+        "open": "فتح",
+        "close": "إغلاق"
+    },
+    "error": {
+        "404": {
+            "title": "الصفحة غير موجودة",
+            "subtitle": "عفواً! الصفحة التي تبحث عنها غير موجودة.",
+            "description": "قد تكون الصفحة التي تحاول الوصول إليها قد تم نقلها أو حذفها أو لم تكن موجودة أبداً.",
+            "backToHome": "العودة إلى الصفحة الرئيسية"
+        },
+        "500": {
+            "title": "خطأ في الخادم",
+            "subtitle": "حدث خطأ من جانبنا.",
+            "description": "نواجه بعض الصعوبات التقنية. يرجى المحاولة مرة أخرى لاحقاً.",
+            "retry": "حاول مرة أخرى",
+            "backToHome": "العودة إلى الصفحة الرئيسية"
+        }
+    }
+}
