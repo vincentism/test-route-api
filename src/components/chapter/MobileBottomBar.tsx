@@ -1,6 +1,6 @@
 "use client";
 import Icon from '@/components/common/Icon';
-import { ReaderTheme } from '@/hooks/useReadingSettings';
+import { ReaderTheme } from '@/lib/reader-settings';
 import { useTranslation } from '@/hooks/useTranslation';
 import { Dictionary } from '@/lib/dictionaries';
 

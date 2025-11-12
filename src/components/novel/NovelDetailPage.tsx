@@ -12,7 +12,7 @@ export interface NovelDetailPageProps {
   chapters: NovelChapterListItem[];
   locale: string;
   novelId: string;
-  firstChapter: NovelChapterListItem;
+  firstChapter: NovelChapterListItem | any;
   platformConfig?: AppPlatform;
   dictionary?: Dictionary;
 }

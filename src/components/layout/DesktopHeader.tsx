@@ -5,7 +5,7 @@ import { AppPlatform, ConfigData, HomeData, HomeListItem, NovelItem } from '@/ty
 import { Dictionary } from '@/lib/dictionaries';
 import Image from 'next/image';
 import Link from 'next/link';
-import { triggerAppDownloadExpand } from '@/lib/util';
+import { triggerAppDownloadExpand, formatRoutePath } from '@/lib/util';
 
 interface DesktopHeaderProps {
     config?: ConfigData | null;
@@ -36,7 +36,7 @@ export default function DesktopHeader({ locale, homeList, platformConfig, dictio
         id: item.id,
         label: item.title,
         value: item.id,
-        url: `/${locale}/stories/${item.title.replaceAll(' ', '-').replaceAll('?', '-').replaceAll('&', '-')}_${item.id}`
+        url: `/${locale}/stories/${formatRoutePath(item.title, item.id)}`
     })) || [];
 
     return (

@@ -3,7 +3,6 @@ import Header from '@/components/layout/Header';
 import NovelDetailPage from '@/components/novel/NovelDetailPage';
 import { apiClient } from '@/lib/api-client';
 import { getPlatformConfig } from '@/lib/app-config';
-import { getCacheStrategyForRequest, logCacheStrategy } from '@/lib/cache-strategy';
 import { getDeviceFromHeaders } from '@/lib/device-detection';
 import { getDictionary } from '@/lib/dictionaries';
 import { Locale } from '@/lib/i18n';
@@ -11,6 +10,7 @@ import { headers } from 'next/headers';
 import { generateMetadata as generateSEOMetadata, SeoPageType } from '@/lib/seo';
 import { Metadata } from 'next';
 import Footer from '@/components/layout/Footer';
+import { extractIdFromCompositeParam } from '@/lib/util';
 interface NovelPageProps {
   params: {
     locale: Locale;
@@ -42,8 +42,7 @@ export default async function Novel({ params }: NovelPageProps) {
   const platformConfig = getPlatformConfig(deviceInfo);
 
   // 3. 获取数据
-  const arrParams = novelId.split('_');
-  const id = arrParams[arrParams.length - 1];
+  const id = extractIdFromCompositeParam(novelId);
 
   const [novelRes, chapterRes, configResponse, homeListResponse, dictionary] = await Promise.all([
     apiClient.getNovelDetail(id),
@@ -56,7 +55,7 @@ export default async function Novel({ params }: NovelPageProps) {
   const novelData = novelRes?.data || {};
   const chapterListData = chapterRes.data?.list || [];
   const cId = chapterListData && chapterListData[0]?.id;
-  const chapterDetail = await apiClient.getNovelChapterDetail(id, cId);
+  const chapterDetail = cId ? await apiClient.getNovelChapterDetail(id, cId) : {data: {}};
 
   const homeList = homeListResponse.data;
   const config = configResponse.data;

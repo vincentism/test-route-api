@@ -5,6 +5,7 @@ import Link from 'next/link';
 import ImageWithFallback from '../../common/ImageWithFallback';
 import { Dictionary } from "@/lib/dictionaries";
 import { useTranslation } from "@/hooks/useTranslation";
+import { formatRoutePath } from "@/lib/util";
 
 interface RelatedNovelsProps {
     relatedNovels: RelatedNovelList[];
@@ -47,7 +48,7 @@ export default function RelatedNovels({ relatedNovels, locale, dictionary }: Rel
                 {relatedNovels.slice(0, 6).map((novel) => (
                     <article key={novel.id} className="group h-full">
                         <Link
-                            href={`/${locale}/novel/${novel.title.replaceAll(' ', '-').replaceAll('?', '-').replaceAll('&', '-')}_${novel.id}`}
+                            href={`/${locale}/novel/${formatRoutePath(novel.title, novel.id)}`}
                             className="block relative h-full"
                             aria-label={`${t('novel.read')}: ${novel.title}`}
                         >

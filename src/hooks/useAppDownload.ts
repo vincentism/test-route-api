@@ -21,27 +21,43 @@ export function useAppDownload({sourceCode, lang}: {sourceCode?: string, lang?: 
    * 复制文本到剪贴板
    */
   const copyToClipboard = useCallback(async (text: string): Promise<boolean> => {
-    try {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        await navigator.clipboard.writeText(text);
-        return true;
-      } else {
-        // 降级方案
+    const fallbackCopy = () => {
+      try {
         const textArea = document.createElement('textarea');
         textArea.value = text;
         textArea.style.position = 'fixed';
         textArea.style.left = '-999999px';
+        textArea.setAttribute('readonly', 'true');
         document.body.appendChild(textArea);
         textArea.focus();
         textArea.select();
         const successful = document.execCommand('copy');
         document.body.removeChild(textArea);
         return successful;
+      } catch (fallbackError) {
+        console.error('Fallback copy to clipboard failed:', fallbackError);
+        return false;
       }
-    } catch (error) {
-      console.error('Copy to clipboard failed:', error);
-      return false;
+    };
+
+    if (navigator.clipboard?.writeText) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch (error) {
+        const isNotAllowedError = error instanceof DOMException && error.name === 'NotAllowedError';
+        if (isNotAllowedError || !document.hasFocus()) {
+          const fallbackResult = fallbackCopy();
+          if (fallbackResult) {
+            return true;
+          }
+        }
+        console.error('Copy to clipboard failed:', error);
+        return false;
+      }
     }
+
+    return fallbackCopy();
   }, []);
 
   /**

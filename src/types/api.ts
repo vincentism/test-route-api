@@ -281,6 +281,7 @@ export interface NovelChapterListItem {
      * 解锁状态 0未解锁 1已解锁
      */
     unlockStatus: number;
+    updateTime?: number | string;
     /**
      * 章节内容
      */

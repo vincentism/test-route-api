@@ -61,3 +61,68 @@ export const debugLog = (args: any[]) => {
         console.log(...args);
     }
 };
+
+/**
+ * 格式化路由路径，将标题转换为 URL 友好的格式并拼接 ID
+ * 规则：
+ * - 空格替换为 '-'
+ * - 移除 '?', '&', '\' 等特殊字符
+ * - 格式：{formattedTitle}_{id}
+ * 
+ * @param title - 标题文本
+ * @param id - ID（可以是字符串或数字）
+ * @returns 格式化后的路径片段
+ * 
+ * @example
+ * formatRoutePath('My Novel Title?', '123') // 'My-Novel-Title_123'
+ * formatRoutePath('Chapter & Section', 456) // 'Chapter--Section_456'
+ */
+export function formatRoutePath(title: string | undefined | null, id: string | number | undefined | null): string {
+    if (!title || id === undefined || id === null) {
+        return String(id || '');
+    }
+    
+    const formattedTitle = title
+        .replaceAll(' ', '-')
+        .replaceAll('?', '')
+        .replaceAll('&', '')
+        .replaceAll('\\', '')
+        .replaceAll('\/', '')
+        .replaceAll('"', '')
+        .replaceAll("'", '')
+        .replaceAll('<', '')
+        .replaceAll('>', '');
+    
+    return `${formattedTitle}_${id}`;
+}
+
+/**
+ * 安全解码路由参数
+ * - 避免重复解码抛错
+ * - 兼容部分浏览器或外链对参数的编码差异（如包含 ':'、'%' 等）
+ */
+export function safeDecodeURIComponent(value: string | undefined | null): string {
+    if (!value) return '';
+    try {
+        return decodeURIComponent(value);
+    } catch {
+        // 如果已被解码或包含异常的 % 序列，直接返回原值
+        return value;
+    }
+}
+
+/**
+ * 从形如 `{title}_{id}` 的路由参数中提取 id
+ * - 先进行安全解码
+ * - 以最后一个下划线为界，取最后一段
+ * - 不对 id 进行字符过滤，保持与后端校验一致
+ */
+export function extractIdFromCompositeParam(param: string | undefined | null): string {
+    const decoded = safeDecodeURIComponent(param || '');
+    if (!decoded) return '';
+    const lastUnderscoreIndex = decoded.lastIndexOf('_');
+    if (lastUnderscoreIndex === -1) {
+        return decoded;
+    }
+    return decoded.slice(lastUnderscoreIndex + 1);
+}

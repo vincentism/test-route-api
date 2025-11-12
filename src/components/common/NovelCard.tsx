@@ -3,6 +3,7 @@
 import ImageWithFallback from "@/components/common/ImageWithFallback";
 import { NovelItem } from "@/types/api";
 import Link from "next/link";
+import { formatRoutePath } from "@/lib/util";
 
 interface NovelCardProps {
     novel: NovelItem;
@@ -26,7 +27,7 @@ export function NovelCard({
     return (
         <article className={`group relative h-full flex flex-col ${className}`}>
             <Link
-                href={`/${locale}/novel/${novel.title.replaceAll(' ', '-').replaceAll('?', '-').replaceAll('&', '-')}_${novel.id}`}
+                href={`/${locale}/novel/${formatRoutePath(novel.title, novel.id)}`}
                 className="relative h-full flex flex-col"
                 aria-label={`Read ${novel.title}`}
             >

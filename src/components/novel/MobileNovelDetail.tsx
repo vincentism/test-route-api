@@ -10,6 +10,7 @@ import NovelDetail from './NovelDetail';
 import NovelIntroduction from './NovelIntroduction';
 import { useTranslation } from '@/hooks/useTranslation';
 import { useAppDownload } from '@/hooks/useAppDownload';
+import { formatRoutePath } from '@/lib/util';
 
 interface MobileNovelDetailProps {
   novel: NovelItem;
@@ -168,7 +169,7 @@ export default function MobileNovelDetail({
         {/* 第一章内容 */}
         <section className="bg-white mb-[1.2rem]">
           <NovelDetail 
-            nextUrl={`/${locale}/novel/${novelId}/${chapters[1]?.title.replaceAll(' ', '-').replaceAll('?', '-').replaceAll('&', '-')}_${chapters[1]?.id}`} 
+            nextUrl={`/${locale}/novel/${novelId}/${formatRoutePath(chapters[1]?.title || '', chapters[1]?.id || '')}`} 
             firstChapter={firstChapter} 
             dictionary={dictionary} 
             locale={locale}
@@ -242,7 +243,7 @@ export default function MobileNovelDetail({
             <div className="space-y-[0.2rem]">
               {displayedChapters.map((chapter, index) => (
                 <Link 
-                  href={`/${locale}/novel/${novelId}/${chapter.title.replaceAll(' ', '-').replaceAll('?', '-').replaceAll('&', '-')}_${chapter.id}`} 
+                  href={`/${locale}/novel/${novelId}/${formatRoutePath(chapter.title, chapter.id)}`} 
                   key={chapter.id} 
                   className="flex items-center h-[6rem] px-[1.6rem] rounded-[1.2rem] hover:bg-gradient-to-r hover:from-gray-50 hover:to-blue-50 transition-all duration-200 group border border-transparent hover:border-blue-100"
                 >
@@ -310,7 +311,7 @@ export default function MobileNovelDetail({
         <div className="border-t border-[#eee] shadow-2xl">
           <div className="flex h-[5.6rem]">
             <Link
-              href={`/${locale}/novel/${novelId}/${chapters[0]?.title.replaceAll(' ', '-').replaceAll('?', '-').replaceAll('&', '-')}_${chapters[0]?.id}`} 
+              href={`/${locale}/novel/${novelId}/${formatRoutePath(chapters[0]?.title || '', chapters[0]?.id || '')}`} 
               className="flex-1 flex items-center justify-center transition-all duration-200 active:scale-98 gradient-button"
               style={{
                 background: `linear-gradient(to right, var(--color-gradient-start, #C74AFC), var(--color-gradient-mid, #8454FD), var(--color-gradient-end, #6366f1))`

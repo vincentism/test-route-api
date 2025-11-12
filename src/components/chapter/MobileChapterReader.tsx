@@ -345,7 +345,7 @@ export default function MobileChapterReader({
                             {/* 上一章 */}
                             {prevChapter ? (
                                 <Link
-                                    href={`/${locale}/novel/${novelId}/${prevChapter.title.replaceAll(' ', '-').replaceAll('?', '-').replaceAll('&', '-')}_${prevChapter.id}`}
+                                    href={`/${locale}/novel/${novelId}/${prevChapter.title.replaceAll(' ', '-').replaceAll('?', '').replaceAll('&', '').replaceAll('\\','')}_${prevChapter.id}`}
                                     className="flex-1 flex items-center justify-center gap-[0.6rem] py-[1.4rem] bg-white dark:bg-[#2A2A2A] text-[#333] dark:text-[#CCC] rounded-[1.2rem] border-2 border-[#eee] dark:border-[#333] hover:border-[var(--color-primary)]/40 hover:shadow-md transition-all duration-300 active:scale-95 font-medium"
                                     onClick={(e) => {
                                         e.stopPropagation();
@@ -366,7 +366,7 @@ export default function MobileChapterReader({
                             {/* 下一章 */}
                             {nextChapter ? (
                                 <Link
-                                    href={`/${locale}/novel/${novelId}/${nextChapter.title.replaceAll(' ', '-').replaceAll('?', '-').replaceAll('&', '-')}_${nextChapter.id}`}
+                                    href={`/${locale}/novel/${novelId}/${nextChapter.title.replaceAll(' ', '-').replaceAll('?', '').replaceAll('&', '').replaceAll('\\','')}_${nextChapter.id}`}
                                     className="flex-1 flex items-center justify-center gap-[0.6rem]  py-[1.4rem] bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-primary-light)] text-white rounded-[1.2rem] shadow-lg shadow-[var(--color-primary)]/30 hover:shadow-xl hover:shadow-[var(--color-primary)]/40 hover:-translate-y-[0.2rem] transition-all duration-300 active:scale-95 font-semibold"
                                     onClick={(e) => {
                                         e.stopPropagation();

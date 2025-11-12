@@ -1,9 +1,5 @@
 // 默认语言列表（作为后备）- 包含所有支持的语言
-const defaultLocales = [
-  'en', 'pl', 'de', 'fr', 'es', 'it', 'pt', 'ru',
-  'ar', 'bg', 'cs', 'da', 'el', 'he', 'hr', 'hu',
-  'nl', 'no', 'ro', 'th', 'tr', 'uk', 'vi'
-] as const;
+const defaultLocales = ['en'] as const;
 export type Locale = typeof defaultLocales[number];
 
 // 动态获取支持的语言列表

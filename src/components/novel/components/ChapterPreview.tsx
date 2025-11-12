@@ -6,6 +6,7 @@ import { useState } from 'react';
 import Icon from '../../common/Icon';
 import { Dictionary } from "@/lib/dictionaries";
 import { useTranslation } from "@/hooks/useTranslation";
+import { formatRoutePath, triggerAppDownloadExpand } from "@/lib/util";
 
 interface ChapterPreviewProps {
     firstChapter: NovelChapterListItem;
@@ -65,7 +66,7 @@ export default function ChapterPreview({ firstChapter, novelId, locale, dictiona
             {/* 操作按钮区域 */}
             <div className="flex flex-col sm:flex-row gap-4 mt-8 pt-6 border-t border-gray-200/60">
                 <Link
-                    href={`/${locale}/novel/${novelId}/${firstChapter.title.replaceAll(' ', '-').replaceAll('?', '-').replaceAll('&', '-')}_${firstChapter.id}`}
+                    href={`/${locale}/novel/${novelId}/${formatRoutePath(firstChapter.title, firstChapter.id)}`}
                     className="group relative bg-[var(--color-primary)] text-white px-8 py-3 rounded-2xl font-semibold shadow-lg shadow-[var(--color-primary)]/20 hover:shadow-xl hover:shadow-[var(--color-primary)]/30 hover:-translate-y-1 transition-all duration-300 ease-out overflow-hidden text-center"
                 >
                     <div className="absolute inset-0 bg-[var(--color-primary-hover)] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
@@ -76,7 +77,7 @@ export default function ChapterPreview({ firstChapter, novelId, locale, dictiona
                         <span>{t('reader.startReading')}</span>
                     </div>
                 </Link>
-                <button className="group relative bg-white border-2 border-[var(--color-primary)] text-[var(--color-primary)] px-8 py-3 rounded-2xl font-semibold hover:bg-[var(--color-primary)] hover:text-white transition-all duration-300 ease-out text-center">
+                <button onClick={() => triggerAppDownloadExpand()} className="group relative bg-white border-2 border-[var(--color-primary)] text-[var(--color-primary)] px-8 py-3 rounded-2xl font-semibold hover:bg-[var(--color-primary)] hover:text-white transition-all duration-300 ease-out text-center">
                     <div className="flex items-center justify-center gap-2">
                         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />

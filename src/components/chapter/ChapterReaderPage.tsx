@@ -2,6 +2,8 @@ import { NovelChapterListData, NovelChapterListItem, NovelItem, AppPlatform } fr
 import { Dictionary } from '@/lib/dictionaries';
 import DesktopChapterReader from './DesktopChapterReader';
 import MobileChapterReader from './MobileChapterReader';
+import { ReaderSettingsProvider } from '@/hooks/useReadingSettings';
+import { ReaderSettings } from '@/lib/reader-settings';
 
 interface ChapterReaderPageProps {
     novel: NovelItem;
@@ -13,6 +15,7 @@ interface ChapterReaderPageProps {
     chapterList: NovelChapterListData;
     platformConfig?: AppPlatform;
     dictionary?: Dictionary;
+    initialReaderSettings: ReaderSettings;
 }
 
 /**
@@ -28,23 +31,20 @@ export default function ChapterReaderPage({
     deviceType,
     chapterList,
     platformConfig,
-    dictionary
+    dictionary,
+    initialReaderSettings
 }: ChapterReaderPageProps) {
-    if (deviceType === 'mobile') {
-        return (
-            <MobileChapterReader
-                novel={novel}
-                chapter={chapter}
-                locale={locale}
-                novelId={novelId}
-                chapterId={chapterId}
-                chapterList={chapterList}
-                dictionary={dictionary}
-            />
-        );
-    }
-
-    return (
+    const content = deviceType === 'mobile' ? (
+        <MobileChapterReader
+            novel={novel}
+            chapter={chapter}
+            locale={locale}
+            novelId={novelId}
+            chapterId={chapterId}
+            chapterList={chapterList}
+            dictionary={dictionary}
+        />
+    ) : (
         <DesktopChapterReader
             novel={novel}
             chapter={chapter}
@@ -55,5 +55,11 @@ export default function ChapterReaderPage({
             platformConfig={platformConfig}
             dictionary={dictionary}
         />
+    );
+
+    return (
+        <ReaderSettingsProvider initialSettings={initialReaderSettings}>
+            {content}
+        </ReaderSettingsProvider>
     );
 }

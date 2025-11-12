@@ -71,7 +71,7 @@ export default function MobileCatalogDrawer({ open, onClose, chapterList, curren
                         return (
                             <Link
                                 key={item.id}
-                                href={`/${locale}/novel/${novelId}/${item.title.replaceAll(' ', '-').replaceAll('?', '-').replaceAll('&', '-')}_${item.id}`}
+                                href={`/${locale}/novel/${novelId}/${item.title.replaceAll(' ', '-').replaceAll('?', '').replaceAll('&', '').replaceAll('\\','')}_${item.id}`}
                                 className={`block px-[1.2rem] py-[1.2rem] rounded-[0.8rem] mb-[0.8rem] transition-all duration-200 ${
                                     isActive
                                         ? 'bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-primary-light)] text-white shadow-lg'

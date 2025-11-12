@@ -4,6 +4,7 @@ import { apiClient } from './api-client';
 import { appConfig, getPlatformConfig } from './app-config';
 import { headers } from 'next/headers';
 import { getDeviceFromHeaders } from './device-detection';
+import { extractIdFromCompositeParam } from './util';
 
 export enum SeoPageType {
   HOME = 0, // 首页
@@ -86,7 +87,7 @@ export function generateSeoFromTemplate(
     siteName: platformConfig.appName,
     images: [
       {
-        url: `${process.env.NEXT_PUBLIC_BASE_URL}/${platformConfig.logo}`, // Must be an absolute URL
+        url: `${process.env.NEXT_PUBLIC_BASE_URL}/logo.webp`, // Must be an absolute URL
         width: 800,
         height: 600,
       },
@@ -114,16 +115,13 @@ export async function generateMetadata({ params, pageType }: { params: any, page
   let novelData: NovelItem | any = {};
   let chapterData: NovelChapterListItem | any = {};
   if (novelId) {
-    const arrParams = novelId.split('_');
-    const id = arrParams[arrParams.length - 1];
+    const id = extractIdFromCompositeParam(novelId);
     const novelDetail = await apiClient.getNovelDetail(id);
     novelData = novelDetail.data;
   }
   if (chapterId) {
-    const arrParams = chapterId.split('_');
-    const novelArrParams = novelId.split('_');
-    const cId = arrParams[arrParams.length - 1];
-    const nId = novelArrParams[novelArrParams.length - 1];
+    const cId = extractIdFromCompositeParam(chapterId);
+    const nId = extractIdFromCompositeParam(novelId);
     const chapterDetail = await apiClient.getNovelChapterDetail(nId, cId);
     chapterData = chapterDetail.data;
   }

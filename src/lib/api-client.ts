@@ -14,7 +14,7 @@ interface ExtendedRequestInit extends RequestInit {
   locale?: string;
 }
 
-const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
+const BASE_URL = process.env.API_BASE_URL;
 
 // Static headers configuration (without locale-specific values)
 const BASE_HEADERS = {
@@ -113,6 +113,24 @@ function getTimezoneByCountry(country: string): string {
   };
 
   return timezoneMap[country] || 'UTC';
+}
+
+/**
+ * 验证ID是否为有效的数字格式
+ * @param id - 要验证的ID
+ * @param fieldName - 字段名称（用于错误提示）
+ * @returns true if valid
+ * @throws Error if invalid
+ */
+function validateNumericId(id: string | undefined | null, fieldName: string = 'ID'): void {
+  if (!id || id === 'undefined' || id === 'null') {
+    throw new Error(`${fieldName} is required`);
+  }
+  
+  // 检查是否全部由数字组成
+  if (!/^\d+$/.test(id)) {
+    throw new Error(`${fieldName} must contain only numeric characters. Received: ${id}`);
+  }
 }
 
 
@@ -359,19 +377,8 @@ class APIClient {
     return this.request<ConfigResponse>('/api/config', { locale });
   }
 
-  // Add more API methods as needed
-  async getNovelList(locale?: string) {
-    return this.request('/api/v1/novels', {
-      method: 'GET',
-      locale,
-      // Add query parameters if needed
-    });
-  }
-
   async getNovelDetail(novelId: string, locale?: string): Promise<NovelDetailResponse> {
-    if(!novelId || novelId==='undefined') {
-     throw new Error('Novel ID is required');
-    }
+    validateNumericId(novelId, 'Novel ID');
 
     return this.request<NovelDetailResponse>(`/api/novel/getDetail?id=${novelId}`, {
       method: 'GET',
@@ -381,9 +388,8 @@ class APIClient {
   }
 
   async getHomeDetail(id: string, locale?: string): Promise<HomeDetailResponse> {
-    if(!id || id==='undefined') {
-      throw new Error('Home ID is required');
-    }
+    validateNumericId(id, 'Home ID');
+    
     return this.request<HomeDetailResponse>(`/api/home/detail?id=${id}`, {
       method: 'GET',
       params: { id },
@@ -401,24 +407,20 @@ class APIClient {
   }
 
 
-  async getNovelChapterList(id: string, locale?: string): Promise<NovelChapterListResponse> {
-    if(!id || id==='undefined') {
-      throw new Error('Novel ID is required');
-    }
+  async getNovelChapterList(id: string, locale?: string,pageSize:number = 99): Promise<NovelChapterListResponse> {
+    validateNumericId(id, 'Novel ID');
+    
     return this.request<NovelChapterListResponse>(`/api/novel/getChapterList?id=${id}&pageNum=1&pageSize=99`, {
       method: 'GET',
-      params: { id, pageNum: 1, pageSize: 99 },
+      params: { id, pageNum: 1, pageSize },
       locale,
     });
   }
 
   async getNovelChapterDetail(novelId: string, chapterId: string, locale?: string): Promise<NovelChapterDetailResponse> {
-    if(!novelId || novelId==='undefined') {
-      throw new Error('Novel ID is required');
-    }
-    if(!chapterId || chapterId==='undefined') {
-      throw new Error('Chapter ID is required');
-    }
+    validateNumericId(novelId, 'Novel ID');
+    validateNumericId(chapterId, 'Chapter ID');
+    
     return this.request<NovelChapterDetailResponse>(`/api/novel/getChapterDetail?id=${novelId}&chapterId=${chapterId}`, {
       method: 'GET',
       params: { id: novelId, chapterId },

@@ -9,7 +9,7 @@ import FixedQRCode from './components/FixedQRCode';
 import NovelHeader from './components/NovelHeader';
 import RelatedNovels from './components/RelatedNovels';
 import { formatDate } from '@/lib/date-formatter';
-import { triggerAppDownloadExpand } from "@/lib/util";
+import { triggerAppDownloadExpand, formatRoutePath } from "@/lib/util";
 import { useTranslation } from '@/hooks/useTranslation';
 
 interface DesktopNovelDetailProps {
@@ -211,7 +211,7 @@ export default function DesktopNovelDetail({
                   className={`group ${!isChapterExpanded && index >= 9 ? 'hidden' : ''}`}
                 >
                   <Link
-                    href={`/${locale}/novel/${novelId}/${chapter.title.replaceAll(' ', '-').replaceAll('?', '-').replaceAll('&', '-')}_${chapter.id}`}
+                    href={`/${locale}/novel/${novelId}/${formatRoutePath(chapter.title, chapter.id)}`}
                     className="block relative bg-white rounded-lg p-4 border border-slate-200/60 hover:border-[var(--color-primary)]/40 transition-all duration-300 ease-out hover:shadow-md hover:shadow-[var(--color-primary)]/10 hover:-translate-y-0.5 group-hover:bg-gradient-to-br group-hover:from-white group-hover:to-[var(--color-primary)]/5"
                     aria-label={`${t('novel.readChapter')} ${chapter.chapterNum}: ${chapter.title}`}
                   >

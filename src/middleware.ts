@@ -37,6 +37,9 @@ function getTimezoneByCountry(country: string): string {
 }
 
 export async function middleware(request: NextRequest) {
+  // 允许 sitemap.xml 和 robots.txt 直接通过
+  const pathname = request.nextUrl.pathname;
+  
   // 检测设备类型
   const deviceInfo = getDeviceFromHeaders(request.headers);
 
@@ -52,8 +55,15 @@ export async function middleware(request: NextRequest) {
     // 这里不需要额外处理，因为 updateLocaleConfig 只在成功时更新
   }
 
+  if (
+    pathname === '/sitemap.xml' || 
+    pathname === '/robots.txt' ||
+    request.url.includes('google41f2502320f51c69.html')
+  ) {
+    return NextResponse.next();
+  }
+
   // 检测语言
-  const pathname = request.nextUrl.pathname;
   const supportedLocales = getSupportedLocales();
   const pathnameIsMissingLocale = supportedLocales.every(
     (locale) => !pathname.startsWith(`/${locale}/`) && pathname !== `/${locale}`

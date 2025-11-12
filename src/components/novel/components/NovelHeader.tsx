@@ -7,7 +7,7 @@ import { formatDate } from '@/lib/date-formatter';
 import Link from 'next/link';
 import Icon from '../../common/Icon';
 import ImageWithFallback from '../../common/ImageWithFallback';
-import { triggerAppDownloadExpand } from "@/lib/util";
+import { triggerAppDownloadExpand, formatRoutePath } from "@/lib/util";
 import CompactShareButtons from './CompactShareButtons';
 
 interface NovelHeaderProps {
@@ -127,7 +127,7 @@ export default function NovelHeader({ novel, chapters, locale, novelId, dictiona
                         <div className="flex items-center justify-between">
                             <div className="flex gap-4">
                                 <Link
-                                    href={`/${locale}/novel/${novelId}/${chapters[0]?.title.replaceAll(' ', '-').replaceAll('?', '-').replaceAll('&', '-')}_${chapters[0]?.id}`}
+                                    href={`/${locale}/novel/${novelId}/${formatRoutePath(chapters[0]?.title || '', chapters[0]?.id || '')}`}
                                     className="bg-[var(--color-primary)] text-white px-8 py-3 rounded-lg font-semibold hover:bg-[var(--color-primary-light)] transition-all duration-200 shadow-sm hover:shadow-md flex items-center gap-2"
                                 >
                                     <Icon name="book" size={18} />

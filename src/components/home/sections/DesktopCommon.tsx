@@ -8,6 +8,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { useTranslation } from '@/hooks/useTranslation';
 import { Dictionary } from '@/lib/dictionaries';
+import { formatRoutePath } from '@/lib/util';
 
 interface StyleSectionProps {
     title: string;
@@ -284,7 +285,7 @@ export function Style2({ title, columnData, locale, dictionary, animationDelay =
                                         style={{ animationDelay: `${novelIndex * 100}ms` }}
                                     >
                                         <Link 
-                                            href={`/${locale}/novel/${novel.title.replaceAll(' ', '-').replaceAll('?', '-').replaceAll('&', '-')}_${novel.id}`} 
+                                            href={`/${locale}/novel/${formatRoutePath(novel.title, novel.id)}`} 
                                             className="flex w-full p-4"
                                             aria-label={`Read ${novel.title}`}
                                         >

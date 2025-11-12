@@ -6,6 +6,7 @@ import PromoBanner from './components/PromoBanner';
 import { Style1, Style2, Style3 } from './sections/MobileCommon';
 import Link from 'next/link';
 import { Dictionary } from '@/lib/dictionaries';
+import { formatRoutePath } from '@/lib/util';
 
 interface MobileHomePageProps {
   config?: ConfigData | null;
@@ -52,7 +53,7 @@ export default function MobileHomePage({ homeData, homeList, locale, homeId, dic
         {homeList?.map((item) => (
           <Link
             id={firstHomeId === item.id ? 'active-category' : undefined}
-            href={`/${locale}/stories/${item.title.replaceAll(' ', '-').replaceAll('?', '-').replaceAll('&', '-')}_${item.id}`}
+            href={`/${locale}/stories/${formatRoutePath(item.title, item.id)}`}
             className={`rounded-[0.8rem] p-[1.2rem] inline-block mr-[1.2rem] ${firstHomeId === item.id ? 'bg-[var(--color-primary)] text-white' : 'bg-[#F4F5F6]'}`}
             key={item.id}
           >

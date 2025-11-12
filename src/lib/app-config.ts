@@ -41,7 +41,7 @@ export const appConfig: AppConfig = {
   environment: (process.env.NODE_ENV as 'development' | 'staging' | 'production') || 'development',
   
   // API 配置
-  apiBaseUrl: process.env.NEXT_PUBLIC_API_BASE_URL || 'https://api.novelreader.com',
+  apiBaseUrl: process.env.API_BASE_URL || 'https://api.novelreader.com',
   apiTimeout: 30000,
   
   // 缓存配置

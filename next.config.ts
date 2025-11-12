@@ -3,6 +3,7 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   // 启用 standalone 模式以优化 Docker 镜像大小
   output: 'standalone',
+  runtime: 'nodejs',
 
   images: {
     domains: ['localhost', '127.0.0.1', 'novel.tentoostorage.com','cos.ficspire.com','static.novellairs.com'],

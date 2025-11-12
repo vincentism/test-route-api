@@ -5,6 +5,7 @@ import { NovelChapterListData, NovelChapterListItem } from '@/types/api';
 import { Dictionary } from '@/lib/dictionaries';
 import { useTranslation } from '@/hooks/useTranslation';
 import Link from 'next/link';
+import { formatRoutePath, triggerAppDownloadExpand } from '@/lib/util';
 
 interface Props {
     open: boolean;
@@ -57,7 +58,7 @@ export default function MobileCatalogDrawer({ open, onClose, chapterList, curren
                                     return (
                                         <article key={chapter.id} className="group">
                                             <Link
-                                                href={`/${locale}/novel/${novelId}/${chapter.title.replaceAll(' ', '-').replaceAll('?', '-').replaceAll('&', '-')}_${chapter.id}`}
+                                                href={`/${locale}/novel/${novelId}/${formatRoutePath(chapter.title, chapter.id)}`}
                                                 className={`block relative p-5 rounded-xl transition-all duration-300 ease-out group ${isCurrentChapter
                                                     ? 'bg-gradient-to-r from-[var(--color-primary)]/15 to-[var(--color-primary-light)]/15 border-2 border-[var(--color-primary)]/40 shadow-md shadow-[var(--color-primary)]/10'
                                                     : 'bg-white/95 backdrop-blur-sm border border-slate-200/60 hover:border-[var(--color-primary)]/40 hover:bg-gradient-to-br hover:from-white hover:to-[var(--color-primary)]/5 hover:shadow-md hover:shadow-[var(--color-primary)]/10 hover:-translate-y-0.5'
@@ -143,10 +144,7 @@ export default function MobileCatalogDrawer({ open, onClose, chapterList, curren
                                 <button
                                     className="group flex-1 py-3 px-4 bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-primary-light)] text-white rounded-xl font-semibold hover:shadow-lg hover:shadow-[var(--color-primary)]/30 hover:scale-105 transition-all duration-300 ease-out flex items-center justify-center"
                                     onClick={(e) => {
-                                        e.currentTarget.style.animation = 'buttonClick 0.2s ease-out';
-                                        setTimeout(() => {
-                                            e.currentTarget.style.animation = '';
-                                        }, 200);
+                                       triggerAppDownloadExpand();
                                     }}
                                 >
                                     <Icon name="download" size={16} className="inline mr-2" />
@@ -155,10 +153,7 @@ export default function MobileCatalogDrawer({ open, onClose, chapterList, curren
                                 <button
                                     className="group py-3 px-4 bg-white border-2 border-slate-200 text-slate-700 rounded-xl font-semibold hover:border-[var(--color-primary)]/40 hover:bg-[var(--color-primary)]/5 hover:text-[var(--color-primary-dark)] hover:scale-105 transition-all duration-300 ease-out flex items-center justify-center"
                                     onClick={(e) => {
-                                        e.currentTarget.style.animation = 'buttonClick 0.2s ease-out';
-                                        setTimeout(() => {
-                                            e.currentTarget.style.animation = '';
-                                        }, 200);
+                                        
                                     }}
                                 >
                                     <Icon name="settings" size={16} />

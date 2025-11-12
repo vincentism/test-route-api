@@ -45,7 +45,9 @@ export default async function Story({ params }: StoryPageProps) {
 
     const config = configResponse.data;
     const homeList = homeListResponse.data;
-    const firstHomeId = homeId.split('_')[1];
+    const arr = homeId.split('_');
+    const firstHomeId = arr[arr.length-1];
+
     const homeDetailResponse = await apiClient.getHomeDetail(firstHomeId);
     const homeData = homeDetailResponse.data;
 
