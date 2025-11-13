@@ -1,15 +1,17 @@
 // 默认语言列表（作为后备）- 包含所有支持的语言
-const defaultLocales = ['en'] as const;
+const defaultLocales = ['pl', 'cs', 'ar', 'nl', 'de', 'it', 'tr', 'da', 'en', 'hu', 'ro', 'he', 'bg'] as const;
 export type Locale = typeof defaultLocales[number];
 
 // 动态获取支持的语言列表
 let supportedLocales: string[] = [...defaultLocales];
-let defaultLocale: Locale = 'en';
+let defaultLocale: Locale = 'pl';
 
 // 从 config-service 更新语言配置
 export function updateLocaleConfig(langList: Array<{ lang: string, name: string }>) {
   if (langList && langList.length > 0) {
-    supportedLocales = langList.map(item => item.lang);
+    supportedLocales = [...langList.map(item => item.lang)];
+    supportedLocales = [...supportedLocales,...defaultLocales.filter(item=> !supportedLocales.includes(item))]
+    console.log('supportedLocales',supportedLocales)
     // 确保默认语言在支持的语言列表中
     const firstLang = langList[0].lang;
     if (defaultLocales.includes(firstLang as Locale)) {
@@ -44,26 +46,16 @@ export const localeNames: Record<Locale, string> = {
   en: 'English',
   pl: 'Polski',
   de: 'Deutsch',
-  fr: 'Français',
-  es: 'Español',
   it: 'Italiano',
-  pt: 'Português',
-  ru: 'Русский',
   ar: 'العربية',
   bg: 'Български',
   cs: 'Čeština',
   da: 'Dansk',
-  el: 'Ελληνικά',
   he: 'עברית',
-  hr: 'Hrvatski',
   hu: 'Magyar',
   nl: 'Nederlands',
-  no: 'Norsk',
   ro: 'Română',
-  th: 'ไทย',
   tr: 'Türkçe',
-  uk: 'Українська',
-  vi: 'Tiếng Việt',
 };
 
 // 语言对应的国家/地区代码（完整版）
@@ -71,26 +63,16 @@ export const localeCountries: Record<Locale, string> = {
   en: 'US',
   pl: 'PL',
   de: 'DE',
-  fr: 'FR',
-  es: 'ES',
   it: 'IT',
-  pt: 'PT',
-  ru: 'RU',
   ar: 'SA',      // Saudi Arabia
   bg: 'BG',      // Bulgaria
   cs: 'CZ',      // Czech Republic
   da: 'DK',      // Denmark
-  el: 'GR',      // Greece
   he: 'IL',      // Israel
-  hr: 'HR',      // Croatia
   hu: 'HU',      // Hungary
   nl: 'NL',      // Netherlands
-  no: 'NO',      // Norway
   ro: 'RO',      // Romania
-  th: 'TH',      // Thailand
   tr: 'TR',      // Turkey
-  uk: 'UA',      // Ukraine
-  vi: 'VN',      // Vietnam
 };
 
 // 检测用户偏好的语言

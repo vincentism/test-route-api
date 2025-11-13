@@ -24,14 +24,13 @@ export default function QRCode({
     size = 200, 
     className = '', 
     logo,
-    platformConfig,
     showScanText = true 
 }: QRCodeProps) {
     const canvasRef = useRef<HTMLCanvasElement>(null);
     const [logoImage, setLogoImage] = useState<HTMLImageElement | null>(null);
 
     // 确定使用的 logo
-    const logoPath = logo || platformConfig?.logo;
+    const logoPath = logo;
 
     // 预加载 logo 图片
     useEffect(() => {

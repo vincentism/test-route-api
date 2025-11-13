@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { getDictionary } from '@/lib/dictionaries';
 import { getDeviceFromHeaders } from '@/lib/device-detection';
 import { Locale } from '@/lib/i18n';
-import { getPlatformConfig } from '@/lib/app-config';
+import { appConfig, getPlatformConfig } from '@/lib/app-config';
 import BaseLayout from '@/components/layout/BaseLayout';
 import Icon from '@/components/common/Icon';
 
@@ -12,20 +12,17 @@ import Icon from '@/components/common/Icon';
  * 生成 404 页面的 SEO 元数据
  */
 export async function generateMetadata(): Promise<Metadata> {
-  const headersList = await headers();
-  const deviceInfo = getDeviceFromHeaders(headersList);
-  const platformConfig = getPlatformConfig(deviceInfo);
 
   return {
-    title: `404 - Page Not Found | ${platformConfig.appName}`,
-    description: `The page you're looking for doesn't exist. Return to ${platformConfig.appName} homepage.`,
+    title: `404 - Page Not Found | ${appConfig.appName}`,
+    description: `The page you're looking for doesn't exist. Return to ${appConfig.appName} homepage.`,
     robots: {
       index: false,
       follow: false,
     },
     openGraph: {
-      title: `404 - Page Not Found | ${platformConfig.appName}`,
-      description: `The page you're looking for doesn't exist. Return to ${platformConfig.appName} homepage.`,
+      title: `404 - Page Not Found | ${appConfig.appName}`,
+      description: `The page you're looking for doesn't exist. Return to ${appConfig.appName} homepage.`,
       type: 'website',
     },
   };

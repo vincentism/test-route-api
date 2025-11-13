@@ -2,7 +2,6 @@ import { useCallback, useRef } from 'react';
 import { isIOS, isAndroid, getClientPlatform } from '@/lib/device-detection';
 import { getPlatformConfig } from '@/lib/app-config';
 import { getBtoaUrl } from '@/lib/util';
-import { useParams } from 'next/navigation';
 
 /**
  * 应用下载处理 Hook
@@ -64,29 +63,29 @@ export function useAppDownload({sourceCode, lang}: {sourceCode?: string, lang?: 
    * 绑定 app 唤起监听器（iOS 使用）
    * 监听页面可见性变化，判断是否成功唤起 app
    */
-  const bindAppLaunchListeners = useCallback(() => {
-    const handleVisibilityChange = () => {
-      if (document.hidden) {
-        // 页面隐藏，说明可能成功唤起了 app
-        isAppLaunchedRef.current = true;
-      }
-    };
+  // const bindAppLaunchListeners = useCallback(() => {
+  //   const handleVisibilityChange = () => {
+  //     if (document.hidden) {
+  //       // 页面隐藏，说明可能成功唤起了 app
+  //       isAppLaunchedRef.current = true;
+  //     }
+  //   };
 
-    const handleBlur = () => {
-      isAppLaunchedRef.current = true;
-    };
+  //   const handleBlur = () => {
+  //     isAppLaunchedRef.current = true;
+  //   };
 
-    // 监听页面可见性变化
-    document.addEventListener('visibilitychange', handleVisibilityChange);
-    // 监听窗口失焦
-    window.addEventListener('blur', handleBlur);
+  //   // 监听页面可见性变化
+  //   document.addEventListener('visibilitychange', handleVisibilityChange);
+  //   // 监听窗口失焦
+  //   window.addEventListener('blur', handleBlur);
 
-    // 延迟移除监听器
-    setTimeout(() => {
-      document.removeEventListener('visibilitychange', handleVisibilityChange);
-      window.removeEventListener('blur', handleBlur);
-    }, 2500);
-  }, []);
+  //   // 延迟移除监听器
+  //   setTimeout(() => {
+  //     document.removeEventListener('visibilitychange', handleVisibilityChange);
+  //     window.removeEventListener('blur', handleBlur);
+  //   }, 2500);
+  // }, []);
 
   /**
    * 生成 btoaUrl
@@ -136,7 +135,7 @@ export function useAppDownload({sourceCode, lang}: {sourceCode?: string, lang?: 
     } catch (error) {
       console.error('Handle download failed:', error);
     }
-  }, [bindAppLaunchListeners, generateBtoaUrl, copyToClipboard]);
+  }, [generateBtoaUrl, copyToClipboard]);
 
   return {
     handleDownload

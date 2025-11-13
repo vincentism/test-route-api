@@ -7,12 +7,14 @@ import { NovelItem } from '@/types/api';
 
 const domain = process.env.NEXT_PUBLIC_BASE_URL;
 const MAX_NOVELS_PER_LOCALE = 1000; // 限制每个语言的小说数量，避免 sitemap 过大
-const MAX_CHAPTERS_PER_NOVEL = 10; // 限制每个小说的章节数量
+const MAX_CHAPTERS_PER_NOVEL = 20; // 限制每个小说的章节数量
+const NOVEL_CHAPTER_CONCURRENCY = 10; // 控制章节请求的并发数
+const CHAPTER_PAGE_SIZE = 20; // 每个小说请求的章节数量上限
 
 // 设置缓存时间：1小时（3600秒）
 // 这意味着第一次访问时会生成 sitemap，之后1小时内会使用缓存
 // 1小时后再次访问时会重新生成
-export const revalidate = 3600 * 24; // 单位：秒
+export const revalidate = 172800; // 单位：秒
 // 标记为动态路由，避免在构建时进行静态预渲染导致调用 headers 等动态 API 报错
 export const dynamic = 'force-dynamic';
 
@@ -25,12 +27,52 @@ function isChapterUnlocked(chapter: { unlockStatus?: number; subUnlockStatus?: n
   return (chapter.unlockStatus === 1) || (chapter.subUnlockStatus !== undefined && chapter.subUnlockStatus > 0);
 }
 
+async function runWithConcurrency<T>(
+  items: T[],
+  limit: number,
+  iterator: (item: T) => Promise<void>
+): Promise<void> {
+  if (limit <= 1) {
+    for (const item of items) {
+      await iterator(item);
+    }
+    return;
+  }
+
+  const executing: Promise<void>[] = [];
+
+  for (const item of items) {
+    while (executing.length >= limit) {
+      await Promise.race(executing);
+    }
+
+    const task = (async () => {
+      await iterator(item);
+    })();
+
+    const monitor = task.catch(error => {
+      console.error('Error in concurrent task:', error);
+    });
+
+    executing.push(monitor);
+
+    monitor.finally(() => {
+      const index = executing.indexOf(monitor);
+      if (index >= 0) {
+        executing.splice(index, 1);
+      }
+    });
+  }
+
+  await Promise.all(executing);
+}
+
 /**
  * 生成站点地图
  * Next.js 会自动处理这个文件，生成 /sitemap.xml
  * 
  * 资源路径层级：
- * getHomeList -> getHomeDetail -> getNovelDetail -> getNovelChapterList -> getNovelChapterDetail (只取解锁的)
+ * getHomeList -> getHomeDetail -> getNovelChapterList -> getNovelChapterDetail (只取解锁的)
  * 
  * 缓存机制：
  * - 第一次访问 /sitemap.xml 时会执行此函数生成 sitemap
@@ -76,7 +118,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       });
     }
 
-    // 3. 按照层级关系获取资源：getHomeList -> getHomeDetail -> getNovelDetail -> getNovelChapterList
+    // 3. 按照层级关系获取资源：getHomeList -> getHomeDetail -> getNovelChapterList
     for (const locale of supportedLocales) {
       try {
         // 3.1 获取 Home List
@@ -94,7 +136,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
             url: `${domain}/${locale}/stories/${homePath}`,
             lastModified: new Date(),
             changeFrequency: 'daily',
-            priority: 0.7,
+            priority: 0.8,
           });
 
           try {
@@ -118,72 +160,59 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
             // 限制小说数量，避免 sitemap 过大
             const limitedNovels = novels.slice(0, MAX_NOVELS_PER_LOCALE);
 
-            // 3.3 对每个 novel，获取详情和章节列表
-            for (const novel of limitedNovels) {
-              if (!novel?.id) continue;
+            // 3.3 对每个 novel，获取章节列表
+            const novelEntries = limitedNovels
+              .map(novel => {
+                if (!novel?.id) return null;
 
-              const novelId = novel.id;
-
-              try {
-                // 获取 Novel Detail（可选，用于获取更多信息）
-                const novelDetailResponse = await apiClient.getNovelDetail(novelId, locale);
-                const novelData = novelDetailResponse?.data;
-                const novelTitle = novelData?.title || novel?.title || '';
+                const novelId = novel.id;
+                const novelTitle = novel.title || (novel as { name?: string }).name || '';
                 const novelPath = formatRoutePath(novelTitle, novelId);
                 const novelUrl = `${domain}/${locale}/novel/${novelPath}`;
-
-                // 添加小说详情页
-                const novelLastModified = getValidDate(
-                  novelData?.lastChapterUpdateTime ?? novel.lastChapterUpdateTime
-                );
+                const novelLastModified = getValidDate(novel.lastChapterUpdateTime);
 
                 urls.push({
                   url: novelUrl,
                   lastModified: novelLastModified,
                   changeFrequency: 'daily',
-                  priority: 0.8,
+                  priority: 0.9,
                 });
 
-                // 3.4 获取章节列表
-                try {
-                  const chapterListResponse = await apiClient.getNovelChapterList(novelId, locale, 20);
-                  const chapters = chapterListResponse?.data?.list || [];
+                return {
+                  novelId,
+                  novelPath,
+                  novelLastModified,
+                };
+              })
+              .filter((entry): entry is NonNullable<typeof entry> => Boolean(entry));
 
-                  // 只添加解锁的章节，并限制数量
-                  const unlockedChapters = chapters
-                    .filter(chapter => chapter?.id && isChapterUnlocked(chapter))
-                    .slice(0, MAX_CHAPTERS_PER_NOVEL);
+            await runWithConcurrency(novelEntries, NOVEL_CHAPTER_CONCURRENCY, async ({ novelId, novelPath, novelLastModified }) => {
+              try {
+                const chapterListResponse = await apiClient.getNovelChapterList(novelId, locale, CHAPTER_PAGE_SIZE);
+                const chapters = chapterListResponse?.data?.list || [];
 
-                  for (const chapter of unlockedChapters) {
-                    if (!chapter?.id) continue;
+                // 只添加解锁的章节，并限制数量
+                const unlockedChapters = chapters
+                  .filter(chapter => chapter?.id && isChapterUnlocked(chapter))
+                  .slice(0, MAX_CHAPTERS_PER_NOVEL);
 
-                    const chapterPath = formatRoutePath(chapter.title, chapter.id);
-                    const chapterLastModified = getValidDate(chapter?.updateTime, novelLastModified);
-                    urls.push({
-                      url: `${domain}/${locale}/novel/${novelPath}/${chapterPath}`,
-                      lastModified: chapterLastModified,
-                      changeFrequency: 'weekly',
-                      priority: 0.6,
-                    });
-                  }
-                } catch (error) {
-                  // 如果获取章节列表失败，跳过该小说的章节
-                  console.warn(`Failed to get chapters for novel ${novelId}:`, error);
+                for (const chapter of unlockedChapters) {
+                  if (!chapter?.id) continue;
+
+                  const chapterPath = formatRoutePath(chapter.title, chapter.id);
+                  const chapterLastModified = getValidDate(chapter?.updateTime, novelLastModified);
+                  urls.push({
+                    url: `${domain}/${locale}/novel/${novelPath}/${chapterPath}`,
+                    lastModified: chapterLastModified,
+                    changeFrequency: 'weekly',
+                    priority: 0.85,
+                  });
                 }
               } catch (error) {
-                // 如果获取小说详情失败，仍然添加小说 URL（使用基本信息）
-                console.warn(`Failed to get novel detail for ${novelId}:`, error);
-                const novelPath = formatRoutePath(novel?.title || '', novelId);
-                const novelUrl = `${domain}/${locale}/novel/${novelPath}`;
-                const novelLastModified = getValidDate(novel.lastChapterUpdateTime);
-                urls.push({
-                  url: novelUrl,
-                  lastModified: novelLastModified,
-                  changeFrequency: 'daily',
-                  priority: 0.8,
-                });
+                // 如果获取章节列表失败，跳过该小说的章节
+                console.warn(`Failed to get chapters for novel ${novelId}:`, error);
               }
-            }
+            });
           } catch (error) {
             // 如果获取 Home Detail 失败，跳过该 home
             console.warn(`Failed to get home detail for ${homeId}:`, error);

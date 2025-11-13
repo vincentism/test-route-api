@@ -12,7 +12,7 @@ import { PlatformType } from '@/types/device';
 export const appConfig: AppConfig = {
   // 应用基本信息
   appName: 'FicSpire',
-  logo: 'icons/fs_logo.webp',
+  logo: 'logo.webp',
   appVersion: '1.0.0',
   appDescription: 'A modern novel reading platform with SEO optimization',
   // 客户端标识信息

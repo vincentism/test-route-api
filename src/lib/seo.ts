@@ -1,9 +1,8 @@
 import { Metadata } from 'next';
 import { NovelChapterListItem, NovelItem, SEODetailData, TagList } from '@/types/api';
 import { apiClient } from './api-client';
-import { appConfig, getPlatformConfig } from './app-config';
+import { appConfig } from './app-config';
 import { headers } from 'next/headers';
-import { getDeviceFromHeaders } from './device-detection';
 import { extractIdFromCompositeParam } from './util';
 
 export enum SeoPageType {
@@ -39,16 +38,16 @@ export function generateSeoFromTemplate(
   placeholderData: Record<string, any>,
   url: string,
   locale: string,
-  platformConfig: { appName: string; [key: string]: any }
+  image?: string
 ): Metadata {
   // 添加 appName 到占位符数据中
-  const dataWithAppName = { ...placeholderData, appName: platformConfig.appName };
-  
+  const dataWithAppName = { ...placeholderData, appName: appConfig.appName };
+
   const title = replacePlaceholders(seoDetail.titleConfig, dataWithAppName);
   const description = replacePlaceholders(seoDetail.pageConfig, dataWithAppName);
   const keywords = replacePlaceholders(seoDetail.keywordConfig, dataWithAppName);
 
-  
+
 
   // // 解析分享配置
   // let shareConfig: any;
@@ -80,38 +79,53 @@ export function generateSeoFromTemplate(
 
   // shareConfig = processShareConfig(shareConfig) as any;
 
-  return { title, description, keywords, openGraph: {
-    title,
-    description,
-    url: url,
-    siteName: platformConfig.appName,
-    images: [
-      {
-        url: `${process.env.NEXT_PUBLIC_BASE_URL}/logo.webp`, // Must be an absolute URL
-        width: 800,
-        height: 600,
-      },
-    ],
-    locale: locale,
-    type: 'website',
-  }, };
+  return {
+    title, description, keywords, openGraph: {
+      title,
+      description,
+      url: url,
+      siteName: appConfig.appName,
+      images: [
+        {
+          url: image || `${process.env.NEXT_PUBLIC_BASE_URL}/logo.webp`, // Must be an absolute URL
+          width: 800,
+          height: 600,
+        },
+      ],
+      locale: locale,
+      type: 'website',
+    },
+  };
 }
 
+function removeTitlesFromUrl(url: string) {
+  // 分割URL为路径片段（去除首尾斜杠，避免空字符串）
+  const segments = url.replace(/^\/+|\/+$/g, '').split('/');
+
+  // 处理每个片段：如果包含`_`，则提取`_`后面的部分（ID）；否则保留原片段
+  const processedSegments = segments.map(segment => {
+    const underscoreIndex = segment.lastIndexOf('_');
+    // 仅当片段包含`_`且`_`不是最后一个字符时，提取ID
+    if (underscoreIndex !== -1 && underscoreIndex < segment.length - 1) {
+      return segment.slice(underscoreIndex + 1);
+    }
+    // 不包含`_`的片段（如/pl、/novel）直接保留
+    return segment;
+  });
+
+  // 重组为URL格式（首尾加斜杠，片段用斜杠连接）
+  return `/${processedSegments.join('/')}`.replace(/\/+/g, '/'); // 处理重复斜杠
+}
 
 
 export async function generateMetadata({ params, pageType }: { params: any, pageType: SeoPageType }): Promise<Metadata> {
   let { locale, homeId, novelId, chapterId } = await params;
   locale = locale || 'pl';
-  homeId = decodeURIComponent(homeId  || '');
+  homeId = decodeURIComponent(homeId || '');
   novelId = decodeURIComponent(novelId || '');
   chapterId = decodeURIComponent(chapterId || '');
-  chapterId = decodeURIComponent(chapterId ||'');
-  
-  // 检测设备信息并获取对应平台配置
-  const headersList = await headers();
-  const deviceInfo = getDeviceFromHeaders(headersList);
-  const platformConfig = getPlatformConfig(deviceInfo);
-  
+  chapterId = decodeURIComponent(chapterId || '');
+
   let novelData: NovelItem | any = {};
   let chapterData: NovelChapterListItem | any = {};
   if (novelId) {
@@ -128,13 +142,13 @@ export async function generateMetadata({ params, pageType }: { params: any, page
   switch (pageType) {
     case SeoPageType.HOME:
       const homeSeoDetail = (await apiClient.getSEODetail({ clientId: appConfig.clientId, lang: locale, sourcePath: `/${locale}`, type: SeoPageType.HOME }))?.data || {};
-      return { ...generateSeoFromTemplate(homeSeoDetail, {}, `${domain}/${locale}`, locale, platformConfig) };
+      return { ...generateSeoFromTemplate(homeSeoDetail, {}, `${domain}/${locale}`, locale) };
     case SeoPageType.HOME_COLUMN:
-      const homeColumnSeoDetail = (await apiClient.getSEODetail({ clientId: appConfig.clientId, lang: locale, sourcePath: `/${locale}/stories/${homeId}`, type: SeoPageType.HOME_COLUMN }))?.data || {};
+      const homeColumnSeoDetail = (await apiClient.getSEODetail({ clientId: appConfig.clientId, lang: locale, sourcePath: removeTitlesFromUrl(`/${locale}/stories/${homeId}`), type: SeoPageType.HOME_COLUMN }))?.data || {};
       const homeTitle = homeId.split('_')[0];
-      return { ...generateSeoFromTemplate(homeColumnSeoDetail, { homeTitle }, `${domain}/${locale}/stories/${homeId}`, locale, platformConfig) };
+      return { ...generateSeoFromTemplate(homeColumnSeoDetail, { homeTitle }, `${domain}/${locale}/stories/${homeId}`, locale) };
     case SeoPageType.NOVEL_DETAIL:
-      const novelSeoDetail = (await apiClient.getSEODetail({ clientId: appConfig.clientId, lang: locale, sourcePath: `/${locale}/novel/${novelId}`, type: SeoPageType.NOVEL_DETAIL }))?.data || {};
+      const novelSeoDetail = (await apiClient.getSEODetail({ clientId: appConfig.clientId, lang: locale, sourcePath: removeTitlesFromUrl(`/${locale}/novel/${novelId}`), type: SeoPageType.NOVEL_DETAIL }))?.data || {};
 
       return {
         ...generateSeoFromTemplate(novelSeoDetail, {
@@ -144,10 +158,10 @@ export async function generateMetadata({ params, pageType }: { params: any, page
           novelTags: novelData.tagList.map((tag: TagList) => tag.name).join(','),
           novelChapterCount: novelData.chapterCount,
           novelChapterStatus: novelData.chapterStatus,
-        }, `${domain}/${locale}/novel/${novelId}`, locale, platformConfig)
+        }, `${domain}/${locale}/novel/${novelId}`, locale, novelData?.cover)
       };
     case SeoPageType.CHAPTER_DETAIL:
-      const chapterSeoDetail = (await apiClient.getSEODetail({ clientId: appConfig.clientId, lang: locale, sourcePath: `/${locale}`, type: SeoPageType.CHAPTER_DETAIL }))?.data || {};
+      const chapterSeoDetail = (await apiClient.getSEODetail({ clientId: appConfig.clientId, lang: locale, sourcePath: removeTitlesFromUrl(`/${locale}/novel/${novelId}/chapter/${chapterId}`), type: SeoPageType.CHAPTER_DETAIL }))?.data || {};
 
       return {
         ...generateSeoFromTemplate(chapterSeoDetail, {
@@ -159,7 +173,7 @@ export async function generateMetadata({ params, pageType }: { params: any, page
           novelChapterStatus: novelData.chapterStatus,
           chapterTitle: chapterData.title,
           chapterNum: chapterData.chapterNum,
-        }, `${domain}/${locale}/novel/${novelId}/chapter/${chapterId}`, locale, platformConfig)
+        }, `${domain}/${locale}/novel/${novelId}/chapter/${chapterId}`, locale, novelData?.cover)
       };
     default:
       return { title: '', description: '', keywords: '' };

@@ -4,6 +4,7 @@ import { Dictionary } from '@/lib/dictionaries';
 import { AppPlatform } from '@/types/api';
 import { useTranslation } from '@/hooks/useTranslation';
 import Image from 'next/image';
+import { appConfig } from '@/lib/app-config';
 
 interface DesktopFooterProps {
   dictionary: Dictionary;
@@ -17,7 +18,7 @@ interface DesktopFooterProps {
  * PC 端 Footer 组件
  * 横向布局，包含应用下载、网站信息、法律链接等
  */
-export default function DesktopFooter({ dictionary, iosConfig, androidConfig, locale, platformConfig }: DesktopFooterProps) {
+export default function DesktopFooter({ dictionary, iosConfig, androidConfig, locale }: DesktopFooterProps) {
   const { t } = useTranslation({ dictionary });
 
   // 获取翻译文本，提供默认值
@@ -27,10 +28,10 @@ export default function DesktopFooter({ dictionary, iosConfig, androidConfig, lo
   const privacyPolicy = t('footer.privacyPolicy') !== 'footer.privacyPolicy' ? t('footer.privacyPolicy') : 'Privacy Policy';
   const termsOfService = t('footer.termsOfService') !== 'footer.termsOfService' ? t('footer.termsOfService') : 'Terms of Service';
   const contactUs = t('footer.contactUs') !== 'footer.contactUs' ? t('footer.contactUs') : 'Contact Us';
-  const copyrightText = t('footer.copyright') !== 'footer.copyright' ? t('footer.copyright') : `© ${new Date().getFullYear()} ${platformConfig.appName}. All rights reserved.`;
+  const copyrightText = t('footer.copyright') !== 'footer.copyright' ? t('footer.copyright') : `© ${new Date().getFullYear()} ${appConfig.appName}. All rights reserved.`;
   const copyright = copyrightText
     .replace('{{year}}', new Date().getFullYear().toString())
-    .replace('{{appName}}', platformConfig.appName);
+    .replace('{{appName}}', appConfig.appName);
   const appDescription = t('footer.appDescription') !== 'footer.appDescription' ? t('footer.appDescription') : 'Read thousands of novels anytime, anywhere.';
 
   return (
@@ -50,7 +51,7 @@ export default function DesktopFooter({ dictionary, iosConfig, androidConfig, lo
                   className="w-10 h-10"
                 />
               </div>
-              <h2 className="text-xl font-semibold text-gray-900">{platformConfig.appName}</h2>
+              <h2 className="text-xl font-semibold text-gray-900">{appConfig.appName}</h2>
             </div>
             <p className="text-sm text-gray-600 leading-relaxed mb-6">
               {appDescription}

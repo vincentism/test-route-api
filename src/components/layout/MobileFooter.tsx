@@ -4,6 +4,8 @@ import { Dictionary } from '@/lib/dictionaries';
 import { AppPlatform } from '@/types/api';
 import { useTranslation } from '@/hooks/useTranslation';
 import Image from 'next/image';
+import { appConfig } from '@/lib/app-config';
+
 
 interface MobileFooterProps {
   dictionary: Dictionary;
@@ -17,21 +19,20 @@ interface MobileFooterProps {
  * 移动端 Footer 组件
  * 简洁现代的设计，采用规范化网格系统，低饱和度配色，注重留白与层次感
  */
-export default function MobileFooter({ dictionary, iosConfig, androidConfig, locale, platformConfig }: MobileFooterProps) {
+export default function MobileFooter({ dictionary, iosConfig, androidConfig, locale }: MobileFooterProps) {
   const { t } = useTranslation({ dictionary });
 
   // 获取翻译文本，提供默认值
   const downloadApp = t('footer.downloadApp') !== 'footer.downloadApp' ? t('footer.downloadApp') : 'Download App';
   const downloadIOS = t('footer.downloadIOS') !== 'footer.downloadIOS' ? t('footer.downloadIOS') : 'Download for iOS';
   const downloadAndroid = t('footer.downloadAndroid') !== 'footer.downloadAndroid' ? t('footer.downloadAndroid') : 'Download for Android';
-  const aboutUs = t('footer.aboutUs') !== 'footer.aboutUs' ? t('footer.aboutUs') : 'About Us';
   const privacyPolicy = t('footer.privacyPolicy') !== 'footer.privacyPolicy' ? t('footer.privacyPolicy') : 'Privacy Policy';
   const termsOfService = t('footer.termsOfService') !== 'footer.termsOfService' ? t('footer.termsOfService') : 'Terms of Service';
   const contactUs = t('footer.contactUs') !== 'footer.contactUs' ? t('footer.contactUs') : 'Contact Us';
-  const copyrightText = t('footer.copyright') !== 'footer.copyright' ? t('footer.copyright') : `© ${new Date().getFullYear()} ${platformConfig.appName}. All rights reserved.`;
+  const copyrightText = t('footer.copyright') !== 'footer.copyright' ? t('footer.copyright') : `© ${new Date().getFullYear()} ${appConfig.appName}. All rights reserved.`;
   const copyright = copyrightText
     .replace('{{year}}', new Date().getFullYear().toString())
-    .replace('{{appName}}', platformConfig.appName);
+    .replace('{{appName}}', appConfig.appName);
   const appDescription = t('footer.appDescription') !== 'footer.appDescription' ? t('footer.appDescription') : 'Read thousands of novels anytime, anywhere.';
 
   return (
@@ -50,7 +51,7 @@ export default function MobileFooter({ dictionary, iosConfig, androidConfig, loc
                   className="w-full h-full"
                 />
             </div>
-            <h2 className="text-[2rem] font-semibold text-slate-900 tracking-tight">{ platformConfig.appName}</h2>
+            <h2 className="text-[2rem] font-semibold text-slate-900 tracking-tight">{ appConfig.appName}</h2>
           </div>
           <p className="text-[1.4rem] text-slate-600 leading-relaxed max-w-md">
             {appDescription}

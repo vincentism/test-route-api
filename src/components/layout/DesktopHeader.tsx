@@ -6,6 +6,7 @@ import { Dictionary } from '@/lib/dictionaries';
 import Image from 'next/image';
 import Link from 'next/link';
 import { triggerAppDownloadExpand, formatRoutePath } from '@/lib/util';
+import { appConfig } from '@/lib/app-config';
 
 interface DesktopHeaderProps {
     config?: ConfigData | null;
@@ -17,7 +18,7 @@ interface DesktopHeaderProps {
     dictionary?: Dictionary;
 }
 
-export default function DesktopHeader({ locale, homeList, platformConfig, dictionary }: DesktopHeaderProps) {
+export default function DesktopHeader({ locale, homeList, dictionary }: DesktopHeaderProps) {
     const { t } = useTranslation({ dictionary });
     // 使用小说的 code 作为 sourceCode，当前的 locale 作为 lang
     const handleDownload = () => {
@@ -45,13 +46,13 @@ export default function DesktopHeader({ locale, homeList, platformConfig, dictio
                     {/* Logo */}
                     <Link href={`/${locale}`} className="flex items-center space-x-3 hover:opacity-80 transition-opacity">
                         <Image
-                            src={`/${platformConfig.logo}`}
+                            src={`/${appConfig.logo}`}
                             alt="logo"
                             width={32}
                             height={32}
                             className="w-8 h-8"
                         />
-                        <h1 className="text-2xl font-bold text-gray-900">{platformConfig.appName}</h1>
+                        <h1 className="text-2xl font-bold text-gray-900">{appConfig.appName}</h1>
                     </Link>
 
                     {/* Navigation */}

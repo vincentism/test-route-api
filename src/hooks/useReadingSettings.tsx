@@ -60,7 +60,6 @@ function buildCssVariables(settings: ReaderSettings) {
 
 function ReaderSettingsStyle({ settings }: { settings: ReaderSettings }) {
     const css = useMemo(() => buildCssVariables(settings), [settings]);
-    // eslint-disable-next-line react/no-danger
     return <style data-reader-settings="" dangerouslySetInnerHTML={{ __html: css }} />;
 }
 

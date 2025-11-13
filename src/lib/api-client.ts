@@ -326,7 +326,7 @@ class APIClient {
 
     const jsonBody = await response.json();
     // debugLog([`${method} ${fullUrl}`, jsonBody]);
-    debugLog([`${method} ${fullUrl}`]);
+    debugLog([`${method} ${fullUrl}`, jsonBody]);
 
     switch (jsonBody.code) {
       case 'INVALID_TOKEN':
@@ -410,7 +410,7 @@ class APIClient {
   async getNovelChapterList(id: string, locale?: string,pageSize:number = 99): Promise<NovelChapterListResponse> {
     validateNumericId(id, 'Novel ID');
     
-    return this.request<NovelChapterListResponse>(`/api/novel/getChapterList?id=${id}&pageNum=1&pageSize=99`, {
+    return this.request<NovelChapterListResponse>(`/api/novel/getChapterList?id=${id}&pageNum=1&pageSize=${pageSize}`, {
       method: 'GET',
       params: { id, pageNum: 1, pageSize },
       locale,

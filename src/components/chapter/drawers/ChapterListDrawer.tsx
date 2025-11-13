@@ -143,7 +143,7 @@ export default function MobileCatalogDrawer({ open, onClose, chapterList, curren
                             <div className="flex gap-3">
                                 <button
                                     className="group flex-1 py-3 px-4 bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-primary-light)] text-white rounded-xl font-semibold hover:shadow-lg hover:shadow-[var(--color-primary)]/30 hover:scale-105 transition-all duration-300 ease-out flex items-center justify-center"
-                                    onClick={(e) => {
+                                    onClick={() => {
                                        triggerAppDownloadExpand();
                                     }}
                                 >
@@ -152,9 +152,6 @@ export default function MobileCatalogDrawer({ open, onClose, chapterList, curren
                                 </button>
                                 <button
                                     className="group py-3 px-4 bg-white border-2 border-slate-200 text-slate-700 rounded-xl font-semibold hover:border-[var(--color-primary)]/40 hover:bg-[var(--color-primary)]/5 hover:text-[var(--color-primary-dark)] hover:scale-105 transition-all duration-300 ease-out flex items-center justify-center"
-                                    onClick={(e) => {
-                                        
-                                    }}
                                 >
                                     <Icon name="settings" size={16} />
                                 </button>
