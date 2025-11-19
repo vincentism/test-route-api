@@ -4,6 +4,7 @@ import { getSupportedLocales, getDefaultLocale } from '@/lib/i18n';
 import { configService } from '@/lib/config-service';
 import { formatRoutePath } from '@/lib/util';
 import { NovelItem } from '@/types/api';
+import { generateAllSitemaps } from '@/lib/sitemap-generator';
 
 const domain = process.env.NEXT_PUBLIC_BASE_URL;
 const MAX_NOVELS_PER_LOCALE = 1000; // 限制每个语言的小说数量，避免 sitemap 过大
@@ -17,6 +18,7 @@ const CHAPTER_PAGE_SIZE = 20; // 每个小说请求的章节数量上限
 export const revalidate = 172800; // 单位：秒
 // 标记为动态路由，避免在构建时进行静态预渲染导致调用 headers 等动态 API 报错
 export const dynamic = 'force-dynamic';
+export const runtime = 'nodejs';
 
 /**
  * 检查章节是否解锁
@@ -94,15 +96,18 @@ function getValidDate(value?: string | number | Date, fallbackDate?: Date): Date
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const urls: MetadataRoute.Sitemap = [];
-  const novelIdSet = new Set<string>(); // 用于去重，避免重复添加同一小说
-
+  // 访问 /sitemap.xml 时，优先生成 public 下的 XML 文件（索引 + 分语言）
   try {
-    // 获取配置以更新支持的语言列表
+    await generateAllSitemaps();
+  } catch (e) {
+    console.warn('generateAllSitemaps failed:', e);
+  }
+
+  // 为避免重复消耗外部接口，这里仅返回各语言首页，完整 URL 请以 public/sitemap.xml 为准。
+  const urls: MetadataRoute.Sitemap = [];
+  try {
     await configService.getConfig();
     const supportedLocales = getSupportedLocales();
-
-    // 1. 添加所有语言版本的首页
     for (const locale of supportedLocales) {
       const now = new Date();
       urls.push({
@@ -117,116 +122,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         },
       });
     }
-
-    // 3. 按照层级关系获取资源：getHomeList -> getHomeDetail -> getNovelChapterList
-    for (const locale of supportedLocales) {
-      try {
-        // 3.1 获取 Home List
-        const homeListResponse = await apiClient.getHomeList(locale);
-        const homeList = homeListResponse?.data || [];
-
-        for (const home of homeList) {
-          if (!home?.id) continue;
-
-          const homeId = home.id;
-          const homePath = formatRoutePath(home.title, home.id);
-          
-          // 添加 Home Detail 页面
-          urls.push({
-            url: `${domain}/${locale}/stories/${homePath}`,
-            lastModified: new Date(),
-            changeFrequency: 'daily',
-            priority: 0.8,
-          });
-
-          try {
-            // 3.2 获取 Home Detail，从中获取 novelList
-            const homeDetailResponse = await apiClient.getHomeDetail(homeId, locale);
-            const homeData = homeDetailResponse?.data;
-            const columnList = homeData?.columnList || [];
-
-            // 从所有 column 中收集 novel
-            const novels: NovelItem[] = [];
-            for (const column of columnList) {
-              const columnNovels = column?.novelList || [];
-              for (const novel of columnNovels) {
-                if (novel?.id && !novelIdSet.has(`${locale}-${novel.id}`)) {
-                  novels.push(novel);
-                  novelIdSet.add(`${locale}-${novel.id}`);
-                }
-              }
-            }
-
-            // 限制小说数量，避免 sitemap 过大
-            const limitedNovels = novels.slice(0, MAX_NOVELS_PER_LOCALE);
-
-            // 3.3 对每个 novel，获取章节列表
-            const novelEntries = limitedNovels
-              .map(novel => {
-                if (!novel?.id) return null;
-
-                const novelId = novel.id;
-                const novelTitle = novel.title || (novel as { name?: string }).name || '';
-                const novelPath = formatRoutePath(novelTitle, novelId);
-                const novelUrl = `${domain}/${locale}/novel/${novelPath}`;
-                const novelLastModified = getValidDate(novel.lastChapterUpdateTime);
-
-                urls.push({
-                  url: novelUrl,
-                  lastModified: novelLastModified,
-                  changeFrequency: 'daily',
-                  priority: 0.9,
-                });
-
-                return {
-                  novelId,
-                  novelPath,
-                  novelLastModified,
-                };
-              })
-              .filter((entry): entry is NonNullable<typeof entry> => Boolean(entry));
-
-            await runWithConcurrency(novelEntries, NOVEL_CHAPTER_CONCURRENCY, async ({ novelId, novelPath, novelLastModified }) => {
-              try {
-                const chapterListResponse = await apiClient.getNovelChapterList(novelId, locale, CHAPTER_PAGE_SIZE);
-                const chapters = chapterListResponse?.data?.list || [];
-
-                // 只添加解锁的章节，并限制数量
-                const unlockedChapters = chapters
-                  .filter(chapter => chapter?.id && isChapterUnlocked(chapter))
-                  .slice(0, MAX_CHAPTERS_PER_NOVEL);
-
-                for (const chapter of unlockedChapters) {
-                  if (!chapter?.id) continue;
-
-                  const chapterPath = formatRoutePath(chapter.title, chapter.id);
-                  const chapterLastModified = getValidDate(chapter?.updateTime, novelLastModified);
-                  urls.push({
-                    url: `${domain}/${locale}/novel/${novelPath}/${chapterPath}`,
-                    lastModified: chapterLastModified,
-                    changeFrequency: 'weekly',
-                    priority: 0.85,
-                  });
-                }
-              } catch (error) {
-                // 如果获取章节列表失败，跳过该小说的章节
-                console.warn(`Failed to get chapters for novel ${novelId}:`, error);
-              }
-            });
-          } catch (error) {
-            // 如果获取 Home Detail 失败，跳过该 home
-            console.warn(`Failed to get home detail for ${homeId}:`, error);
-          }
-        }
-      } catch (error) {
-        // 如果某个语言的 Home List 获取失败，继续处理下一个语言
-        console.warn(`Failed to get home list for locale ${locale}:`, error);
-      }
-    }
-
   } catch (error) {
-    console.error('Error generating sitemap:', error);
-    // 即使出错，也至少返回首页
     const defaultLocale = getDefaultLocale();
     const now = new Date();
     urls.push({

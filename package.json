@@ -23,6 +23,7 @@
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
+    "@next/third-parties": "^16.0.3",
     "@tailwindcss/postcss": "^4",
     "@types/md5": "^2.3.6",
     "@types/node": "^20",

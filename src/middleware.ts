@@ -39,7 +39,7 @@ function getTimezoneByCountry(country: string): string {
 export async function middleware(request: NextRequest) {
   // 允许 sitemap.xml 和 robots.txt 直接通过
   const pathname = request.nextUrl.pathname;
-  
+
   // 检测设备类型
   const deviceInfo = getDeviceFromHeaders(request.headers);
 
@@ -52,12 +52,13 @@ export async function middleware(request: NextRequest) {
   } catch (error) {
     console.error('Failed to load config in middleware:', error);
     // 如果配置加载失败，使用默认配置（已经在 i18n.ts 中设置）
-    // 这里不需要额外处理，因为 updateLocaleConfig 只在成功时更新
+    // 这里不需要额外处理，因为 updateLoca
   }
 
   if (
-    pathname === '/sitemap.xml' || 
     pathname === '/robots.txt' ||
+    request.url.includes('yandex_93e53508c542cf17.html') ||
+    request.url.includes('BingSiteAuth.xml') ||
     request.url.includes('google41f2502320f51c69.html')
   ) {
     return NextResponse.next();
@@ -117,14 +118,13 @@ export async function middleware(request: NextRequest) {
   });
 
   // 根据路径确定页面类型
-  let pageType: 'home' | 'novel' | 'category' = 'home';
-
+  let pageType: 'home' | 'novel' | 'category' = 'home';3
   if (pathname.includes('/novel/')) {
     pageType = 'novel';
   } else if (pathname.includes('/category/')) {
     pageType = 'category';
   }
- 
+
   // 🎯 智能缓存策略：根据用户类型动态调整缓存头
   // 传入原始请求头，让缓存系统识别用户类型（爬虫/普通用户/登录用户/预览）
   addCacheHeaders(response, pageType, deviceInfo.type, locale, request.headers);
@@ -136,5 +136,7 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/((?!api|_next/static|_next/image|.*\\.png|.*\\.webp|.*\\.jpg|.*\\.jpeg|.*\\.gif|.*\\.svg|.*\\.ico|.*\\.css|.*\\.js|.*\\.woff|.*\\.woff2|.*\\.ttf|.*\\.eot).*)'],
+  matcher: [
+    '/((?!api|_next/static|_next/image|.*\\.xml|.*\\.png|.*\\.webp|.*\\.jpg|.*\\.jpeg|.*\\.gif|.*\\.svg|.*\\.ico|.*\\.css|.*\\.js|.*\\.woff|.*\\.woff2|.*\\.ttf|.*\\.eot).*)',
+  ],
 };
