@@ -2,7 +2,6 @@ import { Metadata } from 'next';
 import { NovelChapterListItem, NovelItem, SEODetailData, TagList } from '@/types/api';
 import { apiClient } from './api-client';
 import { appConfig } from './app-config';
-import { headers } from 'next/headers';
 import { extractIdFromCompositeParam } from './util';
 
 export enum SeoPageType {

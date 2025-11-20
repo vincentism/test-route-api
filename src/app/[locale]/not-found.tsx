@@ -18,9 +18,6 @@ interface NotFoundPageProps {
  * 生成 404 页面的 SEO 元数据
  */
 export async function generateMetadata(): Promise<Metadata> {
-  const headersList = await headers();
-  const deviceInfo = getDeviceFromHeaders(headersList);
-
   return {
     title: `404 - Page Not Found | ${appConfig.appName}`,
     description: `The page you're looking for doesn't exist. Return to ${appConfig.appName} homepage.`,

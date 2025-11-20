@@ -49,7 +49,7 @@ async function runWithConcurrency<T>(items: T[], limit: number, iterator: (item:
   const executing: Promise<void>[] = [];
   for (const item of items) {
     while (executing.length >= limit) await Promise.race(executing);
-    let monitored: Promise<void>;
+    let monitored: Promise<void> | any = null;
     const task = iterator(item).catch(() => {});
     monitored = task.finally(() => {
       const i = executing.indexOf(monitored);
