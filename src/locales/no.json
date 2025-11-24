@@ -184,5 +184,18 @@
             "retry": "Prøv igjen",
             "backToHome": "Tilbake til hjem"
         }
+    },
+    "userMenu": {
+        "guest": "Gjest",
+        "guestUser": "Gjestebruker",
+        "userId": "Bruker-ID",
+        "coins": "Mynter",
+        "recharge": "Fyll på",
+        "myLibrary": "Mitt bibliotek",
+        "favorites": "Favoritter",
+        "settings": "Innstillinger",
+        "privacyPolicy": "Personvernregler",
+        "termsOfService": "Vilkår for bruk",
+        "contactUs": "Kontakt oss"
     }
 }

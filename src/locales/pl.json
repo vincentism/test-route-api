@@ -184,5 +184,18 @@
             "retry": "Spróbuj ponownie",
             "backToHome": "Powrót do strony głównej"
         }
+    },
+    "userMenu": {
+        "guest": "Gość",
+        "guestUser": "Użytkownik-gość",
+        "userId": "ID użytkownika",
+        "coins": "Monety",
+        "recharge": "Doładuj",
+        "myLibrary": "Moja biblioteka",
+        "favorites": "Ulubione",
+        "settings": "Ustawienia",
+        "privacyPolicy": "Polityka prywatności",
+        "termsOfService": "Warunki korzystania",
+        "contactUs": "Skontaktuj się z nami"
     }
 }

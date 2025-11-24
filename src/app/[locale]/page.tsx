@@ -4,7 +4,7 @@ import Header from '@/components/layout/Header';
 import { apiClient } from '@/lib/api-client';
 import { getDictionary } from '@/lib/dictionaries';
 import { getDeviceFromHeaders } from '@/lib/device-detection';
-import { Locale } from '@/lib/i18n';
+import { Locale, getSupportedLocales } from '@/lib/i18n';
 import { generateMetadata as generateSEOMetadata } from '@/lib/seo';
 import { Metadata } from 'next';
 import { headers } from 'next/headers';
@@ -24,7 +24,25 @@ export const revalidate = 3600;
 // 生成页面元数据
 export async function generateMetadata({ params }: HomePageProps): Promise<Metadata> {
     const { locale } = await params;
-    return await generateSEOMetadata({ params: { locale }, pageType: SeoPageType.HOME});
+    const baseMetadata = await generateSEOMetadata({ params: { locale }, pageType: SeoPageType.HOME});
+    
+    // 获取所有支持的语言
+    const supportedLocales = getSupportedLocales();
+    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || '';
+    
+    // 为首页添加 hreflang 标签（多语言支持）
+    const languages: Record<string, string> = {};
+    supportedLocales.forEach((lang) => {
+      languages[lang] = `${baseUrl}/${lang}`;
+    });
+    
+    return {
+      ...baseMetadata,
+      alternates: {
+        canonical: `${baseUrl}/${locale}`,
+        languages: languages,
+      },
+    };
 }
 
 

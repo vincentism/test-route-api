@@ -184,5 +184,18 @@
             "retry": "Try Again",
             "backToHome": "Back to Home"
         }
+    },
+    "userMenu": {
+        "guest": "Guest",
+        "guestUser": "Guest User",
+        "userId": "User ID",
+        "coins": "Coins",
+        "recharge": "Recharge",
+        "myLibrary": "My Library",
+        "favorites": "Favorites",
+        "settings": "Settings",
+        "privacyPolicy": "Privacy Policy",
+        "termsOfService": "Terms of Service",
+        "contactUs": "Contact Us"
     }
 }

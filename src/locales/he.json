@@ -184,5 +184,18 @@
             "retry": "נסה שוב",
             "backToHome": "חזרה לדף הבית"
         }
+    },
+    "userMenu": {
+        "guest": "אורח",
+        "guestUser": "משתמש אורח",
+        "userId": "מזהה משתמש",
+        "coins": "מטבעות",
+        "recharge": "טעינה",
+        "myLibrary": "הספרייה שלי",
+        "favorites": "מועדפים",
+        "settings": "הגדרות",
+        "privacyPolicy": "מדיניות פרטיות",
+        "termsOfService": "תנאי שירות",
+        "contactUs": "צור קשר"
     }
 }

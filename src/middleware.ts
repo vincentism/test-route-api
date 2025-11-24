@@ -175,6 +175,8 @@ export async function middleware(request: NextRequest) {
   // 设置 RTL 标记
   const isRtl = isRTL(locale as any);
   requestHeaders.set('x-is-rtl', isRtl ? 'true' : 'false');
+  // 设置完整路径用于 canonical URL
+  requestHeaders.set('x-pathname', pathname);
 
   // 2. 🔑 如果 Edge Runtime 已经获取了 token，通过 header 传递
   // if (config) {
@@ -208,6 +210,7 @@ export async function middleware(request: NextRequest) {
   addCacheHeaders(response, pageType, deviceInfo.type, locale, request.headers);
 
   // 添加设备类型和语言到响应头，用于调试和 SEO
+  
   response.headers.set('X-Locale', locale);
   // 设置 Content-Language 响应头（重要的 SEO 信号）
   response.headers.set('Content-Language', locale);

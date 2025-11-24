@@ -79,7 +79,13 @@ export function generateSeoFromTemplate(
   // shareConfig = processShareConfig(shareConfig) as any;
 
   return {
-    title, description, keywords, openGraph: {
+    title, 
+    description, 
+    keywords,
+    alternates: {
+      canonical: url,
+    },
+    openGraph: {
       title,
       description,
       url: url,

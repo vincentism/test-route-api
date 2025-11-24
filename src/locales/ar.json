@@ -184,5 +184,18 @@
             "retry": "حاول مرة أخرى",
             "backToHome": "العودة إلى الصفحة الرئيسية"
         }
+    },
+    "userMenu": {
+        "guest": "ضيف",
+        "guestUser": "مستخدم ضيف",
+        "userId": "معرف المستخدم",
+        "coins": "عملات",
+        "recharge": "إعادة الشحن",
+        "myLibrary": "مكتبتي",
+        "favorites": "المفضلة",
+        "settings": "الإعدادات",
+        "privacyPolicy": "سياسة الخصوصية",
+        "termsOfService": "شروط الخدمة",
+        "contactUs": "اتصل بنا"
     }
 }

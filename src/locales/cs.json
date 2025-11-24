@@ -184,5 +184,18 @@
             "retry": "Zkusit znovu",
             "backToHome": "Zpět na domov"
         }
+    },
+    "userMenu": {
+        "guest": "Host",
+        "guestUser": "Uživatel host",
+        "userId": "ID uživatele",
+        "coins": "Mince",
+        "recharge": "Nabít",
+        "myLibrary": "Má knihovna",
+        "favorites": "Oblíbené",
+        "settings": "Nastavení",
+        "privacyPolicy": "Zásady ochrany osobních údajů",
+        "termsOfService": "Podmínky služby",
+        "contactUs": "Kontaktujte nás"
     }
 }

@@ -184,5 +184,18 @@
             "retry": "Intentar de nuevo",
             "backToHome": "Volver al inicio"
         }
+    },
+    "userMenu": {
+        "guest": "Invitado",
+        "guestUser": "Usuario invitado",
+        "userId": "ID de usuario",
+        "coins": "Monedas",
+        "recharge": "Recargar",
+        "myLibrary": "Mi biblioteca",
+        "favorites": "Favoritos",
+        "settings": "Configuración",
+        "privacyPolicy": "Política de privacidad",
+        "termsOfService": "Términos de servicio",
+        "contactUs": "Contáctanos"
     }
 }

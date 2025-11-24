@@ -6,9 +6,11 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useState } from 'react';
 import MobileLanguageDrawer from './MobileLanguageModal';
+import MobileUserDrawer from './MobileUserDrawer';
 import { useAppDownload } from '@/hooks/useAppDownload';
 import { useTranslation } from '@/hooks/useTranslation';
 import { appConfig } from '@/lib/app-config';
+import Icon from '@/components/common/Icon';
 
 interface MobileHeaderProps {
     config?: ConfigData | null;
@@ -31,6 +33,7 @@ export default function MobileHeader({ config, locale, novelData, dictionary }: 
         lang: locale,
     });
     const [isLanguageDrawerOpen, setIsLanguageDrawerOpen] = useState(false);
+    const [isUserDrawerOpen, setIsUserDrawerOpen] = useState(false);
     const { t } = useTranslation({ dictionary });
     
 
@@ -54,12 +57,12 @@ export default function MobileHeader({ config, locale, novelData, dictionary }: 
                         <span className='text-[1.4rem] font-bold text-white'>{t('site.download')}</span>
                     </button>
                 </div>
-{/* 
-                <div className="px-[1.6rem] py-[0.3rem] bg-white">
+
+                {/* <div className="px-[1.6rem] py-[0.3rem] bg-white">
                     <div className="flex justify-between items-center">
                         <div className='flex items-center'>
-                            <Image src={`/${platformConfig.logo}`} alt="logo" width={192} height={192} className='w-[2.8rem] h-[2.8rem]' />
-                            <span className='text-[1.8rem] font-bold text-black ml-[0.8rem]'>{platformConfig.appName}</span>
+                            <Image src="/logo.webp" alt="logo" width={192} height={192} className='w-[2.8rem] h-[2.8rem]' />
+                            <span className='text-[1.8rem] font-bold text-black ml-[0.8rem]'>{appConfig.appName}</span>
                         </div>
                         <div className="flex items-center space-x-[0.6rem]">
                             <button
@@ -67,6 +70,13 @@ export default function MobileHeader({ config, locale, novelData, dictionary }: 
                                 className="py-[0.4rem] hover:opacity-80 active:scale-95 transition-all duration-200"
                             >
                                 <Image src="/icons/lang.webp" alt="lang" width={192} height={192} className='w-[3.6rem] h-[3.6rem]' />
+                            </button>
+                            
+                            <button
+                                onClick={() => setIsUserDrawerOpen(true)}
+                                className="w-[3.6rem] h-[3.6rem] flex items-center justify-center hover:opacity-80 active:scale-95 transition-all duration-200 bg-gradient-to-br from-pink-500 to-purple-500 rounded-full"
+                            >
+                                <Icon name="user" size={20} className="text-white" />
                             </button>
                         </div>
                     </div>
@@ -80,6 +90,14 @@ export default function MobileHeader({ config, locale, novelData, dictionary }: 
                 currentLocale={locale}
                 languageList={config?.langList || []}
             />
+
+            {/* 用户菜单抽屉 */}
+            {/* <MobileUserDrawer
+                open={isUserDrawerOpen}
+                onClose={() => setIsUserDrawerOpen(false)}
+                locale={locale}
+                dictionary={dictionary}
+            /> */}
         </>
     );
 }

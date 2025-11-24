@@ -184,5 +184,18 @@
             "retry": "Încearcă din nou",
             "backToHome": "Înapoi acasă"
         }
+    },
+    "userMenu": {
+        "guest": "Oaspete",
+        "guestUser": "Utilizator oaspete",
+        "userId": "ID utilizator",
+        "coins": "Monede",
+        "recharge": "Încărcare",
+        "myLibrary": "Biblioteca mea",
+        "favorites": "Favorite",
+        "settings": "Setări",
+        "privacyPolicy": "Politica de confidențialitate",
+        "termsOfService": "Termeni de serviciu",
+        "contactUs": "Contactează-ne"
     }
 }

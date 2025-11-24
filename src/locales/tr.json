@@ -184,5 +184,18 @@
             "retry": "Tekrar dene",
             "backToHome": "Ana sayfaya dön"
         }
+    },
+    "userMenu": {
+        "guest": "Misafir",
+        "guestUser": "Misafir kullanıcı",
+        "userId": "Kullanıcı kimliği",
+        "coins": "Jeton",
+        "recharge": "Yükle",
+        "myLibrary": "Kütüphanem",
+        "favorites": "Favoriler",
+        "settings": "Ayarlar",
+        "privacyPolicy": "Gizlilik politikası",
+        "termsOfService": "Hizmet koşulları",
+        "contactUs": "Bize ulaşın"
     }
 }

@@ -184,5 +184,18 @@
             "retry": "Próbáld újra",
             "backToHome": "Vissza a kezdőlapra"
         }
+    },
+    "userMenu": {
+        "guest": "Vendég",
+        "guestUser": "Vendég felhasználó",
+        "userId": "Felhasználói azonosító",
+        "coins": "Érmék",
+        "recharge": "Feltöltés",
+        "myLibrary": "Könyvtáram",
+        "favorites": "Kedvencek",
+        "settings": "Beállítások",
+        "privacyPolicy": "Adatvédelmi irányelvek",
+        "termsOfService": "Szolgáltatási feltételek",
+        "contactUs": "Lépjen kapcsolatba velünk"
     }
 }

@@ -184,5 +184,18 @@
             "retry": "Pokušaj ponovno",
             "backToHome": "Natrag na početnu"
         }
+    },
+    "userMenu": {
+        "guest": "Gost",
+        "guestUser": "Korisnik gost",
+        "userId": "ID korisnika",
+        "coins": "Novcići",
+        "recharge": "Dopuni",
+        "myLibrary": "Moja biblioteka",
+        "favorites": "Omiljeno",
+        "settings": "Postavke",
+        "privacyPolicy": "Pravila privatnosti",
+        "termsOfService": "Uvjeti korištenja",
+        "contactUs": "Kontaktirajte nas"
     }
 }

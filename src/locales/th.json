@@ -184,5 +184,18 @@
             "retry": "ลองใหม่อีกครั้ง",
             "backToHome": "กลับสู่หน้าแรก"
         }
+    },
+    "userMenu": {
+        "guest": "แขก",
+        "guestUser": "ผู้ใช้แขก",
+        "userId": "ID ผู้ใช้",
+        "coins": "เหรียญ",
+        "recharge": "เติมเงิน",
+        "myLibrary": "ห้องสมุดของฉัน",
+        "favorites": "รายการโปรด",
+        "settings": "การตั้งค่า",
+        "privacyPolicy": "นโยบายความเป็นส่วนตัว",
+        "termsOfService": "ข้อกำหนดการให้บริการ",
+        "contactUs": "ติดต่อเรา"
     }
 }

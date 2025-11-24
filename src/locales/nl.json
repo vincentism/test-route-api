@@ -184,5 +184,18 @@
             "retry": "Probeer opnieuw",
             "backToHome": "Terug naar home"
         }
+    },
+    "userMenu": {
+        "guest": "Gast",
+        "guestUser": "Gastgebruiker",
+        "userId": "Gebruikers-ID",
+        "coins": "Munten",
+        "recharge": "Opladen",
+        "myLibrary": "Mijn bibliotheek",
+        "favorites": "Favorieten",
+        "settings": "Instellingen",
+        "privacyPolicy": "Privacybeleid",
+        "termsOfService": "Servicevoorwaarden",
+        "contactUs": "Neem contact op"
     }
 }

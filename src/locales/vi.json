@@ -184,5 +184,18 @@
             "retry": "Thử lại",
             "backToHome": "Quay lại trang chủ"
         }
+    },
+    "userMenu": {
+        "guest": "Khách",
+        "guestUser": "Người dùng khách",
+        "userId": "ID người dùng",
+        "coins": "Tiền xu",
+        "recharge": "Nạp tiền",
+        "myLibrary": "Thư viện của tôi",
+        "favorites": "Yêu thích",
+        "settings": "Cài đặt",
+        "privacyPolicy": "Chính sách bảo mật",
+        "termsOfService": "Điều khoản dịch vụ",
+        "contactUs": "Liên hệ chúng tôi"
     }
 }

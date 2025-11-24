@@ -184,5 +184,18 @@
             "retry": "Prøv igen",
             "backToHome": "Tilbage til forsiden"
         }
+    },
+    "userMenu": {
+        "guest": "Gæst",
+        "guestUser": "Gæstebruger",
+        "userId": "Bruger-ID",
+        "coins": "Mønter",
+        "recharge": "Genoplad",
+        "myLibrary": "Mit bibliotek",
+        "favorites": "Favoritter",
+        "settings": "Indstillinger",
+        "privacyPolicy": "Privatlivspolitik",
+        "termsOfService": "Servicevilkår",
+        "contactUs": "Kontakt os"
     }
 }
