@@ -2,6 +2,10 @@
 // 注意：不再导出SEO函数，因为SEO相关函数需要服务端依赖（next/headers）
 // 如果需要在服务端组件中使用SEO函数，请直接从 ./seo 导入
 
+import { NovelChapterListItem } from '@/types/api';
+import { SeoPageType } from './app-config';
+import { enDataMap } from './en-data-loader';
+
 export function getBtoaUrl({
     scheme,
     sourceCode,
@@ -68,32 +72,84 @@ export const debugLog = (args: any[]) => {
  * - 空格替换为 '-'
  * - 移除 '?', '&', '\' 等特殊字符
  * - 格式：{formattedTitle}_{id}
+ * - 自动识别阿拉伯语和希伯来语的小说，使用英文标题（从 enDataMap 查找）
+ * 
+ * 注意：客户端和服务端通用版本
  * 
  * @param title - 标题文本
  * @param id - ID（可以是字符串或数字）
+ * @param type - 页面类型（可选）
  * @returns 格式化后的路径片段
  * 
  * @example
- * formatRoutePath('My Novel Title?', '123') // 'My-Novel-Title_123'
- * formatRoutePath('Chapter & Section', 456) // 'Chapter--Section_456'
+ * formatRoutePath('My Novel Title?', '123') // 'my-novel-title_123'
+ * formatRoutePath('أنا اللونا', '1910606326100258818') // 'i-am-the-luna_1910606326100258818'
  */
-export function formatRoutePath(title: string | undefined | null, id: string | number | undefined | null): string {
+export function formatRoutePath(
+    title: string | undefined | null, 
+    id: string | number | undefined | null,
+    type?: SeoPageType
+): string {
     if (!title || id === undefined || id === null) {
         return String(id || '');
     }
     
-    const formattedTitle = title
-        .replaceAll(' ', '-')
-        .replaceAll('?', '')
-        .replaceAll('&', '')
-        .replaceAll('\\', '')
-        .replaceAll('\/', '')
-        .replaceAll('"', '')
-        .replaceAll("'", '')
-        .replaceAll('<', '')
-        .replaceAll('>', '');
-    
-    return `${formattedTitle}_${id}`;
+    // 尝试使用英文标题（如果是阿拉伯语/希伯来语小说）
+    let finalTitle = title;
+    if(type === SeoPageType.NOVEL_DETAIL){
+        const englishTitle = enDataMap[String(id)];
+        if (englishTitle) {
+            finalTitle = englishTitle;
+        }
+    }
+
+    // 统一处理为更 SEO 友好的 slug：
+    // - 全部转为小写
+    // - 针对特定语言做专门的字符转换（土耳其语、匈牙利语、罗马尼亚语、保加利亚语）
+    // - 使用 Unicode 规范化去除拉丁字符重音/变音（ó → o, ł → l 等）
+    // - 先删除 URL 不合规的危险字符（? & # / \ " ' < > 等）
+    // - 再将其他非 a-z0-9 字符（空格、逗号、句号、冒号等）统一替换为 '-'
+    // - 合并连续连字符并去除首尾连字符
+    const idStr = String(id);
+    const slug = finalTitle
+        .toLowerCase()
+        // 土耳其语特殊处理：İ/ı 需要特殊转换
+        .replace(/ı/g, 'i')  // 土耳其语小写无点 i
+        .replace(/ğ/g, 'g')  // 土耳其语软 g
+        .replace(/ş/g, 's')  // 土耳其语 ş
+        .replace(/ç/g, 'c')  // 土耳其语 ç
+        // 匈牙利语特殊处理：双重音符字母
+        .replace(/ő/g, 'o')  // 匈牙利语长 o
+        .replace(/ű/g, 'u')  // 匈牙利语长 u
+        // 罗马尼亚语特殊处理：带逗号下标的字母
+        .replace(/ș/g, 's')  // 罗马尼亚语 ș
+        .replace(/ț/g, 't')  // 罗马尼亚语 ț
+        // 保加利亚语（西里尔字母）转拉丁字母
+        .replace(/а/g, 'a').replace(/б/g, 'b').replace(/в/g, 'v').replace(/г/g, 'g')
+        .replace(/д/g, 'd').replace(/е/g, 'e').replace(/ж/g, 'zh').replace(/з/g, 'z')
+        .replace(/и/g, 'i').replace(/й/g, 'y').replace(/к/g, 'k').replace(/л/g, 'l')
+        .replace(/м/g, 'm').replace(/н/g, 'n').replace(/о/g, 'o').replace(/п/g, 'p')
+        .replace(/р/g, 'r').replace(/с/g, 's').replace(/т/g, 't').replace(/у/g, 'u')
+        .replace(/ф/g, 'f').replace(/х/g, 'h').replace(/ц/g, 'ts').replace(/ч/g, 'ch')
+        .replace(/ш/g, 'sh').replace(/щ/g, 'sht').replace(/ъ/g, 'a').replace(/ь/g, 'y')
+        .replace(/ю/g, 'yu').replace(/я/g, 'ya')
+        .normalize('NFKD')
+        // 去除组合音标（主要影响拉丁语系重音/变音字符）
+        .replace(/[\u0300-\u036f]/g, '')
+        // 先删除 URL 不合规的危险字符：? & # / \ " ' < > | { } [ ] ^ ` % + = 等
+        .replace(/[?&#\/\\"'<>|{}\[\]^`%+=]/g, '')
+        // 再将剩余的非 a-z0-9 字符（空格、逗号、句号、冒号等）统一替换为 '-'
+        .replace(/[^a-z0-9]+/g, '-')
+        // 去除首尾的 '-'
+        .replace(/^-+|-+$/g, '');
+
+    // 如果 slug 为空（例如标题全是表情或非拉丁字符），则仅返回 id，避免生成无意义的连字符
+    if (!slug) {
+        return idStr;
+    }
+
+
+    return `${slug}_${idStr}`;
 }
 
 /**
@@ -125,4 +181,15 @@ export function extractIdFromCompositeParam(param: string | undefined | null): s
         return decoded;
     }
     return decoded.slice(lastUnderscoreIndex + 1);
+}
+
+export function replaceChapterTitle (chapterItem: NovelChapterListItem, locale: string) {
+    if(locale=="ar" || locale=="he") {
+        return `chapter_${chapterItem.chapterNum}`;
+    }
+    return chapterItem.title;
+}
+
+export function isRTL(locale: string): boolean {
+    return ['ar', 'he'].includes(locale);
 }

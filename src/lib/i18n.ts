@@ -11,7 +11,6 @@ export function updateLocaleConfig(langList: Array<{ lang: string, name: string 
   if (langList && langList.length > 0) {
     supportedLocales = [...langList.map(item => item.lang)];
     supportedLocales = [...supportedLocales,...defaultLocales.filter(item=> !supportedLocales.includes(item))]
-    console.log('supportedLocales',supportedLocales)
     // 确保默认语言在支持的语言列表中
     const firstLang = langList[0].lang;
     if (defaultLocales.includes(firstLang as Locale)) {

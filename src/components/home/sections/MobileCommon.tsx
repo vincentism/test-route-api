@@ -2,7 +2,8 @@ import ImageWithFallback from "@/components/common/ImageWithFallback";
 import { SectionHeader } from "@/components/common/SectionHeader";
 import { ColumnItem } from "@/types/api";
 import Link from "next/link";
-import { formatRoutePath } from "@/lib/util";
+import { formatRoutePath, isRTL } from "@/lib/util";
+import { SeoPageType } from "@/lib/app-config";
 
 interface StyleSectionProps {
     title: string;
@@ -31,7 +32,7 @@ export function Style1({ title, columnData, locale }: StyleSectionProps) {
 
             <div className="pl-[1.6rem] pr-[0.3rem] overflow-x-auto whitespace-nowrap leading-1">
                 {novels.map((novel) => (
-                    <Link href={`/${locale}/novel/${formatRoutePath(novel.title, novel.id)}`} key={novel.id} className="w-[9.5rem] inline-block mr-[1.3rem] align-top">
+                    <Link href={`/${locale}/novel/${formatRoutePath(novel.title, novel.id, SeoPageType.NOVEL_DETAIL)}`} key={novel.id} className="w-[9.5rem] inline-block mr-[1.3rem] align-top">
                         <div className="w-full h-[13.2rem]">
                             <ImageWithFallback
                                 width={95}
@@ -61,7 +62,7 @@ export function Style2({ title,  columnData, locale }: StyleSectionProps) {
 
             <div className="px-[1.6rem] flex flex-col space-y-[2rem]">
                 {novels.map((novel) => (
-                    <Link href={`/${locale}/novel/${formatRoutePath(novel.title, novel.id)}`} key={novel.id} className="flex h-[11.4rem]">
+                    <Link href={`/${locale}/novel/${formatRoutePath(novel.title, novel.id, SeoPageType.NOVEL_DETAIL)}`} key={novel.id} className="flex h-[11.4rem]">
                         <div className="w-[8.2rem] min-w-[8.2rem] h-full">
                             <ImageWithFallback
                                 width={95}
@@ -73,7 +74,7 @@ export function Style2({ title,  columnData, locale }: StyleSectionProps) {
                             />
                         </div>
                         <div className="flex-1 h-full   relative">
-                            <div className="absolute top-0 left-0 w-full h-full flex flex-col justify-between pt-[0.6rem] pb-[0.8rem] pl-[0.9rem]">
+                            <div className="absolute top-0 left-0 w-full h-full flex flex-col justify-between pt-[0.6rem] pb-[0.8rem] px-[0.9rem]">
                                 <div>
                                     <h5 className="text-[1.4rem] text-[#333] leading-[1.8rem] font-bold line-clamp-1"><span>{novel.title}</span></h5>
                                     <div className="text-[1.3rem] text-[#888] leading-[1.9rem] line-clamp-2 mt-[0.9rem]"><span>{novel.summary}</span></div>
@@ -103,7 +104,7 @@ export function Style3({ title, columnData, locale }: StyleSectionProps) {
 
             <div className="px-[1.6rem]">
                 {novels.map((novel, index) => (
-                    <Link href={`/${locale}/novel/${formatRoutePath(novel.title, novel.id)}`} key={novel.id} style={{ marginRight: (index + 1) % 2 === 0 ? '0' : '1.3rem' }} className="w-[16.5rem] inline-block  align-top mb-[2rem]">
+                    <Link href={`/${locale}/novel/${formatRoutePath(novel.title, novel.id, SeoPageType.NOVEL_DETAIL)}`} key={novel.id} style={isRTL(locale) ? { marginLeft: (index + 1) % 2 === 0 ? '0' : '1.3rem' } : { marginRight: (index + 1) % 2 === 0 ? '0' : '1.3rem' }} className="w-[16.5rem] inline-block  align-top mb-[2rem]">
                         <div className="w-full h-[23.0rem]">
                             <ImageWithFallback
                                 width={95}

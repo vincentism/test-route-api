@@ -19,8 +19,58 @@ async function ensureDirExists(filePath: string) {
   await fs.mkdir(dir, { recursive: true });
 }
 
-export function generateUrlKey(url: string) {
-  return url;
+/**
+ * 生成 URL 的唯一标识 key（纯 ID 格式）
+ * 从完整 URL 中提取核心部分（去除标题），生成规范的 key
+ * 格式：{domain}/{locale} 或 {domain}/{locale}/{type}/{id}
+ * 
+ * 例如：
+ * - 输入："https://example.com/en/novel/my-title_123/chapter-title_456"
+ * - 输出："https://example.com/en/novel/123/456"
+ */
+export function generateUrlKey(url: string): string {
+  try {
+    const urlObj = new URL(url);
+    const domain = `${urlObj.protocol}//${urlObj.host}`;
+    const pathParts = urlObj.pathname.split('/').filter(Boolean);
+    
+    if (pathParts.length === 0) {
+      return domain;
+    }
+    
+    const locale = pathParts[0];
+    
+    if (pathParts.length === 1) {
+      // 首页：domain/locale
+      return `${domain}/${locale}`;
+    }
+    
+    const type = pathParts[1];
+    
+    // 从第三部分开始，提取所有的 ID（从 xxx_id 格式中提取）
+    const ids: string[] = [];
+    for (let i = 2; i < pathParts.length; i++) {
+      const part = pathParts[i];
+      // 提取 _id 格式中的 id（最后一个下划线后的部分）
+      const lastUnderscoreIndex = part.lastIndexOf('_');
+      if (lastUnderscoreIndex !== -1) {
+        const id = part.slice(lastUnderscoreIndex + 1);
+        if (id) {
+          ids.push(id);
+        }
+      }
+    }
+    
+    // 构建不含标题的 key
+    if (ids.length === 0) {
+      return `${domain}/${locale}/${type}`;
+    }
+    
+    return `${domain}/${locale}/${type}/${ids.join('/')}`;
+  } catch (e) {
+    console.error('Failed to generate URL key:', e);
+    return url;
+  }
 }
 
 export async function readMetadata(): Promise<SitemapMetadata> {

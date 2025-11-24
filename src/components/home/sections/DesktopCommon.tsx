@@ -9,6 +9,7 @@ import { useState } from "react";
 import { useTranslation } from '@/hooks/useTranslation';
 import { Dictionary } from '@/lib/dictionaries';
 import { formatRoutePath } from '@/lib/util';
+import { SeoPageType } from "@/lib/app-config";
 
 interface StyleSectionProps {
     title: string;
@@ -285,7 +286,7 @@ export function Style2({ title, columnData, locale, dictionary, animationDelay =
                                         style={{ animationDelay: `${novelIndex * 100}ms` }}
                                     >
                                         <Link 
-                                            href={`/${locale}/novel/${formatRoutePath(novel.title, novel.id)}`} 
+                                            href={`/${locale}/novel/${formatRoutePath(novel.title, novel.id, SeoPageType.NOVEL_DETAIL)}`} 
                                             className="flex w-full p-4"
                                             aria-label={`Read ${novel.title}`}
                                         >

@@ -3,9 +3,10 @@ import path from 'node:path';
 import { apiClient } from '@/lib/api-client';
 import { getSupportedLocales } from '@/lib/i18n';
 import { configService } from '@/lib/config-service';
-import { formatRoutePath } from '@/lib/util';
+import { formatRoutePath, replaceChapterTitle } from '@/lib/util';
 import type { NovelItem } from '@/types/api';
 import { readMetadata, writeMetadata, getOrCreateTimestamp, setLastFullGeneration, generateUrlKey } from '@/lib/sitemap-store';
+import { SeoPageType } from './app-config';
 
 const domain = process.env.NEXT_PUBLIC_BASE_URL;
 
@@ -148,7 +149,7 @@ export async function generateAllSitemaps(): Promise<GeneratedSitemapSummary> {
               if (!novel?.id) return null;
               const novelId = novel.id;
               const novelTitle = novel.title || (novel as { name?: string }).name || '';
-              const novelPath = formatRoutePath(novelTitle, novelId);
+              const novelPath = formatRoutePath(novelTitle, novelId, SeoPageType.NOVEL_DETAIL);
               const novelUrl = `${domain}/${locale}/novel/${novelPath}`;
               const novelKey = generateUrlKey(novelUrl);
               const novelInitial = getValidDate((novel as any).lastChapterUpdateTime);
@@ -167,7 +168,7 @@ export async function generateAllSitemaps(): Promise<GeneratedSitemapSummary> {
               const chapters = chapterListResponse?.data?.list || [];
               const unlocked = chapters.filter((ch: any) => ch?.id && ((ch.unlockStatus === 1) || (ch.subUnlockStatus && ch.subUnlockStatus > 0))).slice(0, MAX_CHAPTERS_PER_NOVEL);
               for (const ch of unlocked) {
-                const chPath = formatRoutePath(ch.title, ch.id);
+                const chPath = formatRoutePath(replaceChapterTitle(ch, locale), ch.id, SeoPageType.CHAPTER_DETAIL);
                 const chUrl = `${domain}/${locale}/novel/${novelPath}/${chPath}`;
                 const chKey = generateUrlKey(chUrl);
                 const chInitial = getValidDate(ch?.updateTime, novelLast);

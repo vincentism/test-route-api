@@ -6,6 +6,8 @@ import { RelatedNovelList } from '@/types/api';
 import { Dictionary } from '@/lib/dictionaries';
 import { useTranslation } from '@/hooks/useTranslation';
 import Link from 'next/link';
+import { formatRoutePath } from '@/lib/util';
+import { SeoPageType } from '@/lib/app-config';
 
 interface RelatedNovelsDrawerProps {
     open: boolean;
@@ -76,7 +78,7 @@ export default function RelatedNovelsDrawer({ open, onClose, relatedNovels, loca
                             {relatedNovels.slice(0, 8).map((novel, index) => (
                                 <article key={novel.id} className="group">
                                     <Link
-                                        href={`/${locale}/novel/${novel.code}_${novel.id}`}
+                                        href={`/${locale}/novel/${formatRoutePath(novel.title, novel.id, SeoPageType.NOVEL_DETAIL)}`}
                                         className="block"
                                         style={{
                                             animationDelay: `${index * 120}ms`,

@@ -42,11 +42,13 @@ export default function MobileHeader({ config, locale, novelData, dictionary }: 
                         <Link href={`/${locale}`}>
                             <Image src="/logo.webp" alt="logo" width={192} height={192} className='w-[3.4rem] h-[3.4rem]' />
                         </Link>
+                        <span className='w-[1.2rem] inline-block'></span>
 
-                        <div className='flex flex-col leading-[1] ml-[1.2rem] '>
+                        <div className='flex flex-col leading-[1]'>
                             <h1 className='text-[1.5rem] font-bold text-white'>{appConfig.appName}</h1>
                             <span className='text-[1.3rem] text-white mt-[0.5rem] inline-block'>{t('site.tagline')}</span>
                         </div>
+
                     </div>
                     <button onClick={handleDownload} className='h-[3.2rem] leading-[3.2rem] px-[1.4rem] bg-[var(--color-primary-hover)] rounded-[1.6rem] hover:bg-[var(--color-primary-dark)] transition-colors'>
                         <span className='text-[1.4rem] font-bold text-white'>{t('site.download')}</span>

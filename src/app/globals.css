@@ -89,9 +89,56 @@ body {
   }
 }
 
+/* RTL 语言支持（阿拉伯语、希伯来语等） */
+html[dir="rtl"] {
+  direction: rtl;
+}
+
 html[dir="rtl"] body {
   direction: rtl;
   text-align: right;
+}
+
+/* RTL 下的抽屉动画调整 */
+html[dir="rtl"] .drawer-enter {
+  transform: translateX(-100%);
+}
+
+html[dir="rtl"] .drawer-enter-active {
+  transform: translateX(0);
+}
+
+html[dir="rtl"] .drawer-exit-active {
+  transform: translateX(-100%);
+}
+
+/* RTL 下的滑入动画调整 */
+@keyframes slideInLeft {
+  from {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+html[dir="rtl"] .animate-slide-in-right {
+  animation: slideInLeft 0.5s ease-out forwards;
+}
+
+/* RTL 下的按钮光效调整 */
+html[dir="rtl"] .button-hover-lift::before,
+html[dir="rtl"] .modern-button::before {
+  left: auto;
+  right: -100%;
+}
+
+html[dir="rtl"] .button-hover-lift:hover::before,
+html[dir="rtl"] .modern-button:hover::before {
+  left: auto;
+  right: 100%;
 }
 
 .line-clamp-1 {

@@ -5,7 +5,8 @@ import { NovelChapterListData, NovelChapterListItem } from '@/types/api';
 import { Dictionary } from '@/lib/dictionaries';
 import { useTranslation } from '@/hooks/useTranslation';
 import Link from 'next/link';
-import { formatRoutePath, triggerAppDownloadExpand } from '@/lib/util';
+import { formatRoutePath, replaceChapterTitle, triggerAppDownloadExpand } from '@/lib/util';
+import { SeoPageType } from '@/lib/app-config';
 
 interface Props {
     open: boolean;
@@ -58,7 +59,7 @@ export default function MobileCatalogDrawer({ open, onClose, chapterList, curren
                                     return (
                                         <article key={chapter.id} className="group">
                                             <Link
-                                                href={`/${locale}/novel/${novelId}/${formatRoutePath(chapter.title, chapter.id)}`}
+                                                href={`/${locale}/novel/${novelId}/${formatRoutePath(replaceChapterTitle(chapter, locale), chapter.id, SeoPageType.CHAPTER_DETAIL)}`}
                                                 className={`block relative p-5 rounded-xl transition-all duration-300 ease-out group ${isCurrentChapter
                                                     ? 'bg-gradient-to-r from-[var(--color-primary)]/15 to-[var(--color-primary-light)]/15 border-2 border-[var(--color-primary)]/40 shadow-md shadow-[var(--color-primary)]/10'
                                                     : 'bg-white/95 backdrop-blur-sm border border-slate-200/60 hover:border-[var(--color-primary)]/40 hover:bg-gradient-to-br hover:from-white hover:to-[var(--color-primary)]/5 hover:shadow-md hover:shadow-[var(--color-primary)]/10 hover:-translate-y-0.5'

@@ -4,6 +4,8 @@ import { DeviceType } from '@/types/device';
 import Link from 'next/link';
 import { useTranslation } from '@/hooks/useTranslation';
 import { Dictionary } from '@/lib/dictionaries';
+import { formatRoutePath } from '@/lib/util';
+import { SeoPageType } from '@/lib/app-config';
 
 interface CategorySectionProps {
   title: string;
@@ -42,7 +44,7 @@ export default function CategorySection({ title, deviceType, columnData, locale,
             {novels.map((novel) => (
               <Link
                 key={novel.id}
-                href={`/${locale}/novel/${novel.id}`}
+                href={`/${locale}/novel/${formatRoutePath(novel.title, novel.id, SeoPageType.NOVEL_DETAIL)}`}
                 className="flex-shrink-0 w-32 block hover:opacity-90 transition-opacity"
               >
                 <div className="aspect-w-3 aspect-h-4 bg-gray-200 rounded-lg mb-2">
@@ -66,7 +68,7 @@ export default function CategorySection({ title, deviceType, columnData, locale,
             {novels.map((novel) => (
               <Link
                 key={novel.id}
-                href={`/${locale}/novel/${novel.id}`}
+                href={`/${locale}/novel/${formatRoutePath(novel.title, novel.id, SeoPageType.NOVEL_DETAIL)}`}
                 className="bg-white rounded-lg shadow hover:shadow-lg transition-shadow block"
               >
                 <div className="aspect-w-3 aspect-h-4 bg-gray-200 rounded-t-lg">

@@ -6,7 +6,8 @@ import { useState } from 'react';
 import Icon from '../../common/Icon';
 import { Dictionary } from "@/lib/dictionaries";
 import { useTranslation } from "@/hooks/useTranslation";
-import { formatRoutePath, triggerAppDownloadExpand } from "@/lib/util";
+import { formatRoutePath, replaceChapterTitle, triggerAppDownloadExpand } from "@/lib/util";
+import { SeoPageType } from "@/lib/app-config";
 
 interface ChapterPreviewProps {
     firstChapter: NovelChapterListItem;
@@ -66,7 +67,7 @@ export default function ChapterPreview({ firstChapter, novelId, locale, dictiona
             {/* 操作按钮区域 */}
             <div className="flex flex-col sm:flex-row gap-4 mt-8 pt-6 border-t border-gray-200/60">
                 <Link
-                    href={`/${locale}/novel/${novelId}/${formatRoutePath(firstChapter.title, firstChapter.id)}`}
+                    href={`/${locale}/novel/${novelId}/${formatRoutePath(replaceChapterTitle(firstChapter, locale), firstChapter.id, SeoPageType.CHAPTER_DETAIL)}`}
                     className="group relative bg-[var(--color-primary)] text-white px-8 py-3 rounded-2xl font-semibold shadow-lg shadow-[var(--color-primary)]/20 hover:shadow-xl hover:shadow-[var(--color-primary)]/30 hover:-translate-y-1 transition-all duration-300 ease-out overflow-hidden text-center"
                 >
                     <div className="absolute inset-0 bg-[var(--color-primary-hover)] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>

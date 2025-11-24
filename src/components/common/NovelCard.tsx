@@ -4,6 +4,7 @@ import ImageWithFallback from "@/components/common/ImageWithFallback";
 import { NovelItem } from "@/types/api";
 import Link from "next/link";
 import { formatRoutePath } from "@/lib/util";
+import { SeoPageType } from "@/lib/app-config";
 
 interface NovelCardProps {
     novel: NovelItem;
@@ -27,7 +28,7 @@ export function NovelCard({
     return (
         <article className={`group relative h-full flex flex-col ${className}`}>
             <Link
-                href={`/${locale}/novel/${formatRoutePath(novel.title, novel.id)}`}
+                href={`/${locale}/novel/${formatRoutePath(novel.title, novel.id, SeoPageType.NOVEL_DETAIL)}`}
                 className="relative h-full flex flex-col"
                 aria-label={`Read ${novel.title}`}
             >

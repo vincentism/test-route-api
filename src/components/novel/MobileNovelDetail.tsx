@@ -10,7 +10,8 @@ import NovelDetail from './NovelDetail';
 import NovelIntroduction from './NovelIntroduction';
 import { useTranslation } from '@/hooks/useTranslation';
 import { useAppDownload } from '@/hooks/useAppDownload';
-import { formatRoutePath } from '@/lib/util';
+import { formatRoutePath, replaceChapterTitle } from '@/lib/util';
+import { SeoPageType } from '@/lib/app-config';
 
 interface MobileNovelDetailProps {
   novel: NovelItem;
@@ -25,20 +26,20 @@ interface MobileNovelDetailProps {
  * 移动端小说详情页 - 全面优化版本
  * 特性：现代化设计、流畅动效、语义化结构、SEO优化
  */
-export default function MobileNovelDetail({ 
-  novel, 
-  chapters, 
-  locale, 
-  novelId, 
-  firstChapter, 
-  dictionary 
+export default function MobileNovelDetail({
+  novel,
+  chapters,
+  locale,
+  novelId,
+  firstChapter,
+  dictionary
 }: MobileNovelDetailProps) {
   const { t } = useTranslation({ dictionary });
   const { handleDownload } = useAppDownload({
     sourceCode: novel.code,
     lang: locale,
   });
-  
+
   // 状态管理
   const [showBackToTop, setShowBackToTop] = useState(false);
 
@@ -84,7 +85,7 @@ export default function MobileNovelDetail({
           >
             <Icon name="arrowLeft" size={20} color="#374151" />
           </button>
-          
+
           <div className="flex items-center space-x-[1.2rem]">
             <Link
               href={`/${locale}`}
@@ -126,18 +127,18 @@ export default function MobileNovelDetail({
                 />
               </div>
             </div>
-            
+
             <div className="flex-1 min-w-0 pt-[1rem]">
               <h1 className="text-[2.2rem] font-bold text-gray-900 mb-[1.4rem] leading-[2.8rem] line-clamp-2">
                 {novel.title}
               </h1>
-              
+
               <div className="mb-[1.8rem]">
                 <p className="text-[1.5rem] text-gray-600 font-medium">
                   {novel.author}
                 </p>
               </div>
-              
+
               <div className="flex flex-wrap items-center gap-[1.4rem] mb-[1.4rem]">
                 <div className="flex items-center px-[1rem] py-[0.6rem] bg-blue-50 rounded-full">
                   <Icon name="language" size={14} color="#3B82F6" />
@@ -148,7 +149,7 @@ export default function MobileNovelDetail({
                   <span className="ml-[0.6rem] text-[1.3rem] text-amber-600 font-medium">{novel.grade}+</span>
                 </div>
               </div>
-              
+
               {chapters.length > 0 && (
                 <div className="inline-flex items-center px-[1rem] py-[0.6rem] bg-emerald-50 rounded-full">
                   <Icon name="read" size={14} color="#10B981" />
@@ -168,10 +169,10 @@ export default function MobileNovelDetail({
 
         {/* 第一章内容 */}
         <section className="bg-white mb-[1.2rem]">
-          <NovelDetail 
-            nextUrl={`/${locale}/novel/${novelId}/${formatRoutePath(chapters[1]?.title || '', chapters[1]?.id || '')}`} 
-            firstChapter={firstChapter} 
-            dictionary={dictionary} 
+          <NovelDetail
+            nextUrl={`/${locale}/novel/${novelId}/${formatRoutePath(replaceChapterTitle(chapters[1], locale), chapters[1]?.id || '', SeoPageType.CHAPTER_DETAIL)}`}
+            firstChapter={firstChapter}
+            dictionary={dictionary}
             locale={locale}
             novel={novel}
           />
@@ -239,35 +240,37 @@ export default function MobileNovelDetail({
                 </span>
               </div>
             </div>
-            
+
             <div className="space-y-[0.2rem]">
               {displayedChapters.map((chapter, index) => (
-                <Link 
-                  href={`/${locale}/novel/${novelId}/${formatRoutePath(chapter.title, chapter.id)}`} 
-                  key={chapter.id} 
+                <Link
+                  href={`/${locale}/novel/${novelId}/${formatRoutePath(replaceChapterTitle(chapter, locale), chapter.id, SeoPageType.CHAPTER_DETAIL)}`}
+                  key={chapter.id}
                   className="flex items-center h-[6rem] px-[1.6rem] rounded-[1.2rem] hover:bg-gradient-to-r hover:from-gray-50 hover:to-blue-50 transition-all duration-200 group border border-transparent hover:border-blue-100"
                 >
-                  <div className="flex items-center justify-center w-[3.2rem] h-[3.2rem] rounded-full bg-gradient-to-br from-gray-100 to-gray-200 mr-[1.2rem] group-hover:from-blue-100 group-hover:to-indigo-100 transition-all duration-200">
+                  <div className="flex items-center justify-center w-[3.2rem] h-[3.2rem] rounded-full bg-gradient-to-br from-gray-100 to-gray-200 group-hover:from-blue-100 group-hover:to-indigo-100 transition-all duration-200">
                     <span className="text-[1.2rem] font-bold text-gray-600 group-hover:text-blue-600">
                       {index + 1}
                     </span>
                   </div>
+                  <span className='w-[1.2rem] inline-block'></span>
                   <div className="flex-1 min-w-0">
-                    <span className={`text-[1.5rem] font-medium block truncate transition-colors duration-200 ${
-                      chapter.unlockStatus === 0 
-                        ? 'text-gray-400' 
+                    <span className={`text-[1.5rem] font-medium block truncate transition-colors duration-200 ${chapter.unlockStatus === 0
+                        ? 'text-gray-400'
                         : 'text-gray-700 group-hover:text-blue-700'
-                    }`}>
+                      }`}>
                       {chapter.title}
                     </span>
                   </div>
-                  <div className="flex items-center ml-[1rem]">
+                  <span className='w-[1rem] inline-block'></span>
+                  <div className="flex items-center">
                     {chapter.unlockStatus === 0 && (
                       <div className="flex items-center justify-center w-[2.4rem] h-[2.4rem] rounded-full bg-gray-100">
                         <Icon name="download" size={12} color="#9CA3AF" />
                       </div>
                     )}
-                    <Icon name="more" size={16} color="#D1D5DB" className="ml-[0.8rem] group-hover:text-blue-400 transition-colors" />
+                    <span className='w-[0.8rem] inline-block'></span>
+                    <Icon name="more" size={16} color="#D1D5DB" className=" group-hover:text-blue-400 transition-colors" />
                   </div>
                 </Link>
               ))}
@@ -277,7 +280,7 @@ export default function MobileNovelDetail({
             {hasMoreChapters && (
               <div className="mt-[2.4rem]">
                 <div className="relative">
-                  <div 
+                  <div
                     className="absolute inset-0 rounded-[1.6rem]"
                     style={{
                       background: `linear-gradient(to right, var(--color-gradient-start, #C74AFC) 10%, var(--color-gradient-mid, #8454FD) 10%, var(--color-gradient-end, #6366f1) 10%)`,
@@ -311,7 +314,7 @@ export default function MobileNovelDetail({
         <div className="border-t border-[#eee] shadow-2xl">
           <div className="flex h-[5.6rem]">
             <Link
-              href={`/${locale}/novel/${novelId}/${formatRoutePath(chapters[0]?.title || '', chapters[0]?.id || '')}`} 
+              href={`/${locale}/novel/${novelId}/${formatRoutePath(replaceChapterTitle(chapters[0], locale), chapters[0]?.id || '', SeoPageType.CHAPTER_DETAIL)}`}
               className="flex-1 flex items-center justify-center transition-all duration-200 active:scale-98 gradient-button"
               style={{
                 background: `linear-gradient(to right, var(--color-gradient-start, #C74AFC), var(--color-gradient-mid, #8454FD), var(--color-gradient-end, #6366f1))`

@@ -56,7 +56,8 @@ export default function NovelDetail({ firstChapter, nextUrl, dictionary, locale,
     return (
         <div className="px-[1.6rem] py-[2rem]">
             <h2 className="text-gray-900 text-[1.8rem] font-bold mb-[1.6rem] flex items-center">
-                <div className="w-[0.4rem] h-[1.8rem] bg-gradient-to-b from-[var(--color-primary)] to-[var(--color-primary-light)] rounded-full mr-[1rem]"></div>
+                <div className="w-[0.4rem] h-[1.8rem] bg-gradient-to-b from-[var(--color-primary)] to-[var(--color-primary-light)] rounded-full"></div>
+                <span className='w-[1rem] inline-block'></span>
                 {firstChapter?.title}
             </h2>
 

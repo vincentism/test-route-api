@@ -44,7 +44,7 @@ export function getUserType(headers: Headers): UserType {
     // 检查预览模式（可以通过查询参数或特殊header）
     const isPreview = headers.get('x-preview-mode') === 'true';
     if (isPreview) {
-        return 'preview';
+        return 'preview';0
     }
 
     // 检查认证状态（如果有登录系统）
