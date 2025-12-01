@@ -3,15 +3,16 @@ import NavigationBar from "@/components/common/NavigationBar";
 import BaseLayout from "@/components/layout/BaseLayout";
 import Header from "@/components/layout/Header";
 import { apiClient } from "@/lib/api-client";
-import { getPlatformConfig } from "@/lib/app-config";
+import { getPlatformConfig, SeoPageType } from "@/lib/app-config";
 import { getDeviceFromHeaders } from "@/lib/device-detection";
 import { getDictionary } from "@/lib/dictionaries";
 import { Locale } from "@/lib/i18n";
 import { cookies, headers } from 'next/headers';
 import { parseReaderSettingsCookie, READER_SETTINGS_COOKIE } from '@/lib/reader-settings';
-import { generateMetadata as generateSEOMetadata, SeoPageType } from '@/lib/seo';
+import { generateMetadata as generateSEOMetadata } from '@/lib/seo';
 import { Metadata } from "next";
-import { extractIdFromCompositeParam } from '@/lib/util';
+import { extractIdFromCompositeParam, formatRoutePath, safeDecodeURIComponent, replaceChapterTitle } from '@/lib/util';
+import { permanentRedirect } from 'next/navigation';
 
 // ISG revalidate time: 2 hours
 export const revalidate = 7200;
@@ -55,6 +56,21 @@ export default async function NovelChapter({ params }: NovelChapterPageProps) {
 
     const config = configResponse.data;
     const homeList = homeListResponse.data;
+
+    // 检查 URL 是否符合标准化格式，不符合则 301 永久重定向
+    // 先解码参数，防止浏览器自动编码导致比较失败
+    const decodedNovelId = safeDecodeURIComponent(novelId);
+    const decodedChapterId = safeDecodeURIComponent(chapterId);
+
+    // 生成标准化路径
+    const canonicalNovelPath = formatRoutePath(novelData.title, novelData.id, SeoPageType.NOVEL_DETAIL);
+    const chapterTitle = replaceChapterTitle(chapterData, locale);
+    const canonicalChapterPath = formatRoutePath(chapterTitle, chapterData.id, SeoPageType.CHAPTER_DETAIL);
+
+    // 如果任一参数与标准化路径不一致，进行 301 永久重定向
+    if (decodedNovelId !== canonicalNovelPath || decodedChapterId !== canonicalChapterPath) {
+        permanentRedirect(`/${locale}/novel/${canonicalNovelPath}/${canonicalChapterPath}`);
+    }
 
     return (
         <BaseLayout deviceType={deviceInfo.type} locale={locale} platformConfig={platformConfig} dictionary={dictionary}>

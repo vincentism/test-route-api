@@ -23,7 +23,7 @@ interface Props {
  * 移动端章节目录抽屉 - 从右侧滑出
  * 优化版本：仅显示当前章节周围20条，添加"查看更多"引导按钮
  */
-export default function MobileCatalogDrawer({ open, onClose, chapterList, currentChapterId, locale, dictionary, novel }: Props) {
+export default function MobileCatalogDrawer({ open, onClose, chapterList, currentChapterId, locale, dictionary, novel,novelId }: Props) {
     const { t } = useTranslation({ dictionary });
     const { handleDownload } = useAppDownload({
         lang: locale,
@@ -73,7 +73,7 @@ export default function MobileCatalogDrawer({ open, onClose, chapterList, curren
                         return (
                             <Link
                                 key={item.id}
-                                href={`/${locale}/novel/${formatRoutePath(item.title, item.id, SeoPageType.NOVEL_DETAIL)}`}
+                                href={`/${locale}/novel/${novelId}/${formatRoutePath(item.title, item.id, SeoPageType.CHAPTER_DETAIL)}`}
                                 className={`block px-[1.2rem] py-[1.2rem] rounded-[0.8rem] mb-[0.8rem] transition-all duration-200 ${
                                     isActive
                                         ? 'bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-primary-light)] text-white shadow-lg'

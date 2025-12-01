@@ -12,7 +12,7 @@ const nextConfig: NextConfig = {
   },
 
   // 开启 source maps 用于调试生产构建
-  productionBrowserSourceMaps: true,
+  productionBrowserSourceMaps: false,
 
   // 开发时禁用代码压缩和混淆，方便调试
   ...(process.env.NODE_ENV === 'production' && process.env.DEBUG === 'true' ? {

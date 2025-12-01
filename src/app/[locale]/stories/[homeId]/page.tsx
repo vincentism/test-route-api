@@ -5,11 +5,13 @@ import { apiClient } from '@/lib/api-client';
 import { getDictionary } from '@/lib/dictionaries';
 import { getDeviceFromHeaders } from '@/lib/device-detection';
 import { Locale } from '@/lib/i18n';
-import { generateMetadata as generateSEOMetadata, SeoPageType } from '@/lib/seo';
+import { generateMetadata as generateSEOMetadata } from '@/lib/seo';
 import { Metadata } from 'next';
 import { headers } from 'next/headers';
-import { getPlatformConfig } from '@/lib/app-config';
+import { getPlatformConfig, SeoPageType } from '@/lib/app-config';
 import Footer from '@/components/layout/Footer';
+import { formatRoutePath, safeDecodeURIComponent } from '@/lib/util';
+import { permanentRedirect } from 'next/navigation';
 
 interface StoryPageProps {
     params: {
@@ -50,6 +52,18 @@ export default async function Story({ params }: StoryPageProps) {
 
     const homeDetailResponse = await apiClient.getHomeDetail(firstHomeId);
     const homeData = homeDetailResponse.data;
+
+    // 检查 URL 是否符合标准化格式，不符合则 301 永久重定向
+    // 从 homeList 中找到对应的 home 项来获取 title 和 id
+    const currentHome = homeList?.find(item => item.id === firstHomeId);
+        // 先解码 homeId，防止浏览器自动编码导致比较失败
+        const decodedHomeId = safeDecodeURIComponent(homeId);
+        const canonicalPath = formatRoutePath(currentHome?.title ||'', currentHome?.id || '', SeoPageType.HOME_COLUMN);
+        
+        // 如果当前 URL 参数与标准化路径不一致，进行 301 永久重定向
+        if (decodedHomeId !== canonicalPath) {
+            permanentRedirect(`/${locale}/stories/${canonicalPath}`);
+        }
 
     return (
         <BaseLayout deviceType={deviceInfo.type} dictionary={dictionary}>
