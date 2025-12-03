@@ -155,7 +155,7 @@ export async function generateAllSitemaps(): Promise<GeneratedSitemapSummary> {
               const novelInitial = getValidDate((novel as any).lastChapterUpdateTime);
               const novelLast = getOrCreateTimestamp(meta, novelKey, novelInitial);
               if (!urlSet.has(novelUrl)) {
-                urlEntries.push({ loc: novelUrl, lastmod: novelLast.toISOString(), changefreq: 'daily', priority: '0.9' });
+                urlEntries.push({ loc: novelUrl, lastmod: novelLast.toISOString(), changefreq: 'weekly', priority: '0.9' });
                 urlSet.add(novelUrl);
               }
               return { novelId, novelPath, novelLast };
@@ -174,7 +174,7 @@ export async function generateAllSitemaps(): Promise<GeneratedSitemapSummary> {
                 const chInitial = getValidDate(ch?.updateTime, novelLast);
                 const chLast = getOrCreateTimestamp(meta, chKey, chInitial);
                 if (!urlSet.has(chUrl)) {
-                  urlEntries.push({ loc: chUrl, lastmod: chLast.toISOString(), changefreq: 'weekly', priority: '0.85' });
+                  urlEntries.push({ loc: chUrl, lastmod: chLast.toISOString(), changefreq: 'monthly', priority: '0.8' });
                   urlSet.add(chUrl);
                 }
               }
