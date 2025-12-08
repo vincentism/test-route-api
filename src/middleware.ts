@@ -3,8 +3,6 @@ import { configService } from '@/lib/config-service';
 import { getDeviceFromHeaders } from '@/lib/device-detection';
 import { detectUserLocale, getCountryByLocale, getDefaultLocale, getSupportedLocales, isValidLocale, updateLocaleConfig, isRTL } from '@/lib/i18n';
 import { NextRequest, NextResponse } from 'next/server';
-import { formatRoutePath } from '@/lib/util';
-import { SeoPageType } from '@/lib/app-config';
 
 /**
  * 根据国家代码获取时区
@@ -38,73 +36,6 @@ function getTimezoneByCountry(country: string): string {
   return timezoneMap[country] || 'UTC';
 }
 
-/**
- * 检查并重定向旧格式的 URL 到新格式
- * 逻辑：检查最后两个段是否为 title_id 格式，根据路径类型确定 SeoPageType
- */
-function checkAndRedirectOldFormat(pathname: string, request: NextRequest): NextResponse | null {
-  // 先解码 URL
-  const decodedPathname = decodeURIComponent(pathname);
-  const segments = decodedPathname.split('/').filter(Boolean);
-  
-  // 至少需要 3 个段：locale/type/content
-  if (segments.length < 3) return null;
-  
-  // 获取最后两个段
-  const lastTwoSegments = segments.slice(-2);
-  let needsRedirect = false;
-  const newSegments = [...segments];
-  
-  // 检查最后两个段是否有 title_id 格式
-  for (let i = 0; i < lastTwoSegments.length; i++) {
-    const segment = lastTwoSegments[i];
-    const segmentIndex = segments.length - lastTwoSegments.length + i;
-    
-    // 检查是否是 title_id 格式（用正则匹配 _数字 的格式）
-    const match = segment.match(/^(.+)_(\d+)$/);
-    if (match) {
-      const [, title, id] = match;
-      
-      // 确保 title 不为空
-      if (title) {
-        // 根据路径类型确定 SeoPageType
-        let seoPageType: SeoPageType;
-        
-        if (segments[1] === 'stories') {
-          // /stories/ 栏目详情
-          seoPageType = SeoPageType.HOME_COLUMN;
-        } else if (segments[1] === 'novel') {
-          // /novel/ 小说或章节详情
-          // 根据段数判断：3段是小说，4+段是章节
-          seoPageType = segments.length === 3 ? SeoPageType.NOVEL_DETAIL : SeoPageType.CHAPTER_DETAIL;
-        } else {
-          // 其他类型跳过
-          continue;
-        }
-        
-        // 用 formatRoutePath 生成正确格式
-        const correctFormat = formatRoutePath(title, id, seoPageType);
-        
-        // 如果格式不同，需要重定向
-        if (segment !== correctFormat) {
-          newSegments[segmentIndex] = correctFormat;
-          needsRedirect = true;
-        }
-      }
-    }
-  }
-  
-  if (needsRedirect) {
-    const newPath = '/' + newSegments.join('/');
-    const redirectUrl = new URL(newPath, request.url);
-    redirectUrl.search = request.nextUrl.search;
-    
-    return NextResponse.redirect(redirectUrl, { status: 301 });
-  }
-  
-  return null;
-}
-
 export async function middleware(request: NextRequest) {
   // 允许 sitemap.xml 和 robots.txt 直接通过
   const pathname = request.nextUrl.pathname;
@@ -128,7 +59,7 @@ export async function middleware(request: NextRequest) {
   if (
     pathname === '/robots.txt' ||
     pathname === '/sitemap.xml' ||
-    pathname.startsWith('/sitemap-') && pathname.endsWith('.xml') ||
+    pathname.startsWith('/sitemap-') ||
     request.url.includes('yandex_93e53508c542cf17.html') ||
     request.url.includes('BingSiteAuth.xml') ||
     request.url.includes('google41f2502320f51c69.html')
@@ -160,11 +91,7 @@ export async function middleware(request: NextRequest) {
     return NextResponse.redirect(redirectUrl);
   }
 
-  // 检查并重定向旧格式的 URL
-  // const redirectResponse = checkAndRedirectOldFormat(pathname, request);
-  // if (redirectResponse) {
-  //   return redirectResponse;
-  // }
+
 
   // 🎯 Middleware 统一设置所有需要的 headers
   // 这样 Node.js Runtime 可以直接读取，避免重复计算
@@ -201,7 +128,7 @@ export async function middleware(request: NextRequest) {
   });
 
   // 根据路径确定页面类型
-  let pageType: 'home' | 'novel' | 'category' = 'home';3
+  let pageType: 'home' | 'novel' | 'category' = 'home';
   if (pathname.includes('/novel/')) {
     pageType = 'novel';
   } else if (pathname.includes('/category/')) {

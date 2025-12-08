@@ -5,7 +5,7 @@ import { getSupportedLocales } from '@/lib/i18n';
 import { configService } from '@/lib/config-service';
 import { formatRoutePath, replaceChapterTitle } from '@/lib/util';
 import type { NovelItem } from '@/types/api';
-import { readMetadata, writeMetadata, getOrCreateTimestamp, setLastFullGeneration, generateUrlKey, shouldUpdateToday } from '@/lib/sitemap-store';
+import { readMetadata, writeMetadata, getOrCreateTimestamp, setLastFullGeneration, generateUrlKey, shouldUpdateToday, setCanonicalAndTimestamp } from '@/lib/sitemap-store';
 import { SeoPageType } from './app-config';
 
 const domain = process.env.NEXT_PUBLIC_BASE_URL;
@@ -237,31 +237,6 @@ function inferUrlMetadata(url: string): { changefreq: string; priority: string }
 /**
  * 获取或创建 URL 的时间戳（兼容完整 URL 和规范化 key）
  */
-function getOrCreateUrlTimestamp(meta: any, fullUrl: string, proposed?: Date): Date {
-  // 优先使用完整 URL 作为 key（兼容现有缓存）
-  if (meta.urls[fullUrl]) {
-    return new Date(meta.urls[fullUrl].lastModified);
-  }
-  
-  // 如果完整 URL 不存在，尝试使用规范化 key
-  const normalizedKey = generateUrlKey(fullUrl);
-  if (meta.urls[normalizedKey]) {
-    // 将规范化 key 的数据也复制到完整 URL（用于兼容）
-    meta.urls[fullUrl] = { ...meta.urls[normalizedKey] };
-    return new Date(meta.urls[normalizedKey].lastModified);
-  }
-  
-  // 如果都不存在，创建新的
-  const now = proposed instanceof Date && !Number.isNaN(proposed.getTime()) ? proposed : new Date();
-  const iso = now.toISOString();
-  meta.urls[fullUrl] = { firstGeneratedAt: iso, lastModified: iso };
-  // 同时保存规范化 key（用于未来迁移）
-  if (normalizedKey !== fullUrl) {
-    meta.urls[normalizedKey] = { firstGeneratedAt: iso, lastModified: iso };
-  }
-  return new Date(iso);
-}
-
 /**
  * 生成单个语言的 sitemap XML（支持缓存和增量更新）
  * @param locale 语言代码
@@ -269,34 +244,35 @@ function getOrCreateUrlTimestamp(meta: any, fullUrl: string, proposed?: Date): D
  */
 export async function generateLocaleSitemap(locale: string): Promise<string> {
   const meta = await readMetadata();
-  const shouldUpdate = shouldUpdateToday(meta);
+  const shouldUpdate = shouldUpdateToday(meta, locale);
   
   const novelIdSet = new Set<string>();
   const urlSet = new Set<string>();
   const urlEntries: { loc: string; lastmod: string; changefreq?: string; priority?: string }[] = [];
 
-  // 先从缓存中读取属于当前 locale 的所有 URL
-  const cachedUrls = new Set<string>();
-  for (const [url, urlMeta] of Object.entries(meta.urls)) {
-    // 检查 URL 是否属于当前 locale（完整 URL 或 key 格式）
-    if (url.includes(`/${locale}/`) || url === `${domain}/${locale}` || url.endsWith(`/${locale}`)) {
-      cachedUrls.add(url);
-      const urlInfo = inferUrlMetadata(url);
-      urlEntries.push({
-        loc: url,
-        lastmod: urlMeta.lastModified,
-        changefreq: urlInfo.changefreq,
-        priority: urlInfo.priority,
-      });
-      urlSet.add(url);
-    }
+  // 先从缓存中读取属于当前 locale 的 canonical URL（仅使用记录的 canonical，key 仍为 ID）
+  for (const [, urlMeta] of Object.entries(meta.urls)) {
+    const url = urlMeta.canonical;
+    if (!url) continue;
+    const isLocaleHome = url === `${domain}/${locale}`;
+    const isLocalePath = url.includes(`/${locale}/`) || url.endsWith(`/${locale}`);
+    if (!isLocaleHome && !isLocalePath) continue;
+
+    const urlInfo = inferUrlMetadata(url);
+    urlEntries.push({
+      loc: url,
+      lastmod: urlMeta.lastModified,
+      changefreq: urlInfo.changefreq,
+      priority: urlInfo.priority,
+    });
+    urlSet.add(url);
   }
 
   // 如果今天需要更新，从 API 获取新数据并添加缓存中不存在的 URL
   if (shouldUpdate) {
     // homepage for locale
     const homeUrl = `${domain}/${locale}`;
-    const homeLast = getOrCreateUrlTimestamp(meta, homeUrl, new Date());
+    const homeLast = setCanonicalAndTimestamp(meta, generateUrlKey(homeUrl), homeUrl, new Date());
     if (!urlSet.has(homeUrl)) {
       urlEntries.push({ loc: homeUrl, lastmod: homeLast.toISOString(), changefreq: 'daily', priority: '1.0' });
       urlSet.add(homeUrl);
@@ -310,7 +286,7 @@ export async function generateLocaleSitemap(locale: string): Promise<string> {
         if (!home?.id) continue;
         const homePath = formatRoutePath(home.title, home.id);
         const storyUrl = `${domain}/${locale}/stories/${homePath}`;
-        const storyLast = getOrCreateUrlTimestamp(meta, storyUrl, new Date());
+        const storyLast = setCanonicalAndTimestamp(meta, generateUrlKey(storyUrl), storyUrl, new Date());
         if (!urlSet.has(storyUrl)) {
           urlEntries.push({ loc: storyUrl, lastmod: storyLast.toISOString(), changefreq: 'daily', priority: '0.8' });
           urlSet.add(storyUrl);
@@ -340,7 +316,7 @@ export async function generateLocaleSitemap(locale: string): Promise<string> {
               const novelPath = formatRoutePath(novelTitle, novelId, SeoPageType.NOVEL_DETAIL);
               const novelUrl = `${domain}/${locale}/novel/${novelPath}`;
               const novelInitial = getValidDate((novel as any).lastChapterUpdateTime);
-              const novelLast = getOrCreateUrlTimestamp(meta, novelUrl, novelInitial);
+              const novelLast = setCanonicalAndTimestamp(meta, generateUrlKey(novelUrl), novelUrl, novelInitial);
               if (!urlSet.has(novelUrl)) {
                 urlEntries.push({ loc: novelUrl, lastmod: novelLast.toISOString(), changefreq: 'weekly', priority: '0.9' });
                 urlSet.add(novelUrl);
@@ -358,7 +334,7 @@ export async function generateLocaleSitemap(locale: string): Promise<string> {
                 const chPath = formatRoutePath(replaceChapterTitle(ch, locale), ch.id, SeoPageType.CHAPTER_DETAIL);
                 const chUrl = `${domain}/${locale}/novel/${novelPath}/${chPath}`;
                 const chInitial = getValidDate(ch?.updateTime, novelLast);
-                const chLast = getOrCreateUrlTimestamp(meta, chUrl, chInitial);
+                const chLast = setCanonicalAndTimestamp(meta, generateUrlKey(chUrl), chUrl, chInitial);
                 if (!urlSet.has(chUrl)) {
                   urlEntries.push({ loc: chUrl, lastmod: chLast.toISOString(), changefreq: 'monthly', priority: '0.8' });
                   urlSet.add(chUrl);

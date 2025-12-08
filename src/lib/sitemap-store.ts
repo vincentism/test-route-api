@@ -4,12 +4,16 @@ import path from 'node:path';
 export type SitemapUrlMeta = {
   firstGeneratedAt: string;
   lastModified: string;
+  canonical?: string; // 规范 URL，仅用于输出，key 仍为纯 ID
 };
 
 export type SitemapMetadata = {
   version: number;
   lastFullGenerationAt?: string;
-  lastDailyUpdateAt?: string; // 最后一次每日更新的时间
+  /**
+   * 每个语言的每日更新时间：key = locale，value = ISO 日期
+   */
+  dailyUpdateAt?: Record<string, string>;
   urls: Record<string, SitemapUrlMeta>;
 };
 
@@ -103,10 +107,24 @@ export function updateTimestamp(meta: SitemapMetadata, key: string, newDate: Dat
   const iso = newDate.toISOString();
   const existing = meta.urls[key];
   if (existing) {
-    meta.urls[key] = { firstGeneratedAt: existing.firstGeneratedAt || iso, lastModified: iso };
+    meta.urls[key] = { firstGeneratedAt: existing.firstGeneratedAt || iso, lastModified: iso, canonical: existing.canonical };
   } else {
     meta.urls[key] = { firstGeneratedAt: iso, lastModified: iso };
   }
+}
+
+/**
+ * 设置/更新 URL 的 canonical，并返回对应时间戳
+ */
+export function setCanonicalAndTimestamp(meta: SitemapMetadata, key: string, canonical: string, proposed?: Date): Date {
+  const ts = getOrCreateTimestamp(meta, key, proposed);
+  const existing = meta.urls[key];
+  meta.urls[key] = {
+    firstGeneratedAt: existing?.firstGeneratedAt || ts.toISOString(),
+    lastModified: ts.toISOString(),
+    canonical,
+  };
+  return ts;
 }
 
 export function setLastFullGeneration(meta: SitemapMetadata, at?: Date) {
@@ -117,25 +135,28 @@ export function setLastFullGeneration(meta: SitemapMetadata, at?: Date) {
  * 检查今天是否已经更新过
  * 如果今天还没有更新，返回 true 并更新 lastDailyUpdateAt
  */
-export function shouldUpdateToday(meta: SitemapMetadata): boolean {
+export function shouldUpdateToday(meta: SitemapMetadata, locale: string): boolean {
   const now = new Date();
   const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  
-  if (!meta.lastDailyUpdateAt) {
-    meta.lastDailyUpdateAt = today.toISOString();
+
+  if (!meta.dailyUpdateAt) {
+    meta.dailyUpdateAt = {};
+  }
+
+  const prevIso = meta.dailyUpdateAt[locale];
+  if (!prevIso) {
+    meta.dailyUpdateAt[locale] = today.toISOString();
     return true;
   }
-  
-  const lastUpdate = new Date(meta.lastDailyUpdateAt);
+
+  const lastUpdate = new Date(prevIso);
   const lastUpdateDate = new Date(lastUpdate.getFullYear(), lastUpdate.getMonth(), lastUpdate.getDate());
-  
-  // 如果今天已经更新过，返回 false
+
   if (lastUpdateDate.getTime() === today.getTime()) {
     return false;
   }
-  
-  // 如果今天还没更新，更新日期并返回 true
-  meta.lastDailyUpdateAt = today.toISOString();
+
+  meta.dailyUpdateAt[locale] = today.toISOString();
   return true;
 }
 

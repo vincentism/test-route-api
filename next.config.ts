@@ -5,6 +5,16 @@ const nextConfig: NextConfig = {
   output: 'standalone',
   runtime: 'nodejs',
 
+  async rewrites() {
+    return [
+      // 兼容 /sitemap-xx.xml 和 /sitemap-xx -> /api/sitemap/xx
+      { source: '/sitemap-:locale.xml', destination: '/api/sitemap/:locale' },
+      { source: '/sitemap-:locale', destination: '/api/sitemap/:locale' },
+      // home sitemap
+      { source: '/sitemap-home.xml', destination: '/api/sitemap/home' },
+    ];
+  },
+
   images: {
     domains: ['localhost', '127.0.0.1', 'novel.tentoostorage.com','cos.ficspire.com','static.novellairs.com'],
     // 确保本地静态资源可以正常加载
