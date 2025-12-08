@@ -124,8 +124,11 @@ export async function middleware(request: NextRequest) {
     // 这里不需要额外处理，因为 updateLoca
   }
 
+  // 允许 sitemap 和 robots.txt 等文件直接通过
   if (
     pathname === '/robots.txt' ||
+    pathname === '/sitemap.xml' ||
+    pathname.startsWith('/sitemap-') && pathname.endsWith('.xml') ||
     request.url.includes('yandex_93e53508c542cf17.html') ||
     request.url.includes('BingSiteAuth.xml') ||
     request.url.includes('google41f2502320f51c69.html')

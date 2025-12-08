@@ -9,6 +9,7 @@ export type SitemapUrlMeta = {
 export type SitemapMetadata = {
   version: number;
   lastFullGenerationAt?: string;
+  lastDailyUpdateAt?: string; // 最后一次每日更新的时间
   urls: Record<string, SitemapUrlMeta>;
 };
 
@@ -110,4 +111,38 @@ export function updateTimestamp(meta: SitemapMetadata, key: string, newDate: Dat
 
 export function setLastFullGeneration(meta: SitemapMetadata, at?: Date) {
   meta.lastFullGenerationAt = (at || new Date()).toISOString();
+}
+
+/**
+ * 检查今天是否已经更新过
+ * 如果今天还没有更新，返回 true 并更新 lastDailyUpdateAt
+ */
+export function shouldUpdateToday(meta: SitemapMetadata): boolean {
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  
+  if (!meta.lastDailyUpdateAt) {
+    meta.lastDailyUpdateAt = today.toISOString();
+    return true;
+  }
+  
+  const lastUpdate = new Date(meta.lastDailyUpdateAt);
+  const lastUpdateDate = new Date(lastUpdate.getFullYear(), lastUpdate.getMonth(), lastUpdate.getDate());
+  
+  // 如果今天已经更新过，返回 false
+  if (lastUpdateDate.getTime() === today.getTime()) {
+    return false;
+  }
+  
+  // 如果今天还没更新，更新日期并返回 true
+  meta.lastDailyUpdateAt = today.toISOString();
+  return true;
+}
+
+/**
+ * 获取今天的日期（用于 lastModified）
+ */
+export function getTodayDate(): Date {
+  const now = new Date();
+  return new Date(now.getFullYear(), now.getMonth(), now.getDate());
 }
