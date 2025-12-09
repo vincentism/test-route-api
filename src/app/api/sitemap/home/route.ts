@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { getSupportedLocales } from '@/lib/i18n';
 import { configService } from '@/lib/config-service';
-import { readMetadata, getOrCreateTimestamp, generateUrlKey, getTodayDate } from '@/lib/sitemap-store';
+import { readMetadata, writeMetadata, generateUrlKey, getTodayDate, updateTimestamp } from '@/lib/sitemap-store';
 
 const domain = process.env.NEXT_PUBLIC_BASE_URL;
 
@@ -40,22 +40,29 @@ export async function GET() {
 
     // 获取今天的日期
     const today = getTodayDate();
+    const todayIso = today.toISOString();
 
     // 生成各语言首页的 URL，包含 alternates
     const homeUrls = locales.map(l => {
       const loc = `${domain}/${l}`;
-      const last = getOrCreateTimestamp(meta, generateUrlKey(loc), today).toISOString();
+      const key = generateUrlKey(loc);
+      // 每次访问都刷新为今日，确保 lastmod 为当天
+      updateTimestamp(meta, key, today);
+      // 同步 canonical
+      meta.urls[key].canonical = loc;
+      const last = todayIso;
       const alternates = locales.map(hrefLang => ({ hreflang: hrefLang, href: `${domain}/${hrefLang}` }));
-      return { loc, lastmod: last, changefreq: 'daily' as const, priority: '1.0', alternates };
+      return { loc, lastmod: last, changefreq: 'weekly' as const, priority: '1.0', alternates };
     });
 
     const xml = buildUrlSetXmlWithAlternates(homeUrls);
+    await writeMetadata(meta);
 
     return new NextResponse(xml, {
       status: 200,
       headers: {
         'Content-Type': 'application/xml; charset=utf-8',
-        'Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=86400',
+        'Cache-Control': 'no-store',
       },
     });
   } catch (error) {

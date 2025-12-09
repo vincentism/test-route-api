@@ -122,7 +122,7 @@ export default function MobileNovelDetail({
                   width={130}
                   height={190}
                   src={novel.cover}
-                  alt={`${novel.title} - ${t('novel.title')}`}
+                  alt={novel.title}
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -210,14 +210,14 @@ export default function MobileNovelDetail({
                           width={120}
                           height={160}
                           src={relatedNovel.cover}
-                          alt={`${relatedNovel.title} - ${t('novel.title')}`}
+                          alt={relatedNovel.title}
                           className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                         />
                       </div>
                       <h3 className="text-[1.4rem] font-semibold text-gray-900 line-clamp-2 group-hover:text-pink-600 transition-colors mb-[0.4rem] leading-[1.8rem] h-[3.7rem]">
                         {relatedNovel.title}
                       </h3>
-                      <p className="text-[1.2rem] text-gray-500">{t('novel.title')}</p>
+                      <p className="text-[1.2rem] text-gray-500">{relatedNovel.author}</p>
                     </div>
                   </Link>
                 ))}

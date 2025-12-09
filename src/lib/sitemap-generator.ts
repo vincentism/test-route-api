@@ -5,7 +5,7 @@ import { getSupportedLocales } from '@/lib/i18n';
 import { configService } from '@/lib/config-service';
 import { formatRoutePath, replaceChapterTitle } from '@/lib/util';
 import type { NovelItem } from '@/types/api';
-import { readMetadata, writeMetadata, getOrCreateTimestamp, setLastFullGeneration, generateUrlKey, shouldUpdateToday } from '@/lib/sitemap-store';
+import { readMetadata, writeMetadata, getOrCreateTimestamp, setLastFullGeneration, generateUrlKey, getTodayDate } from '@/lib/sitemap-store';
 import { SeoPageType } from './app-config';
 
 const domain = process.env.NEXT_PUBLIC_BASE_URL;
@@ -61,14 +61,14 @@ async function runWithConcurrency<T>(items: T[], limit: number, iterator: (item:
   await Promise.all(executing);
 }
 
-function buildUrlSetXml(urls: { loc: string; lastmod: string; changefreq?: string; priority?: string }[]): string {
+export function buildUrlSetXml(urls: { loc: string; lastmod: string; changefreq?: string; priority?: string }[]): string {
   const items = urls
     .map(u => `  <url>\n    <loc>${xmlEscape(u.loc)}</loc>\n    <lastmod>${u.lastmod}</lastmod>${u.changefreq ? `\n    <changefreq>${u.changefreq}</changefreq>` : ''}${u.priority ? `\n    <priority>${u.priority}</priority>` : ''}\n  </url>`) 
     .join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${items}\n</urlset>\n`;
 }
 
-function buildUrlSetXmlWithAlternates(urls: { loc: string; lastmod: string; changefreq?: string; priority?: string; alternates?: { hreflang: string; href: string }[] }[]): string {
+export function buildUrlSetXmlWithAlternates(urls: { loc: string; lastmod: string; changefreq?: string; priority?: string; alternates?: { hreflang: string; href: string }[] }[]): string {
   const items = urls
     .map(u => {
       const alt = (u.alternates || [])
@@ -80,7 +80,7 @@ function buildUrlSetXmlWithAlternates(urls: { loc: string; lastmod: string; chan
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${items}\n</urlset>\n`;
 }
 
-function buildSitemapIndexXml(items: { loc: string; lastmod?: string }[]): string {
+export function buildSitemapIndexXml(items: { loc: string; lastmod?: string }[]): string {
   const body = items
     .map(i => `  <sitemap>\n    <loc>${xmlEscape(i.loc)}</loc>${i.lastmod ? `\n    <lastmod>${i.lastmod}</lastmod>` : ''}\n  </sitemap>`) 
     .join('\n');
@@ -218,7 +218,7 @@ export async function generateAllSitemaps(): Promise<GeneratedSitemapSummary> {
 /**
  * 根据 URL 推断 changefreq 和 priority
  */
-function inferUrlMetadata(url: string): { changefreq: string; priority: string } {
+export function inferUrlMetadata(url: string): { changefreq: string; priority: string } {
   if (url.match(/\/novel\/[^/]+\/[^/]+$/)) {
     // 章节页面：/novel/xxx/yyy
     return { changefreq: 'monthly', priority: '0.8' };
@@ -237,36 +237,107 @@ function inferUrlMetadata(url: string): { changefreq: string; priority: string }
 /**
  * 获取或创建 URL 的时间戳（兼容完整 URL 和规范化 key）
  */
-function getOrCreateUrlTimestamp(meta: any, fullUrl: string, proposed?: Date): Date {
-  // 优先使用完整 URL 作为 key（兼容现有缓存）
-  if (meta.urls[fullUrl]) {
-    return new Date(meta.urls[fullUrl].lastModified);
-  }
-  
-  // 如果完整 URL 不存在，尝试使用规范化 key
-  const normalizedKey = generateUrlKey(fullUrl);
-  if (meta.urls[normalizedKey]) {
-    // 将规范化 key 的数据也复制到完整 URL（用于兼容）
-    meta.urls[fullUrl] = { ...meta.urls[normalizedKey] };
-    return new Date(meta.urls[normalizedKey].lastModified);
-  }
-  
-  // 如果都不存在，创建新的
-  const now = proposed instanceof Date && !Number.isNaN(proposed.getTime()) ? proposed : new Date();
-  const iso = now.toISOString();
-  meta.urls[fullUrl] = { firstGeneratedAt: iso, lastModified: iso };
-  // 同时保存规范化 key（用于未来迁移）
-  if (normalizedKey !== fullUrl) {
-    meta.urls[normalizedKey] = { firstGeneratedAt: iso, lastModified: iso };
-  }
-  return new Date(iso);
-}
-
 /**
  * 生成单个语言的 sitemap XML（支持缓存和增量更新）
  * @param locale 语言代码
  * @returns sitemap XML 字符串
  */
 export async function generateLocaleSitemap(locale: string): Promise<string> {
+  await configService.getConfig();
+  const meta = await readMetadata();
+  const today = getTodayDate().toISOString();
+  meta.dailyUpdateAt = meta.dailyUpdateAt || {};
+  meta.dailyUpdateAt[locale] = today;
 
+  const urlSet = new Set<string>();
+  const urlEntries: { loc: string; lastmod: string; changefreq: string; priority: string }[] = [];
+
+  const touchUrl = (fullUrl: string, proposed?: Date): Date => {
+    const key = generateUrlKey(fullUrl);
+    const existingFull = meta.urls[fullUrl];
+    const existingKey = meta.urls[key];
+    const base = existingKey || existingFull;
+    const tsSource =
+      (base?.lastModified && new Date(base.lastModified)) ||
+      (base?.firstGeneratedAt && new Date(base.firstGeneratedAt)) ||
+      (proposed instanceof Date && !Number.isNaN(proposed.getTime()) ? proposed : new Date());
+    const iso = tsSource.toISOString();
+    meta.urls[key] = {
+      firstGeneratedAt: base?.firstGeneratedAt || iso,
+      lastModified: iso,
+      canonical: fullUrl,
+    };
+    // 移除带标题的 key，统一只保留规范化 key
+    if (existingFull && fullUrl !== key) {
+      delete meta.urls[fullUrl];
+    }
+    return new Date(iso);
+  };
+
+  const addUrl = (fullUrl: string, proposed?: Date) => {
+    if (urlSet.has(fullUrl)) return;
+    const { changefreq, priority } = inferUrlMetadata(fullUrl);
+    const ts = touchUrl(fullUrl, proposed);
+    urlEntries.push({
+      loc: fullUrl,
+      lastmod: ts.toISOString(),
+      changefreq,
+      priority,
+    });
+    urlSet.add(fullUrl);
+  };
+
+  // 首页
+  const homeUrl = `${domain}/${locale}`;
+  addUrl(homeUrl, new Date());
+
+  try {
+    const homeListResponse = await apiClient.getHomeList(locale);
+    const homeList = homeListResponse?.data || [];
+
+    for (const home of homeList) {
+      if (!home?.id) continue;
+      const homePath = formatRoutePath(home.title, home.id);
+      const storyUrl = `${domain}/${locale}/stories/${homePath}`;
+      addUrl(storyUrl, new Date());
+
+      try {
+        const homeDetailResponse = await apiClient.getHomeDetail(home.id, locale);
+        const homeData = homeDetailResponse?.data;
+        const columnList = homeData?.columnList || [];
+
+        const novelIdSet = new Set<string>();
+        const novels: NovelItem[] = [];
+        for (const column of columnList) {
+          const list = column?.novelList || [];
+          for (const n of list) {
+            if (n?.id && !novelIdSet.has(String(n.id))) {
+              novels.push(n);
+              novelIdSet.add(String(n.id));
+            }
+          }
+        }
+
+        const limitedNovels = novels.slice(0, MAX_NOVELS_PER_LOCALE);
+        for (const novel of limitedNovels) {
+          if (!novel?.id) continue;
+          const novelId = novel.id;
+          const novelTitle = novel.title || (novel as { name?: string }).name || '';
+          const novelPath = formatRoutePath(novelTitle, novelId, SeoPageType.NOVEL_DETAIL);
+          const novelUrl = `${domain}/${locale}/novel/${novelPath}`;
+          const novelInitial = getValidDate((novel as any).lastChapterUpdateTime);
+          addUrl(novelUrl, novelInitial);
+        }
+      } catch (error) {
+        console.error(`Error fetching home detail for ${home?.id}:`, error);
+      }
+    }
+  } catch (error) {
+    console.error(`Error fetching home list for locale ${locale}:`, error);
+  }
+
+  const xml = buildUrlSetXml(urlEntries);
+  await writeMetadata(meta);
+
+  return xml;
 }

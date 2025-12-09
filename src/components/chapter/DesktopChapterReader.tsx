@@ -285,13 +285,6 @@ export default function DesktopChapterReader({
                                         </div>
                                         
                                         <div className="pr-8">
-                                            {/* 小说标题 */}
-                                            <div className="mb-2">
-                                                <h3 className="text-[var(--color-primary)] font-medium text-xs group-hover:text-[var(--color-primary-dark)] transition-colors line-clamp-1">
-                                                    {novel.title}
-                                                </h3>
-                                            </div>
-                                            
                                             {/* 章节标题 */}
                                             <h4 className="font-semibold text-sm mb-2 group-hover:text-[var(--color-primary-dark)] transition-colors line-clamp-2 leading-tight">
                                                 {chapterItem.title}
