@@ -17,21 +17,23 @@ Disallow: /user/
 Disallow: /profile/
 Disallow: /settings/
 
-User-agent: AhrefsBot
-Disallow: /
-User-agent: MJ12bot
-Disallow: /
-User-agent: DotBot
-Disallow: /
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
 
 User-agent: Bingbot
-Crawl-delay: 2
+Allow: /
 
-User-agent: YandexBot
-Crawl-delay: 2
-
-User-agent: DuckDuckBot
-Crawl-delay: 2
+User-agent: MSFTBot
+Allow: /
 
 # Sitemap
 Sitemap: https://beletrystyka.com/sitemap.xml
