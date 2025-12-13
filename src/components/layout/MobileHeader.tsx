@@ -58,7 +58,7 @@ export default function MobileHeader({ config, locale, novelData, dictionary }: 
                     </button>
                 </div>
 
-                {/* <div className="px-[1.6rem] py-[0.3rem] bg-white">
+                <div className="px-[1.6rem] py-[0.3rem] bg-white">
                     <div className="flex justify-between items-center">
                         <div className='flex items-center'>
                             <Image src="/logo.webp" alt="logo" width={192} height={192} className='w-[2.8rem] h-[2.8rem]' />
@@ -71,16 +71,10 @@ export default function MobileHeader({ config, locale, novelData, dictionary }: 
                             >
                                 <Image src="/icons/lang.webp" alt="lang" width={192} height={192} className='w-[3.6rem] h-[3.6rem]' />
                             </button>
-                            
-                            <button
-                                onClick={() => setIsUserDrawerOpen(true)}
-                                className="w-[3.6rem] h-[3.6rem] flex items-center justify-center hover:opacity-80 active:scale-95 transition-all duration-200 bg-gradient-to-br from-pink-500 to-purple-500 rounded-full"
-                            >
-                                <Icon name="user" size={20} className="text-white" />
-                            </button>
+
                         </div>
                     </div>
-                </div> */}
+                </div>
             </header>
 
             {/* 语言选择抽屉 */}
@@ -89,6 +83,7 @@ export default function MobileHeader({ config, locale, novelData, dictionary }: 
                 onClose={() => setIsLanguageDrawerOpen(false)}
                 currentLocale={locale}
                 languageList={config?.langList || []}
+                dictionary={dictionary}
             />
 
             {/* 用户菜单抽屉 */}
