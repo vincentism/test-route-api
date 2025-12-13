@@ -74,19 +74,17 @@ export default function DropdownMenu({
             >
                 <div >
                     {items.map((item) => (
-                        item.onClick ? <button
+                        <Link
                             key={item.id}
+                            href={item.url || '#'}
                             className="cursor-pointer w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900 transition-colors duration-150 flex items-center justify-between"
-                            onClick={() => {
-                                item.onClick?.();
+                            onClick={(e) => {
+                                if (item.onClick) {
+                                    e.preventDefault();
+                                    item.onClick();
+                                }
                                 setIsOpen(false);
                             }}
-                        >
-                            <span>{item.label}</span>
-                        </button> : <Link
-                            key={item.id}
-                            href={item.url!}
-                            className="cursor-pointer w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900 transition-colors duration-150 flex items-center justify-between"
                         >
                             <span>{item.label}</span>
                         </Link>

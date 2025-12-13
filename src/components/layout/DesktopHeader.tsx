@@ -1,7 +1,7 @@
 'use client';
 import DropdownMenu from '@/components/common/DropdownMenu';
 import { useTranslation } from '@/hooks/useTranslation';
-import { AppPlatform, ConfigData, HomeData, HomeListItem, NovelItem } from '@/types/api';
+import { AppPlatform, ConfigData, HomeData, HomeListItem, LangList, NovelItem } from '@/types/api';
 import { Dictionary } from '@/lib/dictionaries';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -18,19 +18,19 @@ interface DesktopHeaderProps {
     dictionary?: Dictionary;
 }
 
-export default function DesktopHeader({ locale, homeList, dictionary }: DesktopHeaderProps) {
+export default function DesktopHeader({ locale, homeList, dictionary,config }: DesktopHeaderProps) {
     const { t } = useTranslation({ dictionary });
     // 使用小说的 code 作为 sourceCode，当前的 locale 作为 lang
     const handleDownload = () => {
         triggerAppDownloadExpand();
     };
     // 准备语言下拉菜单数据 (注释掉以备将来使用)
-    // const languageItems = config?.langList?.map((lang: LangList) => ({
-    //     id: lang.lang,
-    //     label: lang.name,
-    //     value: lang.lang,
-    //     url: `/${lang.lang}`
-    // })) || [];
+    const languageItems = config?.langList?.map((lang: LangList) => ({
+        id: lang.lang,
+        label: lang.name,
+        value: lang.lang,
+        url: `/${lang.lang}`
+    })) || [];
 
     // 准备分类下拉菜单数据
     const categoryItems = homeList?.map((item: HomeListItem) => ({
@@ -82,7 +82,7 @@ export default function DesktopHeader({ locale, homeList, dictionary }: DesktopH
                         )}
 
                         {/* Language Dropdown */}
-                        {/* {languageItems.length > 0 && (
+                        {languageItems.length > 0 && (
                             <DropdownMenu
                                 trigger={
                                     <div className="flex items-center space-x-2 text-gray-700 hover:text-gray-900 transition-colors duration-200 cursor-pointer">
@@ -93,7 +93,7 @@ export default function DesktopHeader({ locale, homeList, dictionary }: DesktopH
                                             height={20}
                                             className="w-5 h-5"
                                         />
-                                        <span className="font-medium">{isLoading ? 'Language' : t('header.language')}</span>
+                                        <span className="font-medium">{t('header.language')}</span>
                                         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                                         </svg>
@@ -102,7 +102,7 @@ export default function DesktopHeader({ locale, homeList, dictionary }: DesktopH
                                 items={languageItems}
                                 position="right"
                             />
-                        )} */}
+                        )}
 
                         {/* Download Button */}
                         <button
