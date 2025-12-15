@@ -41,7 +41,7 @@ export default function ImageWithFallback({
   if (!isClient) {
     return (
       <Image 
-        src={src} 
+        src={src+`?imageMogr2/crop/${width}x${height}/gravity/center`} 
         alt={alt}
         className={className}
         width={width}
@@ -61,7 +61,7 @@ export default function ImageWithFallback({
 
   return (
     <Image 
-      src={src} 
+      src={src+`?imageMogr2/crop/${width}x${height}/gravity/center`} 
       alt={alt}
       className={className}
       onError={handleError}

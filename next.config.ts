@@ -16,9 +16,8 @@ const nextConfig: NextConfig = {
   },
 
   images: {
-    domains: ['localhost', '127.0.0.1', 'novel.tentoostorage.com','cos.ficspire.com','static.novellairs.com'],
     // 确保本地静态资源可以正常加载
-    unoptimized: false,
+    unoptimized: true,
   },
 
   // 开启 source maps 用于调试生产构建
