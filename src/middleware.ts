@@ -40,9 +40,6 @@ export async function middleware(request: NextRequest) {
   // 允许 sitemap.xml 和 robots.txt 直接通过
   const pathname = request.nextUrl.pathname;
 
-  // 检测设备类型
-  const deviceInfo = getDeviceFromHeaders(request.headers);
-
   // 获取内容语言配置
   let config;
   try {
@@ -54,6 +51,9 @@ export async function middleware(request: NextRequest) {
     // 如果配置加载失败，使用默认配置（已经在 i18n.ts 中设置）
     // 这里不需要额外处理，因为 updateLoca
   }
+
+  // 检测设备类型
+  const deviceInfo = getDeviceFromHeaders(request.headers);
 
   // 允许 sitemap 和 robots.txt 等文件直接通过
   if (
@@ -67,7 +67,46 @@ export async function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
-  // 检测语言
+  // =========================
+  // 特殊处理首页 `/`
+  // 首页不再做 302 重定向，而是直接用一个语言渲染
+  // =========================
+  if (pathname === '/') {
+    // 尝试根据浏览器语言检测用户语言，检测不到则用默认语言
+    const userLocale = detectUserLocale(request.headers.get('accept-language'));
+
+    const requestHeaders = new Headers(request.headers);
+    const country = getCountryByLocale(userLocale);
+    const isRtl = isRTL(userLocale as any);
+
+    // 设置给后端使用的 header
+    requestHeaders.set('x-locale', userLocale);
+    requestHeaders.set('x-country', country);
+    requestHeaders.set('x-timezone', getTimezoneByCountry(country));
+    requestHeaders.set('x-is-rtl', isRtl ? 'true' : 'false');
+    requestHeaders.set('x-pathname', pathname);
+
+    const response = NextResponse.next({
+      request: {
+        headers: requestHeaders,
+      },
+    });
+
+    // 首页 pageType 统一当成 home
+    addCacheHeaders(response, 'home', deviceInfo.type, userLocale, request.headers);
+
+    // SEO & 调试用 header
+    response.headers.set('X-Locale', userLocale);
+    response.headers.set('Content-Language', userLocale);
+    if (isRtl) {
+      response.headers.set('X-Text-Direction', 'rtl');
+    }
+
+    return response;
+  }
+
+  // 其它路径：仍然按原来逻辑，要求 URL 中带语言前缀
+  // 检测语言（来自 pathname）
   const supportedLocales = getSupportedLocales();
   const pathnameIsMissingLocale = supportedLocales.every(
     (locale) => !pathname.startsWith(`/${locale}/`) && pathname !== `/${locale}`

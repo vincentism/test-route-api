@@ -187,7 +187,7 @@ export default function MobileNovelDetail({
           />
         </section>
 
-        {/* 推荐小说 */}
+        {/* 推荐小说 - SEO 友好的 ul/li/a 结构 */}
         {novel.relatedNovelList && novel.relatedNovelList.length > 0 && (
           <section className="bg-white mb-[1.2rem]">
             <div className="px-[1.6rem] pt-[2rem] pb-[1.2rem]">
@@ -196,33 +196,36 @@ export default function MobileNovelDetail({
                 {t('novel.relatedNovels')}
               </h2>
             </div>
-            <div className="overflow-x-auto scrollbar-hide">
-              <div className="flex space-x-[1.2rem] px-[1.6rem] pb-[2rem]">
-                {novel.relatedNovelList.slice(0, 5).map((relatedNovel) => (
-                  <Link
-                    key={relatedNovel.id}
-                    href={`/${locale}/novel/${relatedNovel.id}`}
-                    className="flex-shrink-0 w-[14rem] group"
-                  >
-                    <div className="bg-gray-50 rounded-[1.6rem] p-[1.2rem] hover:bg-gray-100 transition-all duration-300 transform hover:-translate-y-1">
-                      <div className="w-full h-[16rem] bg-gradient-to-br from-gray-100 to-gray-200 rounded-[1.2rem] mb-[1rem] overflow-hidden">
-                        <ImageWithFallback
-                          width={120}
-                          height={160}
-                          src={relatedNovel.cover}
-                          alt={relatedNovel.title}
-                          className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                        />
+            <nav aria-label="Related novels">
+              <ul className="overflow-x-auto scrollbar-hide">
+                <li className="flex space-x-[1.2rem] px-[1.6rem] pb-[2rem] list-none">
+                  {novel.relatedNovelList.slice(0, 5).map((relatedNovel) => (
+                    <Link
+                      key={relatedNovel.id}
+                      href={`/${locale}/novel/${relatedNovel.id}`}
+                      className="flex-shrink-0 w-[14rem] group block"
+                      title={relatedNovel.title}
+                    >
+                      <div className="bg-gray-50 rounded-[1.6rem] p-[1.2rem] hover:bg-gray-100 transition-all duration-300 transform hover:-translate-y-1">
+                        <div className="w-full h-[16rem] bg-gradient-to-br from-gray-100 to-gray-200 rounded-[1.2rem] mb-[1rem] overflow-hidden">
+                          <ImageWithFallback
+                            width={120}
+                            height={160}
+                            src={relatedNovel.cover}
+                            alt={relatedNovel.title}
+                            className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                          />
+                        </div>
+                        <h3 className="text-[1.4rem] font-semibold text-gray-900 line-clamp-2 group-hover:text-pink-600 transition-colors mb-[0.4rem] leading-[1.8rem] h-[3.7rem]">
+                          {relatedNovel.title}
+                        </h3>
+                        <p className="text-[1.2rem] text-gray-500">{relatedNovel.author}</p>
                       </div>
-                      <h3 className="text-[1.4rem] font-semibold text-gray-900 line-clamp-2 group-hover:text-pink-600 transition-colors mb-[0.4rem] leading-[1.8rem] h-[3.7rem]">
-                        {relatedNovel.title}
-                      </h3>
-                      <p className="text-[1.2rem] text-gray-500">{relatedNovel.author}</p>
-                    </div>
-                  </Link>
-                ))}
-              </div>
-            </div>
+                    </Link>
+                  ))}
+                </li>
+              </ul>
+            </nav>
           </section>
         )}
 

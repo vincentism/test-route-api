@@ -13985,10 +13985,60 @@
       "firstGeneratedAt": "2025-12-08T12:51:02.592Z",
       "lastModified": "2025-12-08T12:51:02.592Z",
       "canonical": "https://beletrystyka.com/bg/novel/iznenadvasht-obrat-na-sadbite_1925392691983675393"
+    },
+    "https://beletrystyka.com/pl/novels": {
+      "firstGeneratedAt": "2025-12-17T13:47:06.828Z",
+      "lastModified": "2025-12-17T13:47:06.828Z",
+      "canonical": "https://beletrystyka.com/pl/novels"
+    },
+    "https://beletrystyka.com/pl/novel/1999327149593460737": {
+      "firstGeneratedAt": "2025-12-17T13:47:20.139Z",
+      "lastModified": "2025-12-17T13:47:20.139Z",
+      "canonical": "https://beletrystyka.com/pl/novel/walczyc-z-alfa-o-partnera_1999327149593460737"
+    },
+    "https://beletrystyka.com/pl/novel/1999327494637879297": {
+      "firstGeneratedAt": "2025-12-17T13:47:20.139Z",
+      "lastModified": "2025-12-17T13:47:20.139Z",
+      "canonical": "https://beletrystyka.com/pl/novel/poslubiajac-psa-wojny_1999327494637879297"
+    },
+    "https://beletrystyka.com/pl/novel/1999327558961725442": {
+      "firstGeneratedAt": "2025-12-17T13:47:20.139Z",
+      "lastModified": "2025-12-17T13:47:20.139Z",
+      "canonical": "https://beletrystyka.com/pl/novel/znamie-szalonego-krola-alfy_1999327558961725442"
+    },
+    "https://beletrystyka.com/pl/novel/1999327702692134913": {
+      "firstGeneratedAt": "2025-12-17T13:47:20.139Z",
+      "lastModified": "2025-12-17T13:47:20.139Z",
+      "canonical": "https://beletrystyka.com/pl/novel/uwieziona-przez-wieznia-obsesja-tyranskiego-szefa_1999327702692134913"
+    },
+    "https://beletrystyka.com/pl/novel/1999328337722343426": {
+      "firstGeneratedAt": "2025-12-17T13:47:20.139Z",
+      "lastModified": "2025-12-17T13:47:20.139Z",
+      "canonical": "https://beletrystyka.com/pl/novel/o-moj-boze-facet-za-ktorego-wysz-am-w-mgnieniu-oka-okazuje-sie-byc-prezesem_1999328337722343426"
+    },
+    "https://beletrystyka.com/pl/novel/1999328570967588865": {
+      "firstGeneratedAt": "2025-12-17T13:47:20.139Z",
+      "lastModified": "2025-12-17T13:47:20.139Z",
+      "canonical": "https://beletrystyka.com/pl/novel/obietnica-mafii_1999328570967588865"
+    },
+    "https://beletrystyka.com/pl/novel/1883337018311831554": {
+      "firstGeneratedAt": "2025-12-17T13:47:20.139Z",
+      "lastModified": "2025-12-17T13:47:20.139Z",
+      "canonical": "https://beletrystyka.com/pl/novel/znakowana-luna_1883337018311831554"
+    },
+    "https://beletrystyka.com/pl/novel/2000479948838662145": {
+      "firstGeneratedAt": "2025-12-17T13:47:20.140Z",
+      "lastModified": "2025-12-17T13:47:20.140Z",
+      "canonical": "https://beletrystyka.com/pl/novel/idealna-dawka_2000479948838662145"
+    },
+    "https://beletrystyka.com": {
+      "firstGeneratedAt": "2025-12-17T14:03:45.659Z",
+      "lastModified": "2025-12-17T14:03:45.659Z",
+      "canonical": "https://beletrystyka.com"
     }
   },
   "dailyUpdateAt": {
-    "pl": "2025-12-07T16:00:00.000Z",
+    "pl": "2025-12-16T16:00:00.000Z",
     "cs": "2025-12-07T16:00:00.000Z",
     "ar": "2025-12-07T16:00:00.000Z",
     "nl": "2025-12-07T16:00:00.000Z",

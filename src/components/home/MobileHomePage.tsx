@@ -78,8 +78,17 @@ export default function MobileHomePage({ homeData, homeList, locale, homeId, dic
         }
       })}
 
+      {/* SEO 友好的小说目录链接 */}
+      <section className="bg-white py-[2rem] px-[1.6rem] mb-[1rem]">
+        <Link 
+          href={`/${locale}/novels`}
+          className="block w-full text-center py-[1.2rem] bg-[var(--color-primary)] text-white rounded-[0.8rem] font-bold text-[1.5rem] hover:opacity-90 transition-opacity"
+        >
+          Browse All Novels
+        </Link>
+      </section>
+
       <PromoBanner dictionary={dictionary} lang={locale} />
     </div>
   );
 }
-  

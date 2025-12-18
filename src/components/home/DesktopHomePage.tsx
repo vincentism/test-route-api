@@ -5,6 +5,7 @@ import { Style1, Style2, Style3 } from './sections/DesktopCommon';
 import { Dictionary } from '@/lib/dictionaries';
 import { useTranslation } from '@/hooks/useTranslation';
 import { appConfig } from '@/lib/app-config';
+import Link from 'next/link';
 
 interface DesktopHomePageProps {
   config?: ConfigData | null;
@@ -68,6 +69,16 @@ export default function DesktopHomePage({ homeData, locale, dictionary }: Deskto
                 return <Style1 {...commonProps} key={column.columnId} />
             }
           })}
+        </section>
+
+        {/* SEO 友好的小说目录链接 */}
+        <section className="mt-12 text-center">
+          <Link 
+            href={`/${locale}/novels`}
+            className="inline-block px-12 py-4 bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-primary-light)] text-white rounded-xl font-semibold text-lg hover:shadow-lg hover:scale-105 transition-all duration-300"
+          >
+            Browse All Novels →
+          </Link>
         </section>
       </main>
     </div>

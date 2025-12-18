@@ -26,7 +26,7 @@ export async function GET(
     const meta = await readMetadata();
     const needRefresh = shouldUpdateToday(meta, locale);
 
-    // 如果今天已经生成过，直接用本地 metadata 构造 XML，避免请求外部 API
+    // // 如果今天已经生成过，直接用本地 metadata 构造 XML，避免请求外部 API
     if (!needRefresh) {
       const base = `${process.env.NEXT_PUBLIC_BASE_URL}/${locale}`;
       const seen = new Set<string>();
@@ -52,7 +52,6 @@ export async function GET(
           },
         });
       }
-      // 如果缓存缺失则继续生成
     }
 
     const xml = await generateLocaleSitemap(locale);

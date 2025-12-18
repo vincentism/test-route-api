@@ -225,6 +225,9 @@ export function inferUrlMetadata(url: string): { changefreq: string; priority: s
   } else if (url.includes('/novel/')) {
     // 小说页面：/novel/xxx
     return { changefreq: 'weekly', priority: '0.9' };
+  } else if (url.includes('/novels')) {
+    // 小说目录页面：/novels
+    return { changefreq: 'weekly', priority: '0.9' };
   } else if (url.includes('/stories/')) {
     // 故事列表页面
     return { changefreq: 'daily', priority: '0.8' };
@@ -287,9 +290,17 @@ export async function generateLocaleSitemap(locale: string): Promise<string> {
     urlSet.add(fullUrl);
   };
 
-  // 首页
+  // 1. 根首页
+  const rootUrl = domain!;
+  addUrl(rootUrl, new Date());
+
+  // 2. 语言首页
   const homeUrl = `${domain}/${locale}`;
   addUrl(homeUrl, new Date());
+
+  // 3. 语言 novels 目录页
+  const novelsUrl = `${domain}/${locale}/novels`;
+  addUrl(novelsUrl, new Date());
 
   try {
     const homeListResponse = await apiClient.getHomeList(locale);
