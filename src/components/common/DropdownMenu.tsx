@@ -72,24 +72,26 @@ export default function DropdownMenu({
                 onMouseEnter={() => setIsOpen(true)}
                 onMouseLeave={() => setIsOpen(false)}
             >
-                <div >
+                <ul>
                     {items.map((item) => (
-                        <Link
-                            key={item.id}
-                            href={item.url || '#'}
-                            className="cursor-pointer w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900 transition-colors duration-150 flex items-center justify-between"
-                            onClick={(e) => {
-                                if (item.onClick) {
-                                    e.preventDefault();
-                                    item.onClick();
-                                }
-                                setIsOpen(false);
-                            }}
-                        >
-                            <span>{item.label}</span>
-                        </Link>
+                        <li key={item.id}>
+                            <Link
+                                key={item.id}
+                                href={item.url || '#'}
+                                className="cursor-pointer w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900 transition-colors duration-150 flex items-center justify-between"
+                                onClick={(e) => {
+                                    if (item.onClick) {
+                                        e.preventDefault();
+                                        item.onClick();
+                                    }
+                                    setIsOpen(false);
+                                }}
+                            >
+                                <span>{item.label}</span>
+                            </Link>
+                        </li>
                     ))}
-                </div>
+                </ul>
             </div>
         </div>
     );

@@ -61,8 +61,10 @@ export default function MobileHeader({ config, locale, novelData, dictionary }: 
                 <div className="px-[1.6rem] py-[0.3rem] bg-white">
                     <div className="flex justify-between items-center">
                         <div className='flex items-center'>
-                            <Image src="/logo.webp" alt="logo" width={192} height={192} className='w-[2.8rem] h-[2.8rem]' />
-                            <span className='text-[1.8rem] font-bold text-black ml-[0.8rem]'>{appConfig.appName}</span>
+                            <Link href={`/${locale}`}>
+                                <Image src="/logo.webp" alt="logo" width={192} height={192} className='w-[2.8rem] h-[2.8rem]' />
+                                <span className='text-[1.8rem] font-bold text-black ml-[0.8rem]'>{appConfig.appName}</span>
+                            </Link>
                         </div>
                         <div className="flex items-center space-x-[0.6rem]">
                             <button

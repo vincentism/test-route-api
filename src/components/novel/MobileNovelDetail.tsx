@@ -245,38 +245,42 @@ export default function MobileNovelDetail({
             </div>
 
             <div className="space-y-[0.2rem]">
-              {displayedChapters.map((chapter, index) => (
-                <Link
-                  href={`/${locale}/novel/${novelId}/${formatRoutePath(replaceChapterTitle(chapter, locale), chapter.id, SeoPageType.CHAPTER_DETAIL)}`}
-                  key={chapter.id}
-                  className="flex items-center h-[6rem] px-[1.6rem] rounded-[1.2rem] hover:bg-gradient-to-r hover:from-gray-50 hover:to-blue-50 transition-all duration-200 group border border-transparent hover:border-blue-100"
-                >
-                  <div className="flex items-center justify-center w-[3.2rem] h-[3.2rem] rounded-full bg-gradient-to-br from-gray-100 to-gray-200 group-hover:from-blue-100 group-hover:to-indigo-100 transition-all duration-200">
-                    <span className="text-[1.2rem] font-bold text-gray-600 group-hover:text-blue-600">
-                      {index + 1}
-                    </span>
-                  </div>
-                  <span className='w-[1.2rem] inline-block'></span>
-                  <div className="flex-1 min-w-0">
-                    <span className={`text-[1.5rem] font-medium block truncate transition-colors duration-200 ${chapter.unlockStatus === 0
-                        ? 'text-gray-400'
-                        : 'text-gray-700 group-hover:text-blue-700'
-                      }`}>
-                      {chapter.title}
-                    </span>
-                  </div>
-                  <span className='w-[1rem] inline-block'></span>
-                  <div className="flex items-center">
-                    {chapter.unlockStatus === 0 && (
-                      <div className="flex items-center justify-center w-[2.4rem] h-[2.4rem] rounded-full bg-gray-100">
-                        <Icon name="download" size={12} color="#9CA3AF" />
+              <ul>
+                {displayedChapters.map((chapter, index) => (
+                  <li key={chapter.id}>
+                    <Link
+                      href={`/${locale}/novel/${novelId}/${formatRoutePath(replaceChapterTitle(chapter, locale), chapter.id, SeoPageType.CHAPTER_DETAIL)}`}
+                      key={chapter.id}
+                      className="flex items-center h-[6rem] px-[1.6rem] rounded-[1.2rem] hover:bg-gradient-to-r hover:from-gray-50 hover:to-blue-50 transition-all duration-200 group border border-transparent hover:border-blue-100"
+                    >
+                      <div className="flex items-center justify-center w-[3.2rem] h-[3.2rem] rounded-full bg-gradient-to-br from-gray-100 to-gray-200 group-hover:from-blue-100 group-hover:to-indigo-100 transition-all duration-200">
+                        <span className="text-[1.2rem] font-bold text-gray-600 group-hover:text-blue-600">
+                          {index + 1}
+                        </span>
                       </div>
-                    )}
-                    <span className='w-[0.8rem] inline-block'></span>
-                    <Icon name="more" size={16} color="#D1D5DB" className=" group-hover:text-blue-400 transition-colors" />
-                  </div>
-                </Link>
-              ))}
+                      <span className='w-[1.2rem] inline-block'></span>
+                      <div className="flex-1 min-w-0">
+                        <span className={`text-[1.5rem] font-medium block truncate transition-colors duration-200 ${chapter.unlockStatus === 0
+                          ? 'text-gray-400'
+                          : 'text-gray-700 group-hover:text-blue-700'
+                          }`}>
+                          {chapter.title}
+                        </span>
+                      </div>
+                      <span className='w-[1rem] inline-block'></span>
+                      <div className="flex items-center">
+                        {chapter.unlockStatus === 0 && (
+                          <div className="flex items-center justify-center w-[2.4rem] h-[2.4rem] rounded-full bg-gray-100">
+                            <Icon name="download" size={12} color="#9CA3AF" />
+                          </div>
+                        )}
+                        <span className='w-[0.8rem] inline-block'></span>
+                        <Icon name="more" size={16} color="#D1D5DB" className=" group-hover:text-blue-400 transition-colors" />
+                      </div>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </div>
 
             {/* 查看更多章节引导 */}

@@ -204,7 +204,7 @@ export default function MobileChapterReader({
                 {/* 章节标题区域 */}
                 <header className="px-[1.6rem] pt-[1.6rem] border-b border-[#eee] dark:border-[#333] reader-surface">
                     <div className="mb-[1.2rem]">
-                        <Link 
+                        <Link
                             href={`/${locale}/novel/${novelId}`}
                             className="text-[1.4rem] text-[var(--color-primary)] dark:text-[var(--color-primary-light)] font-medium hover:opacity-80 transition-opacity"
                             onClick={(e) => e.stopPropagation()}
@@ -241,7 +241,7 @@ export default function MobileChapterReader({
                     <section className="reader-surface px-[1.6rem] pb-[3.2rem]">
                         <div className="reader-surface rounded-[1.6rem] border-2 border-[var(--color-primary)]/20 bg-gradient-to-br from-[var(--color-primary)]/5 to-[var(--color-primary-light)]/5 p-[2rem] shadow-lg">
                             <div className="flex items-start gap-[1.6rem]">
-                               
+
                                 {/* 内容区域 */}
                                 <div className="flex-1">
                                     <h3 className="text-[1.8rem] font-bold mb-[0.8rem] text-[var(--color-primary-dark)] dark:text-[var(--color-primary-light)]">
@@ -254,7 +254,7 @@ export default function MobileChapterReader({
                                         <Icon name="check" size="1.4rem" className="text-[var(--color-primary)]" />
                                         <span>{t('reader.unlockPrompt.benefits')}</span>
                                     </p>
-                                    
+
                                     {/* 下载按钮 */}
                                     <button
                                         onClick={(e) => {
@@ -286,55 +286,57 @@ export default function MobileChapterReader({
                                 <span>{t('reader.youMayAlsoLike')}</span>
                             </h2>
                         </div>
-                        
+
                         <div className="overflow-x-auto scrollbar-hide px-[1.6rem]">
-                            <div className="flex gap-[1.2rem] pb-[0.8rem]">
+                            <ul className="flex gap-[1.2rem] pb-[0.8rem]">
                                 {novel.relatedNovelList.slice(0, 6).map((relatedNovel, index) => (
-                                    <Link
-                                        key={relatedNovel.id}
-                                        href={`/${locale}/novel/${formatRoutePath(relatedNovel.title, relatedNovel.id, SeoPageType.NOVEL_DETAIL)}`}
-                                        className="flex-shrink-0 w-[14rem] group"
-                                        onClick={(e) => e.stopPropagation()}
-                                        style={{
-                                            animation: 'fadeInUp 0.4s ease-out forwards',
-                                            animationDelay: `${index * 100}ms`,
-                                            opacity: 0
-                                        }}
-                                    >
-                                        <div className="reader-surface rounded-[1.2rem] border border-[#eee] dark:border-[#333] overflow-hidden shadow-sm hover:shadow-md active:scale-95 transition-all duration-300">
-                                            {/* 封面 */}
-                                            <div className="relative w-full h-[18rem] bg-[#f5f5f5] dark:bg-[#2A2A2A] overflow-hidden">
-                                                <ImageWithFallback
-                                                    src={relatedNovel.cover}
-                                                    alt={relatedNovel.title}
-                                                    width={140}
-                                                    height={180}
-                                                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                                                />
-                                                {/* 渐变遮罩 */}
-                                                <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                                            </div>
-                                            {/* 信息 */}
-                                            <div className="p-[1.2rem]">
-                                                <h3 className="text-[1.4rem] font-semibold text-[#1A1A1A] dark:text-white line-clamp-2 leading-[2rem] h-[4rem] mb-[0.8rem] group-hover:text-[var(--color-primary)] transition-colors">
-                                                    {relatedNovel.title}
-                                                </h3>
-                                                <div className="flex items-center justify-between text-[1.2rem] text-[#999] dark:text-[#666]">
-                                                    <span className="flex items-center gap-[0.4rem]">
-                                                        <Icon name="read" size="1.2rem" />
-                                                        <span>603K</span>
-                                                    </span>
-                                                    <span className="flex items-center gap-[0.4rem]">
-                                                        <Icon name="heart" size="1.2rem" className="text-[var(--color-primary)]" />
-                                                        <span>4.9</span>
-                                                    </span>
+                                    <li className="flex-shrink-0 w-[14rem] group" key={relatedNovel.id} style={{
+                                        animation: 'fadeInUp 0.4s ease-out forwards',
+                                        animationDelay: `${index * 100}ms`,
+                                        opacity: 0
+                                    }}>
+                                        <Link
+                                            href={`/${locale}/novel/${formatRoutePath(relatedNovel.title, relatedNovel.id, SeoPageType.NOVEL_DETAIL)}`}
+
+                                            onClick={(e) => e.stopPropagation()}
+
+                                        >
+                                            <div className="reader-surface rounded-[1.2rem] border border-[#eee] dark:border-[#333] overflow-hidden shadow-sm hover:shadow-md active:scale-95 transition-all duration-300">
+                                                {/* 封面 */}
+                                                <div className="relative w-full h-[18rem] bg-[#f5f5f5] dark:bg-[#2A2A2A] overflow-hidden">
+                                                    <ImageWithFallback
+                                                        src={relatedNovel.cover}
+                                                        alt={relatedNovel.title}
+                                                        width={140}
+                                                        height={180}
+                                                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                                                    />
+                                                    {/* 渐变遮罩 */}
+                                                    <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                                                </div>
+                                                {/* 信息 */}
+                                                <div className="p-[1.2rem]">
+                                                    <h3 className="text-[1.4rem] font-semibold text-[#1A1A1A] dark:text-white line-clamp-2 leading-[2rem] h-[4rem] mb-[0.8rem] group-hover:text-[var(--color-primary)] transition-colors">
+                                                        {relatedNovel.title}
+                                                    </h3>
+                                                    <div className="flex items-center justify-between text-[1.2rem] text-[#999] dark:text-[#666]">
+                                                        <span className="flex items-center gap-[0.4rem]">
+                                                            <Icon name="read" size="1.2rem" />
+                                                            <span>603K</span>
+                                                        </span>
+                                                        <span className="flex items-center gap-[0.4rem]">
+                                                            <Icon name="heart" size="1.2rem" className="text-[var(--color-primary)]" />
+                                                            <span>4.9</span>
+                                                        </span>
+                                                    </div>
                                                 </div>
                                             </div>
-                                        </div>
-                                    </Link>
+                                        </Link>
+                                    </li>
+
                                 ))}
                                 <div className="min-w-[0.6rem] inline-block"></div>
-                            </div>
+                            </ul>
                         </div>
                     </section>
                 )}
