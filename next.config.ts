@@ -1,10 +1,6 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // 启用 standalone 模式以优化 Docker 镜像大小
-  output: 'standalone',
-  runtime: 'nodejs',
-
   async rewrites() {
     return [
       // 兼容 /sitemap-xx.xml 和 /sitemap-xx -> /api/sitemap/xx

@@ -39,12 +39,30 @@ const syncCache = new Map<Locale, Dictionary>();
  * @returns 翻译字典对象
  */
 export async function getDictionary(locale: Locale = 'en'): Promise<Dictionary> {
+  // 兼容处理：如果传入的不是有效的 locale（如 atom.xml、sitemap 等），直接返回英文
+  if (!locale || typeof locale !== 'string' || locale.includes('.') || locale.includes('/')) {
+    console.warn(`Invalid locale format: ${locale}, using en as fallback`);
+    const dictionary = await dictionaries.en();
+    return dictionary;
+  }
+
   // 检查同步缓存（用于同一请求内重复调用）
   if (syncCache.has(locale)) {
     return syncCache.get(locale)!;
   }
 
   try {
+    // 防御性检查：确保 locale 存在于 dictionaries 中
+    if (!dictionaries[locale]) {
+      console.warn(`Dictionary not found for locale: ${locale}, falling back to en`);
+      if (locale !== 'en') {
+        const dictionary = await dictionaries.en();
+        syncCache.set(locale, dictionary);
+        return dictionary;
+      }
+      return {} as Dictionary;
+    }
+
     const dictionary = await dictionaries[locale]();
     syncCache.set(locale, dictionary);
     return dictionary;
