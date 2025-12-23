@@ -19,13 +19,10 @@ module.exports = {
       merge_logs: true,
       
       // 自动重启配置
-      autorestart: true,
+      autorestart: false,
       watch: false,
-      max_memory_restart: '1G',
       
       // 优雅关闭
-      kill_timeout: 5000,
-      listen_timeout: 10000,
       shutdown_with_message: true,
     },
   ],
