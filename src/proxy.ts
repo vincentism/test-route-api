@@ -3,6 +3,7 @@ import { configService } from '@/lib/config-service';
 import { getDeviceFromHeaders } from '@/lib/device-detection';
 import { detectUserLocale, getCountryByLocale, getDefaultLocale, getSupportedLocales, isValidLocale, updateLocaleConfig, isRTL } from '@/lib/i18n';
 import { NextRequest, NextResponse } from 'next/server';
+import { generateCrawlerResponse } from '@/lib/crawler-response';
 
 /**
  * 根据国家代码获取时区
@@ -36,9 +37,27 @@ function getTimezoneByCountry(country: string): string {
   return timezoneMap[country] || 'UTC';
 }
 
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   // 允许 sitemap.xml 和 robots.txt 直接通过
   const pathname = request.nextUrl.pathname;
+  const userAgent = request.headers.get('user-agent') || '';
+
+  // 🚀 临时方案：对Meta爬虫进行延迟处理（robots.txt生效前）
+  // 目的：降低Meta爬虫请求频率，防止服务器崩溃
+  // 预计24小时后robots.txt生效，可以移除此代码
+  if (/meta-externalagent/i.test(userAgent)) {
+    // 延迟5秒后再处理请求
+    await new Promise(resolve => setTimeout(resolve, 5000));
+  }
+
+  // 🚀 优先处理社交分享爬虫请求 - 返回轻量级SEO响应
+  const crawlerResponse = await generateCrawlerResponse(request);
+  if (crawlerResponse) {
+    return crawlerResponse;
+  }
+
+  console.log('pathname',pathname)
+  console.log('userAgent',userAgent)
 
   // 获取内容语言配置
   let config;
