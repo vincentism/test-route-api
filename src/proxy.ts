@@ -42,14 +42,6 @@ export async function proxy(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
   const userAgent = request.headers.get('user-agent') || '';
 
-  // 🚀 临时方案：对Meta爬虫进行延迟处理（robots.txt生效前）
-  // 目的：降低Meta爬虫请求频率，防止服务器崩溃
-  // 预计24小时后robots.txt生效，可以移除此代码
-  if (/meta-externalagent/i.test(userAgent)) {
-    // 延迟5秒后再处理请求
-    await new Promise(resolve => setTimeout(resolve, 5000));
-  }
-
   // 🚀 优先处理社交分享爬虫请求 - 返回轻量级SEO响应
   const crawlerResponse = await generateCrawlerResponse(request);
   if (crawlerResponse) {
