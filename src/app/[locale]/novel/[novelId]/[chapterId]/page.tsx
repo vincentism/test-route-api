@@ -15,7 +15,8 @@ import { extractIdFromCompositeParam, formatRoutePath, safeDecodeURIComponent, r
 import { permanentRedirect } from 'next/navigation';
 
 // ISG revalidate time: 2 hours
-export const revalidate = 7200;
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
 
 interface NovelChapterPageProps {
     params: {

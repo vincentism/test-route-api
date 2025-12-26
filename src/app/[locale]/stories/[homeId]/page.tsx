@@ -21,7 +21,8 @@ interface StoryPageProps {
 }
 
 // ISG revalidate time: 1 hour
-export const revalidate = 3600;
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
 
 // 生成页面元数据
 export async function generateMetadata(defaultParams: any): Promise<Metadata> {

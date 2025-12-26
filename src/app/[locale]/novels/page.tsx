@@ -19,7 +19,7 @@ interface NovelsPageProps {
 }
 
 // ISG revalidate time: 1 hour
-export const revalidate = 3600;
+export const revalidate = 3600 * 24;
 
 // 生成页面元数据
 export async function generateMetadata({ params }: NovelsPageProps): Promise<Metadata> {
