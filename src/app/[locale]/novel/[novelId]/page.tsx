@@ -22,7 +22,6 @@ interface NovelPageProps {
 
 // 强制动态渲染，缓存由CDN控制
 export const dynamic = 'force-dynamic';
-export const revalidate = 0;
 
 // 生成页面元数据
 export async function generateMetadata(defaultParams: any): Promise<Metadata> {

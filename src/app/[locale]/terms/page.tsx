@@ -17,7 +17,6 @@ interface TermsPageProps {
 }
 
 // ISG revalidate time: 24 hours (static content)
-export const revalidate = 86400;
 
 
 

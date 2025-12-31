@@ -12,7 +12,6 @@ import { headers } from 'next/headers';
 import type { Metadata } from 'next';
 
 // ISG revalidate time: 1 hour
-export const revalidate = 3600;
 
 /**
  * 首页 `/` 的语言选择逻辑：

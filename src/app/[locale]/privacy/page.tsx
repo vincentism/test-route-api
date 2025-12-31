@@ -17,7 +17,6 @@ interface PrivacyPageProps {
 }
 
 // ISG revalidate time: 24 hours (static content)
-export const revalidate = 86400;
 
 export async function generateMetadata(defaultParams: any): Promise<Metadata> {
   return await generateSEOMetadata({ params: defaultParams.params, pageType: SeoPageType.CUSTOM_PATH });
