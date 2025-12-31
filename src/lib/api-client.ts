@@ -2,7 +2,6 @@ import { ConfigResponse, HomeDetailResponse, HomeListResponse, LoginResponse, No
 import { headers } from 'next/headers';
 import { getCountryByLocale } from './i18n';
 import { serverCache } from './server-cache';
-import { tokenManager } from './token-manager';
 import md5 from "md5";
 import { debugLog } from './util';
 import { appConfig } from './app-config';
@@ -15,17 +14,18 @@ interface ExtendedRequestInit extends RequestInit {
 }
 
 const BASE_URL = process.env.API_BASE_URL;
+const BASE_TOKEN = process.env.BASE_TOKEN;
 
 // Static headers configuration (without locale-specific values)
 const BASE_HEADERS = {
-  'device-id':  process.env.NODE_ENV === 'development' ? '932ca4e9e2ab48f69a4d5ee1ec1d6b6307459a5f821748dd926772dd06b8e12e' : 'a3f8c7e2b5d491a6c8e3f7a2b4d6e8f1c9a2b5d8e3f6a7c8b9d2e5f8a1b4c7d6',
+  'device-id': process.env.NODE_ENV === 'development' ? '932ca4e9e2ab48f69a4d5ee1ec1d6b6307459a5f821748dd926772dd06b8e12e' : 'a3f8c7e2b5d491a6c8e3f7a2b4d6e8f1c9a2b5d8e3f6a7c8b9d2e5f8a1b4c7d6',
   'device-language': process.env.NODE_ENV === 'development' ? 'en' : (global as any).deviceLanguage,
   'madId': 'd09ae31c-a41c-422c-9772-fd52c95b3029',
   'appId': appConfig.appId,
   'appVersion': '1.3.1',
   'version-build': '2025102902',
   'os-type': 'ios',
-  'client-id':  appConfig.clientId,
+  'client-id': appConfig.clientId,
 };
 
 /**
@@ -126,7 +126,7 @@ function validateNumericId(id: string | undefined | null, fieldName: string = 'I
   if (!id || id === 'undefined' || id === 'null') {
     throw new Error(`${fieldName} is required`);
   }
-  
+
   // 检查是否全部由数字组成
   if (!/^\d+$/.test(id)) {
     throw new Error(`${fieldName} must contain only numeric characters. Received: ${id}`);
@@ -137,14 +137,6 @@ function validateNumericId(id: string | undefined | null, fieldName: string = 'I
 
 class APIClient {
   private static instance: APIClient;
-  private tokenExpiry: boolean = false;
-  private isLoggingIn: boolean = false;
-  private loginPromise: Promise<string> | null = null;
-  private loginQueue: Array<{
-    resolve: (token: string) => void;
-    reject: (error: Error) => void;
-  }> = [];
-  private loginTimeout: number = 10000; // 10秒超时
 
   private constructor() {
     // 确保只在服务端运行
@@ -166,10 +158,7 @@ class APIClient {
   }
 
   private async getHeaders(locale?: string, isGetToken = true): Promise<HeadersInit> {
-    const token = isGetToken ? await this.getValidToken() : (global as any).accessToken;
-    if(!(global as any).accessToken){
-       (global as any).accessToken = token;
-    }
+    const token = BASE_TOKEN;
     const dynamicHeaders = await getDynamicHeaders(locale);
     return {
       ...dynamicHeaders,
@@ -178,124 +167,11 @@ class APIClient {
     };
   }
 
-  public async getValidToken(): Promise<string | null> {
-    // 🔑 优先从 Request Headers 读取 token（Edge Runtime 传递过来的）
-    try {
-      const headersList = await headers();
-      const tokenFromHeader = headersList.get('x-device-token');
-
-      if (tokenFromHeader && !this.tokenExpiry) {
-        (global as any).accessToken = tokenFromHeader;
-       return tokenFromHeader
-      }
-    } catch {
-      // 在某些环境下可能无法获取 headers，忽略错误
-    }
-
-    // 如果已有有效 token，直接返回
-    if ((global as any).accessToken && !this.tokenExpiry) {
-      return (global as any).accessToken;
-    }
-
-    // 如果已经在登录中，等待当前登录完成（重要：避免重复登录）
-    if (this.isLoggingIn && this.loginPromise) {
-      try {
-        return await this.loginPromise;
-      } catch (error: any) {
-        // 如果登录失败，返回 null，让调用方决定如何处理
-        console.error('Login failed:', error);
-        return null;
-      }
-    }
-    this.isLoggingIn = true;
-    // 开始新的登录流程
-    return this.performDeviceLogin();
-  }
-
-  private async performDeviceLogin(): Promise<string> {
-    // 双重检查锁（DCL）：再次检查是否已经在登录中
-    if (this.isLoggingIn && this.loginPromise) {
-      return this.loginPromise;
-    }
-
-    // 立即创建登录 Promise
-    if (!this.loginPromise) {
-      console.log('开始登录');
-      this.loginPromise = this.deviceLogin();
-    }
-
-    try {
-      const token = await this.loginPromise;
-      // 通知队列中等待的请求
-      this.loginQueue.forEach(({ resolve }) => resolve(token));
-      this.loginQueue = [];
-
-      return token;
-    } catch (error) {
-      // 清除失败的 token 信息
-      (global as any).accessToken = null;
-
-      // 通知队列中等待的请求登录失败
-      this.loginQueue.forEach(({ reject }) => reject(error as Error));
-      this.loginQueue = [];
-
-      throw error;
-    } finally {
-      console.log('登录完成');
-      this.isLoggingIn = false;
-      this.loginPromise = null;
-    }
-  }
-
-  private async deviceLogin(): Promise<string> {
-    try {
-      // 登录时使用默认语言
-      const dynamicHeaders = await getDynamicHeaders('en');
-
-      const response = await fetch(`${BASE_URL}/api/v1/auth/deviceLogin`, {
-        method: 'POST',
-        headers: {
-          ...dynamicHeaders,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          // Add any required device login parameters here
-          deviceId: dynamicHeaders['device-id'],
-          osType: dynamicHeaders['os-type'],
-        }),
-      });
-
-      if (!response.ok) {
-        throw new Error(`Device login failed: ${response.statusText}`);
-      }
-
-      const data: LoginResponse = await response.json();
-
-      if (!data.success || !data.data?.accessToken) {
-        console.log('登录失败', data);
-        throw new Error(data.msg || 'Device login failed');
-      }
-
-      // Store token with 24 hour expiry (adjust as needed)
-      (global as any).accessToken = data.data.accessToken;
-      console.log('登录成功', data.data.accessToken);
-      this.tokenExpiry = false;
-
-      // Save to persistent storage on server
-      await tokenManager.saveToken(data.data.accessToken, data.data.userId);
-
-      return data.data.accessToken;
-    } catch (error) {
-      console.error('Device login error:', error);
-      throw error;
-    }
-  }
 
   async request<T>(endpoint: string, options: ExtendedRequestInit = {}): Promise<T> {
     const method = options.method || 'GET';
     const fullUrl = `${BASE_URL}${endpoint}`;
     const { locale, ...fetchOptions } = options;
-    const oldToken = (global as any).accessToken;
 
 
     // 检查是否应该使用缓存
@@ -332,35 +208,8 @@ class APIClient {
       case 'INVALID_TOKEN':
       case 'TOKEN_TIMEOUT':
       case 'BE_REPLACED':
-        if((global as any).accessToken && oldToken === (global as any).accessToken) {
-          console.log('token过期，重新登录');
-          (global as any).accessToken = null;
-          this.tokenExpiry = true;
-        }
 
-        const newHeaders = await this.getHeaders(locale);
-        const retryResponse = await fetch(fullUrl, {
-          ...fetchOptions,
-          headers: {
-            ...newHeaders,
-            ...fetchOptions.headers,
-          },
-        });
-
-        if (!retryResponse.ok) {
-          throw new Error(`API request failed: ${retryResponse.statusText}`);
-        }
-
-        const retryJsonBody = await retryResponse.json();
-
-        // 缓存重试后的结果
-        if (serverCache.shouldCache(method, fullUrl)) {
-          serverCache.set(method, fullUrl, retryJsonBody, undefined, options.params);
-        }
-
-        return retryJsonBody;
-        break;
-
+        throw new Error(`API request failed: INVALID_TOKEN`);
       default:
         break;
     }
@@ -389,7 +238,7 @@ class APIClient {
 
   async getHomeDetail(id: string, locale?: string): Promise<HomeDetailResponse> {
     validateNumericId(id, 'Home ID');
-    
+
     return this.request<HomeDetailResponse>(`/api/home/detail?id=${id}`, {
       method: 'GET',
       params: { id },
@@ -407,9 +256,9 @@ class APIClient {
   }
 
 
-  async getNovelChapterList(id: string, locale?: string,pageSize:number = 99): Promise<NovelChapterListResponse> {
+  async getNovelChapterList(id: string, locale?: string, pageSize: number = 99): Promise<NovelChapterListResponse> {
     validateNumericId(id, 'Novel ID');
-    
+
     return this.request<NovelChapterListResponse>(`/api/novel/getChapterList?id=${id}&pageNum=1&pageSize=${pageSize}`, {
       method: 'GET',
       params: { id, pageNum: 1, pageSize },
@@ -420,7 +269,7 @@ class APIClient {
   async getNovelChapterDetail(novelId: string, chapterId: string, locale?: string): Promise<NovelChapterDetailResponse> {
     validateNumericId(novelId, 'Novel ID');
     validateNumericId(chapterId, 'Chapter ID');
-    
+
     return this.request<NovelChapterDetailResponse>(`/api/novel/getChapterDetail?id=${novelId}&chapterId=${chapterId}`, {
       method: 'GET',
       params: { id: novelId, chapterId },
@@ -462,7 +311,7 @@ class APIClient {
   }
 
 
-  async getSEODetail({clientId, lang, sourcePath, type}: {clientId: string, lang: string, sourcePath: string, type: number}): Promise<SEODetailResponse> {
+  async getSEODetail({ clientId, lang, sourcePath, type }: { clientId: string, lang: string, sourcePath: string, type: number }): Promise<SEODetailResponse> {
     const time = Date.now().toString();
     const key = 'd4e903c93cd8412a80b5fd88eee0e045';
     const sign = md5(`clientId=${clientId}&lang=${lang}&sourcePath=${decodeURIComponent(sourcePath)}&type=${type}&key=${key}&timestamp=${time}`);
@@ -471,7 +320,7 @@ class APIClient {
       headers: {
         sign,
         timestamp: time,
-         'Content-Type': 'application/json'
+        'Content-Type': 'application/json'
       },
     });
   }
