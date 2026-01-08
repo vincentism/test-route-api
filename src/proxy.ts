@@ -4,7 +4,6 @@ import { getDeviceFromHeaders } from '@/lib/device-detection';
 import { detectUserLocale, getCountryByLocale, getDefaultLocale, getSupportedLocales, isValidLocale, updateLocaleConfig, isRTL } from '@/lib/i18n';
 import { NextRequest, NextResponse } from 'next/server';
 import { generateCrawlerResponse } from '@/lib/crawler-response';
-const isPro = process.env.NODE_ENV === 'production';
 /**
  * 根据国家代码获取时区
  */
@@ -40,9 +39,6 @@ function getTimezoneByCountry(country: string): string {
 export async function proxy(request: NextRequest) {
   // 允许 sitemap.xml 和 robots.txt 直接通过
   const pathname = request.nextUrl.pathname;
-  const userAgent = request.headers.get('user-agent') || '';
-  console.log('eo-pages-host', request.headers.get('eo-pages-host'));
-  console.log('host', request.headers.get('host'));
 
   // 🚀 优先处理社交分享爬虫请求 - 返回轻量级SEO响应
   const crawlerResponse = await generateCrawlerResponse(request);
@@ -81,38 +77,38 @@ export async function proxy(request: NextRequest) {
   // 特殊处理首页 `/`
   // 首页不再做 302 重定向，而是直接用一个语言渲染
   // =========================
-  // if (pathname === '/') {
-  //   const userLocale = detectUserLocale(request.headers.get('accept-language'));
+  if (pathname === '/') {
+    const userLocale = detectUserLocale(request.headers.get('accept-language'));
 
-  //   const requestHeaders = new Headers(request.headers);
-  //   const country = getCountryByLocale(userLocale);
-  //   const isRtl = isRTL(userLocale as any);
+    const requestHeaders = new Headers(request.headers);
+    const country = getCountryByLocale(userLocale);
+    const isRtl = isRTL(userLocale as any);
 
-  //   // 设置给后端使用的 header
-  //   requestHeaders.set('x-locale', userLocale);
-  //   requestHeaders.set('x-country', country);
-  //   requestHeaders.set('x-timezone', getTimezoneByCountry(country));
-  //   requestHeaders.set('x-is-rtl', isRtl ? 'true' : 'false');
-  //   requestHeaders.set('x-pathname', pathname);
+    // 设置给后端使用的 header
+    requestHeaders.set('x-locale', userLocale);
+    requestHeaders.set('x-country', country);
+    requestHeaders.set('x-timezone', getTimezoneByCountry(country));
+    requestHeaders.set('x-is-rtl', isRtl ? 'true' : 'false');
+    requestHeaders.set('x-pathname', pathname);
 
-  //   const response = NextResponse.next({
-  //     request: {
-  //       headers: requestHeaders,
-  //     },
-  //   });
+    const response = NextResponse.next({
+      request: {
+        headers: requestHeaders,
+      },
+    });
 
-  //   // 首页 pageType 统一当成 home
-  //   addCacheHeaders(response, 'home', deviceInfo.type, userLocale, request.headers);
+    // 首页 pageType 统一当成 home
+    addCacheHeaders(response, 'home', deviceInfo.type, userLocale, request.headers);
 
-  //   // SEO & 调试用 header
-  //   response.headers.set('X-Locale', userLocale);
-  //   response.headers.set('Content-Language', userLocale);
-  //   if (isRtl) {
-  //     response.headers.set('X-Text-Direction', 'rtl');
-  //   }
+    // SEO & 调试用 header
+    response.headers.set('X-Locale', userLocale);
+    response.headers.set('Content-Language', userLocale);
+    if (isRtl) {
+      response.headers.set('X-Text-Direction', 'rtl');
+    }
 
-  //   return response;
-  // }
+    return response;
+  }
 
   // 其它路径：仍然按原来逻辑，要求 URL 中带语言前缀
   // 检测语言（来自 pathname）
@@ -124,7 +120,7 @@ export async function proxy(request: NextRequest) {
   // 如果路径缺少语言代码，重定向到带语言代码的URL
   if (pathnameIsMissingLocale) {
     const userLocale = detectUserLocale(request.headers.get('accept-language'));
-    const redirectUrl = new URL(`/${userLocale}${pathname}`, isPro ? 'https://' + request.headers.get('eo-pages-host') as string : request.url);
+    const redirectUrl = new URL(`/${userLocale}${pathname}`, request.url);
     return NextResponse.redirect(redirectUrl);
   }
 
@@ -135,10 +131,9 @@ export async function proxy(request: NextRequest) {
   // 验证语言代码
   if (!isValidLocale(locale)) {
     const defaultLocale = getDefaultLocale();
-    const redirectUrl = new URL(`/${defaultLocale}${pathname}`,isPro ? 'https://' + request.headers.get('eo-pages-host') as string : request.url);
+    const redirectUrl = new URL(`/${defaultLocale}${pathname}`, request.url);
     return NextResponse.redirect(redirectUrl);
   }
-
 
 
   // 🎯 Middleware 统一设置所有需要的 headers

@@ -62,13 +62,13 @@ export default async function Novel({ params }: NovelPageProps) {
 
   // 4. 检查 URL 是否符合标准化格式，不符合则 301 永久重定向
   // 先解码 novelId，防止浏览器自动编码导致比较失败
-  const decodedNovelId = safeDecodeURIComponent(novelId);
-  const canonicalPath = formatRoutePath(novelData.title, novelData.id, SeoPageType.NOVEL_DETAIL);
+  // const decodedNovelId = safeDecodeURIComponent(novelId);
+  // const canonicalPath = formatRoutePath(novelData.title, novelData.id, SeoPageType.NOVEL_DETAIL);
 
-  // 如果当前 URL 参数与标准化路径不一致，进行 301 永久重定向
-  if (decodedNovelId !== canonicalPath) {
-    permanentRedirect(`/${locale}/novel/${canonicalPath}`);
-  }
+  // // 如果当前 URL 参数与标准化路径不一致，进行 301 永久重定向
+  // if (decodedNovelId !== canonicalPath) {
+  //   permanentRedirect(`/${locale}/novel/${canonicalPath}`);
+  // }
 
   // 注意：Next.js App Router 中，页面组件无法直接设置响应头
   // 需要在 middleware.ts 或使用 Route Handler 来设置 Cache-Control
