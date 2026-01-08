@@ -42,6 +42,7 @@ export async function proxy(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
   const userAgent = request.headers.get('user-agent') || '';
   console.log('eo-pages-host', request.headers.get('eo-pages-host'));
+  console.log('host', request.headers.get('host'));
 
   // 🚀 优先处理社交分享爬虫请求 - 返回轻量级SEO响应
   const crawlerResponse = await generateCrawlerResponse(request);
@@ -123,7 +124,7 @@ export async function proxy(request: NextRequest) {
   // 如果路径缺少语言代码，重定向到带语言代码的URL
   if (pathnameIsMissingLocale) {
     const userLocale = detectUserLocale(request.headers.get('accept-language'));
-    const redirectUrl = new URL(`/${userLocale}${pathname}`, isPro ? request.headers.get('eo-pages-host') as string : request.url);
+    const redirectUrl = new URL(`/${userLocale}${pathname}`, isPro ? 'https://' + request.headers.get('eo-pages-host') as string : request.url);
     return NextResponse.redirect(redirectUrl);
   }
 
@@ -134,7 +135,7 @@ export async function proxy(request: NextRequest) {
   // 验证语言代码
   if (!isValidLocale(locale)) {
     const defaultLocale = getDefaultLocale();
-    const redirectUrl = new URL(`/${defaultLocale}${pathname}`,isPro ? request.headers.get('eo-pages-host') as string : request.url);
+    const redirectUrl = new URL(`/${defaultLocale}${pathname}`,isPro ? 'https://' + request.headers.get('eo-pages-host') as string : request.url);
     return NextResponse.redirect(redirectUrl);
   }
 
