@@ -37,6 +37,11 @@ function getTimezoneByCountry(country: string): string {
 }
 
 export async function proxy(request: NextRequest) {
+
+  console.log('in proxy =========', request.nextUrl);
+
+  // return NextResponse.redirect(request.nextUrl + '/api/health');
+
   // 允许 sitemap.xml 和 robots.txt 直接通过
   const pathname = request.nextUrl.pathname;
 

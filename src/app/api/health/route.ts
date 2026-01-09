@@ -1,4 +1,4 @@
-import { NextResponse } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
 
 /**
  * 健康检查端点
@@ -6,8 +6,10 @@ import { NextResponse } from 'next/server';
  * 
  * 用于 Docker 健康检查和监控
  */
-export async function GET() {
+export async function GET(request: NextRequest) {
   try {
+    const url = new URL('/api/sitemap/home', request.url);
+    return NextResponse.redirect(url);
     return NextResponse.json(
       {
         status: 'healthy',
