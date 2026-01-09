@@ -9,6 +9,8 @@ import { NextRequest, NextResponse } from 'next/server';
 export async function GET(request: NextRequest) {
   try {
     const url = new URL('/api/sitemap/home', request.url);
+
+    console.log('url111', url);
     return NextResponse.redirect(url);
     return NextResponse.json(
       {
